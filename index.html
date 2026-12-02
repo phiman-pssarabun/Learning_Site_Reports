@@ -12,16 +12,14 @@
   <script src="https://cdn.jsdelivr.net/npm/html2pdf.js@0.10.1/dist/html2pdf.bundle.min.js"></script>
   <style>
     :root {
-      --blue-deep: #0c4a6e;
-      --blue-primary: #0284c7;
-      --blue-soft: #e0f2fe;
-      --teal-primary: #0d9488;
-      --teal-emerald: #10b981;
-      --teal-soft: #d1fae5;
-      --surface-bg: #f0f9ff;
-      --card-border: #bae6fd;
-      --text-ink: #0f293a;
-      --text-muted-soft: #475569;
+      --sky-bg: #f0f9ff;
+      --sky-tint: #e0f2fe;
+      --sky-mid: #0284c7;
+      --sky-deep: #0369a1;
+      --sky-navy: #0c4a6e;
+      --sky-border: #bae6fd;
+      --ink-main: #0f293a;
+      --ink-muted: #526878;
     }
 
     * {
@@ -31,14 +29,14 @@
 
     body {
       font-family: 'Sarabun', sans-serif;
-      background: linear-gradient(180deg, #f0f9ff 0%, #ecfdf5 100%);
-      color: var(--text-ink);
+      background-color: var(--sky-bg);
+      color: var(--ink-main);
       margin: 0;
       font-size: 16px;
       min-height: 100vh;
     }
 
-    /* ---------------- MODERN SKY-TEAL LOGIN SCREEN ---------------- */
+    /* ---------------- SKY LOGIN SCREEN ---------------- */
     #loginScreen {
       position: relative;
       min-height: 100vh;
@@ -58,12 +56,7 @@
       content: '';
       position: absolute;
       inset: 0;
-      background: linear-gradient(
-        135deg,
-        rgba(12, 74, 110, 0.52) 0%,
-        rgba(2, 132, 199, 0.34) 48%,
-        rgba(13, 148, 136, 0.48) 100%
-      );
+      background: rgba(12, 74, 110, 0.36);
       z-index: 1;
     }
 
@@ -71,101 +64,87 @@
       position: relative;
       z-index: 2;
       width: 100%;
-      max-width: 440px;
-      background: rgba(255, 255, 255, 0.84);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-radius: 28px;
-      box-shadow: 0 25px 60px rgba(12, 74, 110, 0.28), 0 0 0 1px rgba(255, 255, 255, 0.75) inset;
-      overflow: hidden;
-      padding: 34px 30px 30px;
+      max-width: 520px;
+      background: rgba(255, 255, 255, 0.90);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 24px;
+      box-shadow: 0 20px 48px rgba(12, 74, 110, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      padding: 32px 28px 28px;
       text-align: center;
     }
 
-    .login-logo-ring {
-      width: 108px;
-      height: 108px;
-      border-radius: 50%;
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(224, 242, 254, 0.85));
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 0 auto 16px;
-      box-shadow: 0 10px 25px rgba(2, 132, 199, 0.22);
-      border: 2px solid rgba(255, 255, 255, 0.9);
-    }
-
     .login-logo-img {
-      width: 84px;
-      height: 84px;
+      width: 92px;
+      height: 92px;
       object-fit: contain;
       display: block;
+      margin: 0 auto 12px;
     }
 
     .login-dept-pill {
       display: inline-block;
-      background: linear-gradient(135deg, #e0f2fe 0%, #d1fae5 100%);
-      color: #0c4a6e;
+      background-color: var(--sky-tint);
+      color: var(--sky-deep);
       font-weight: 700;
-      font-size: 0.9rem;
-      padding: 5px 16px;
+      font-size: 0.92rem;
+      padding: 4px 14px;
       border-radius: 999px;
-      border: 1px solid #bae6fd;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .login-title {
-      font-size: 1.25rem;
+      font-size: 1.3rem;
       font-weight: 700;
-      color: #0c4a6e;
+      color: var(--sky-navy);
       line-height: 1.35;
       margin-bottom: 4px;
     }
 
     .login-school {
-      font-size: 0.98rem;
+      font-size: 1rem;
       font-weight: 600;
-      color: #0d9488;
-      margin-bottom: 22px;
+      color: var(--sky-deep);
+      margin-bottom: 20px;
     }
 
     .login-form-box {
       text-align: left;
-      background: rgba(255, 255, 255, 0.72);
-      border: 1px solid rgba(186, 230, 253, 0.9);
-      border-radius: 20px;
+      background: #f8fcff;
+      border: 1px solid var(--sky-border);
+      border-radius: 18px;
       padding: 20px;
     }
 
-    /* ---------------- SKY-TEAL BUTTONS & CONTROLS ---------------- */
-    .btn-sky-teal {
-      background: linear-gradient(135deg, #0284c7 0%, #0d9488 100%);
-      border: none;
+    /* ---------------- SKY BUTTONS & CONTROLS ---------------- */
+    .btn-sky {
+      background-color: var(--sky-mid);
+      border: 1px solid var(--sky-mid);
       color: #ffffff;
       font-weight: 600;
-      transition: transform 0.16s ease, box-shadow 0.2s ease, filter 0.2s ease;
+      transition: background-color 0.15s ease, box-shadow 0.15s ease;
     }
 
-    .btn-sky-teal:hover:not(:disabled),
-    .btn-sky-teal:focus:not(:disabled) {
-      background: linear-gradient(135deg, #0369a1 0%, #0f766e 100%);
+    .btn-sky:hover:not(:disabled),
+    .btn-sky:focus:not(:disabled) {
+      background-color: var(--sky-deep);
+      border-color: var(--sky-deep);
       color: #ffffff;
-      transform: translateY(-1px);
-      box-shadow: 0 10px 22px rgba(2, 132, 199, 0.28);
+      box-shadow: 0 6px 16px rgba(3, 105, 161, 0.22);
     }
 
-    .btn-outline-sky-teal {
-      border: 1.5px solid #0284c7;
-      color: #0369a1;
-      background: #ffffff;
+    .btn-outline-sky {
+      border: 1.5px solid var(--sky-mid);
+      color: var(--sky-deep);
+      background-color: #ffffff;
       font-weight: 600;
-      transition: all 0.16s ease;
+      transition: background-color 0.15s ease, color 0.15s ease;
     }
 
-    .btn-outline-sky-teal:hover {
-      background: linear-gradient(135deg, #e0f2fe 0%, #d1fae5 100%);
-      border-color: #0d9488;
-      color: #0c4a6e;
+    .btn-outline-sky:hover {
+      background-color: var(--sky-tint);
+      color: var(--sky-navy);
     }
 
     /* ---------------- MAIN APP SHELL ---------------- */
@@ -175,31 +154,30 @@
     }
 
     .topbar {
-      background: linear-gradient(90deg, #0c4a6e 0%, #0284c7 52%, #0d9488 100%);
+      background-color: var(--sky-deep);
       color: #ffffff;
       padding: 12px 20px;
-      box-shadow: 0 4px 20px rgba(12, 74, 110, 0.18);
+      box-shadow: 0 3px 12px rgba(12, 74, 110, 0.14);
       position: sticky;
       top: 0;
       z-index: 1020;
     }
 
     .topbar-logo {
-      width: 46px;
-      height: 46px;
+      width: 44px;
+      height: 44px;
       object-fit: contain;
       display: block;
-      background: rgba(255, 255, 255, 0.92);
+      background-color: #ffffff;
       border-radius: 50%;
-      padding: 4px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+      padding: 3px;
     }
 
     .nav-pill-btn {
-      border-radius: 12px;
+      border-radius: 10px;
       font-weight: 600;
-      padding: 7px 15px;
-      font-size: 0.96rem;
+      padding: 7px 14px;
+      font-size: 0.95rem;
     }
 
     .main-container {
@@ -209,58 +187,57 @@
     }
 
     .surface-card {
-      background: rgba(255, 255, 255, 0.96);
-      border-radius: 22px;
-      border: 1px solid #bae6fd;
-      box-shadow: 0 10px 28px rgba(2, 132, 199, 0.07);
+      background-color: #ffffff;
+      border-radius: 18px;
+      border: 1px solid var(--sky-border);
+      box-shadow: 0 6px 20px rgba(3, 105, 161, 0.05);
       padding: 24px;
     }
 
     .stat-box {
-      background: linear-gradient(145deg, #f0f9ff 0%, #ecfdf5 100%);
-      border: 1px solid #a7f3d0;
-      border-radius: 16px;
+      background-color: var(--sky-bg);
+      border: 1px solid var(--sky-border);
+      border-radius: 14px;
       padding: 16px;
     }
 
     .stat-value {
-      font-size: 1.55rem;
+      font-size: 1.5rem;
       font-weight: 700;
-      color: #0369a1;
+      color: var(--sky-deep);
       line-height: 1.2;
     }
 
     .form-control,
     .form-select {
-      border-radius: 12px;
-      border: 1.5px solid #bae6fd;
+      border-radius: 10px;
+      border: 1.5px solid #cbd5e1;
       padding: 10px 14px;
       font-size: 1rem;
-      color: var(--text-ink);
+      color: var(--ink-main);
       background-color: #ffffff;
     }
 
     .form-control:focus,
     .form-select:focus {
-      border-color: #0284c7;
-      box-shadow: 0 0 0 3.5px rgba(2, 132, 199, 0.16);
+      border-color: var(--sky-mid);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.14);
     }
 
     .table-wrap {
       overflow-x: auto;
-      border-radius: 14px;
-      border: 1px solid #bae6fd;
+      border-radius: 12px;
+      border: 1px solid var(--sky-border);
     }
 
     table.report-table th {
-      background: linear-gradient(90deg, #0369a1 0%, #0d9488 100%);
+      background-color: var(--sky-deep);
       color: #ffffff;
       font-weight: 600;
       font-size: 0.95rem;
       white-space: nowrap;
       vertical-align: middle;
       padding: 12px 11px;
-      border-color: rgba(255, 255, 255, 0.18);
     }
 
     table.report-table td {
@@ -278,20 +255,19 @@
       display: inline-block;
     }
 
-    .badge-internal { background: #d1fae5; color: #065f46; }
-    .badge-external { background: #e0f2fe; color: #0369a1; }
-    .badge-wisdom   { background: #ccfbf1; color: #115e59; }
+    .badge-internal { background-color: #e0f2fe; color: #0369a1; }
+    .badge-external { background-color: #dbeafe; color: #1d4ed8; }
+    .badge-wisdom   { background-color: #e0f7fa; color: #0e7490; }
 
     .mobile-cards-list { display: none; }
 
     .mobile-report-card {
-      background: #ffffff;
-      border: 1px solid #bae6fd;
-      border-left: 5px solid #0284c7;
-      border-radius: 16px;
+      background-color: #ffffff;
+      border: 1px solid var(--sky-border);
+      border-left: 4px solid var(--sky-mid);
+      border-radius: 14px;
       padding: 15px;
       margin-bottom: 12px;
-      box-shadow: 0 4px 14px rgba(2, 132, 199, 0.07);
     }
 
     .mobile-meta-row {
@@ -300,16 +276,16 @@
       gap: 8px;
       font-size: 0.94rem;
       padding: 4px 0;
-      border-bottom: 1px dashed #e0f2fe;
+      border-bottom: 1px dashed #e2e8f0;
     }
 
     .mobile-meta-row:last-of-type { border-bottom: none; }
     .mobile-bottom-nav { display: none; }
 
     .sig-pad-box {
-      border: 1.5px dashed #0284c7;
-      border-radius: 14px;
-      background: #ffffff;
+      border: 1.5px dashed var(--sky-mid);
+      border-radius: 12px;
+      background-color: #ffffff;
       overflow: hidden;
     }
 
@@ -319,7 +295,7 @@
       display: block;
       touch-action: none;
       cursor: crosshair;
-      background: #ffffff;
+      background-color: #ffffff;
     }
 
     .preview-thumb {
@@ -327,28 +303,32 @@
       height: 160px;
       object-fit: cover;
       border-radius: 12px;
-      border: 1px solid #bae6fd;
-      background: #f8fafc;
+      border: 1px solid var(--sky-border);
+      background-color: #f8fafc;
     }
 
-    /* ---------------- OFFICIAL A4 REPORT (คอลัมน์เดียว, สีดำทั้งหมด, หัวข้อ 18, เนื้อหา 16) ---------------- */
+    /* ---------------- OFFICIAL A4 REPORT (ไม่มีเส้นใต้/เส้นกรอบ ยกเว้นกรอบรูป, คอลัมน์เดียว, สีดำทั้งหมด, หัวข้อ 18, เนื้อหา 16) ---------------- */
     #previewModal .modal-dialog { max-width: 860px; }
 
     .a4-sheet,
     .a4-sheet * {
       font-family: 'Sarabun', sans-serif !important;
       color: #000000 !important;
+      border-top: none !important;
+      border-left: none !important;
+      border-right: none !important;
+      border-bottom: none !important;
+      box-shadow: none !important;
     }
 
     .a4-sheet {
-      background: #ffffff !important;
+      background-color: #ffffff !important;
       width: 100%;
       max-width: 210mm;
       min-height: 297mm;
       margin: 0 auto;
       padding: 15mm 18mm;
-      border: 1px solid #000000;
-      line-height: 1.5;
+      line-height: 1.55;
       font-size: 16px;
       display: flex;
       flex-direction: column;
@@ -357,9 +337,8 @@
 
     .a4-header {
       text-align: center;
-      border-bottom: 1.5px solid #000000;
-      padding-bottom: 10px;
-      margin-bottom: 14px;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
     }
 
     .a4-logo {
@@ -387,37 +366,35 @@
       font-weight: 700 !important;
       margin-top: 12px;
       margin-bottom: 6px;
-      border-bottom: 1px solid #000000;
-      padding-bottom: 2px;
     }
 
     .a4-single-col-list {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 4px;
       font-size: 16px;
     }
 
     .a4-row-line {
       font-size: 16px;
       line-height: 1.5;
-      padding: 2px 0;
-      border-bottom: 1px dotted #cccccc;
+      padding: 1px 0;
     }
 
     .a4-photos-stack {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 14px;
       margin-top: 8px;
       margin-bottom: 12px;
     }
 
+    /* คงกรอบของรูปภาพทั้ง 2 รูปไว้ตามคำขอ */
     .a4-photo-card {
-      border: 1px solid #000000;
+      border: 1px solid #000000 !important;
       border-radius: 6px;
       padding: 8px;
-      background: #ffffff;
+      background-color: #ffffff;
       text-align: center;
     }
 
@@ -429,9 +406,8 @@
 
     .a4-photo-img {
       width: 100%;
-      max-height: 195px;
+      max-height: 190px;
       object-fit: contain;
-      border-radius: 4px;
       display: block;
       margin: 0 auto;
     }
@@ -450,12 +426,11 @@
     }
 
     .a4-sig-img {
-      height: 60px;
+      height: 58px;
       max-width: 220px;
       object-fit: contain;
       display: block;
       margin: 4px auto;
-      border-bottom: 1px dotted #000000;
     }
 
     .inline-status {
@@ -469,8 +444,9 @@
     @media (max-width: 767.98px) {
       body { padding-bottom: 78px; }
       .main-container { margin: 14px auto 24px; padding: 0 12px; }
-      .surface-card { padding: 16px; border-radius: 18px; }
-      .login-card { padding: 26px 20px 24px; border-radius: 24px; }
+      .surface-card { padding: 16px; border-radius: 16px; }
+      .login-card { padding: 24px 18px 22px; border-radius: 20px; max-width: 100%; }
+      .login-title { font-size: 1.12rem; }
       .desktop-only-nav { display: none !important; }
       .desktop-table-wrap { display: none !important; }
       .mobile-cards-list { display: block; }
@@ -481,10 +457,9 @@
         bottom: 0;
         left: 0;
         right: 0;
-        background: rgba(255, 255, 255, 0.96);
-        backdrop-filter: blur(10px);
-        border-top: 1px solid #bae6fd;
-        box-shadow: 0 -6px 20px rgba(2, 132, 199, 0.12);
+        background-color: #ffffff;
+        border-top: 1px solid var(--sky-border);
+        box-shadow: 0 -4px 14px rgba(3, 105, 161, 0.1);
         z-index: 1030;
         padding: 8px 10px;
         gap: 8px;
@@ -492,7 +467,7 @@
 
       .mobile-bottom-nav button {
         flex: 1;
-        border-radius: 12px;
+        border-radius: 10px;
         font-weight: 600;
         font-size: 0.95rem;
         padding: 9px 6px;
@@ -503,39 +478,14 @@
         min-height: auto;
       }
     }
-
-    @media print {
-      @page {
-        size: A4 portrait;
-        margin: 8mm;
-      }
-      body * { visibility: hidden !important; }
-      #printableArea, #printableArea * {
-        visibility: visible !important;
-        color: #000000 !important;
-      }
-      #printableArea {
-        position: static !important;
-        width: 100% !important;
-        max-width: 100% !important;
-        min-height: auto !important;
-        padding: 0 !important;
-        margin: 0 !important;
-        border: none !important;
-        box-shadow: none !important;
-      }
-      .no-print { display: none !important; }
-    }
   </style>
 </head>
 <body>
 
-  <!-- 1. หน้า LOGIN ทันสมัย โทนฟ้า-เขียว โปร่งแสงรับภาพพื้นหลัง -->
+  <!-- 1. หน้า LOGIN โทนฟ้าสบายตา ขยายความกว้างรองรับชื่อระบบ -->
   <section id="loginScreen">
     <div class="login-card">
-      <div class="login-logo-ring">
-        <img id="loginLogo" src="" alt="โลโก้โรงเรียนพิมานพิทยาสรรค์" class="login-logo-img" />
-      </div>
+      <img id="loginLogo" src="" alt="โลโก้โรงเรียนพิมานพิทยาสรรค์" class="login-logo-img" />
 
       <div class="login-dept-pill">กลุ่มบริหารวิชาการ</div>
       <h1 class="login-title">ระบบรายงานแหล่งเรียนรู้และภูมิปัญญาท้องถิ่น</h1>
@@ -558,7 +508,7 @@
               required
             />
           </div>
-          <button type="submit" id="btnLoginSubmit" class="btn btn-sky-teal btn-lg w-100 rounded-3 py-2">
+          <button type="submit" id="btnLoginSubmit" class="btn btn-sky btn-lg w-100 rounded-3 py-2">
             <span id="loginBtnLabel">เข้าสู่ระบบ</span>
             <span id="loginSpinner" class="spinner-border spinner-border-sm ms-2 d-none"></span>
           </button>
@@ -609,13 +559,13 @@
               <h2 class="h5 fw-bold mb-0" id="listHeading" style="color:#0c4a6e;">รายการรายงานของฉัน</h2>
               <span class="badge rounded-pill" id="rolePillBadge">ผู้ใช้งาน</span>
             </div>
-            <p class="text-muted small mb-0" id="listDesc">แสดงเฉพาะรายงานที่คุณเป็นผู้บันทึก สามารถเพิ่ม ดู พิมพ์ แก้ไข หรือลบรายงานของตนเองได้</p>
+            <p class="text-muted small mb-0" id="listDesc">แสดงเฉพาะรายงานที่คุณเป็นผู้บันทึก สามารถเพิ่ม ดู พิมพ์ ดาวน์โหลด แก้ไข หรือลบรายงานของตนเองได้</p>
           </div>
           <div class="d-flex flex-wrap gap-2">
-            <button type="button" class="btn btn-outline-sky-teal rounded-3 px-3" onclick="loadReports()">
+            <button type="button" class="btn btn-outline-sky rounded-3 px-3" onclick="loadReports()">
               รีเฟรชข้อมูล
             </button>
-            <button type="button" class="btn btn-sky-teal rounded-3 px-4" onclick="openFormForCreate()">
+            <button type="button" class="btn btn-sky rounded-3 px-4" onclick="openFormForCreate()">
               + เพิ่มรายงานใหม่
             </button>
           </div>
@@ -675,7 +625,7 @@
             <h2 class="h5 fw-bold mb-1" id="formHeading" style="color:#0c4a6e;">เพิ่มรายงานแหล่งเรียนรู้และภูมิปัญญาท้องถิ่น</h2>
             <p class="text-muted small mb-0">กรอกข้อมูลให้ครบทั้ง 12 หัวข้อ แล้วกด "ดูรายงาน"</p>
           </div>
-          <button type="button" class="btn btn-outline-sky-teal rounded-3" onclick="switchView('list')">
+          <button type="button" class="btn btn-outline-sky rounded-3" onclick="switchView('list')">
             กลับไปหน้ารายการ
           </button>
         </div>
@@ -788,14 +738,14 @@
             <div class="col-md-6">
               <div class="d-flex align-items-center justify-content-between mb-1">
                 <label class="form-label fw-semibold mb-0">12. ลายมือชื่อผู้รายงาน <span class="text-danger">*</span></label>
-                <button type="button" class="btn btn-sm btn-outline-sky-teal rounded-3" onclick="clearSignaturePad()">
+                <button type="button" class="btn btn-sm btn-outline-sky rounded-3" onclick="clearSignaturePad()">
                   ล้างลายเซ็น
                 </button>
               </div>
               <div class="sig-pad-box">
                 <canvas id="sigCanvas"></canvas>
               </div>
-              <div id="existingSigHint" class="form-text fw-semibold d-none mt-1" style="color:#0d9488;">
+              <div id="existingSigHint" class="form-text fw-semibold d-none mt-1" style="color:#0369a1;">
                 มีลายมือชื่อเดิมอยู่แล้ว หากไม่เซ็นใหม่ ระบบจะใช้ลายมือชื่อเดิม
               </div>
             </div>
@@ -805,7 +755,7 @@
             <button type="button" class="btn btn-outline-secondary px-4 py-2 rounded-3 fw-semibold" onclick="switchView('list')">
               ยกเลิก
             </button>
-            <button type="button" class="btn btn-sky-teal px-4 py-2 rounded-3" onclick="openReportPreviewFromForm()">
+            <button type="button" class="btn btn-sky px-4 py-2 rounded-3" onclick="openReportPreviewFromForm()">
               ดูรายงาน
             </button>
           </div>
@@ -914,24 +864,24 @@
       </div>
     </main>
 
-    <nav class="mobile-bottom-nav no-print">
-      <button type="button" class="btn btn-sky-teal" id="mobNavListBtn" onclick="switchView('list')">
+    <nav class="mobile-bottom-nav">
+      <button type="button" class="btn btn-sky" id="mobNavListBtn" onclick="switchView('list')">
         รายการรายงาน
       </button>
-      <button type="button" class="btn btn-outline-sky-teal d-none" id="mobNavSummaryBtn" onclick="switchView('summary')">
+      <button type="button" class="btn btn-outline-sky d-none" id="mobNavSummaryBtn" onclick="switchView('summary')">
         สรุปสถิติ
       </button>
-      <button type="button" class="btn btn-sky-teal fw-bold" onclick="openFormForCreate()">
+      <button type="button" class="btn btn-sky fw-bold" onclick="openFormForCreate()">
         + เพิ่มรายงาน
       </button>
     </nav>
   </section>
 
-  <!-- 3. โมเดลดูรายงาน (A4, คอลัมน์เดียว, สีดำทั้งหมด, หัวข้อ 18, เนื้อหา 16) -->
+  <!-- 3. โมเดลดูรายงาน (A4, คอลัมน์เดียว, สีดำทั้งหมด, หัวข้อ 18, เนื้อหา 16, ไม่มีเส้นใต้/เส้นกรอบ ยกเว้นกรอบรูป) -->
   <div class="modal fade" id="previewModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-scrollable">
       <div class="modal-content rounded-4">
-        <div class="modal-header no-print">
+        <div class="modal-header">
           <h5 class="modal-title fw-bold" style="color:#0c4a6e;">ตรวจสอบความถูกต้องของรายงาน (A4)</h5>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="ปิด"></button>
         </div>
@@ -974,7 +924,7 @@
 
             <div class="a4-footer-sign">
               <div class="a4-sign-box">
-                <div class="a4-section-heading" style="border-bottom:none; margin-top:0; margin-bottom:4px;">ลายมือชื่อผู้รายงาน</div>
+                <div class="a4-section-heading" style="margin-top:0; margin-bottom:4px;">ลายมือชื่อผู้รายงาน</div>
                 <img id="pvSignature" src="" alt="ลายมือชื่อผู้รายงาน" class="a4-sig-img" />
                 <div class="mt-1"><strong>ผู้รายงาน:</strong> (<span id="pvReporterName"></span>)</div>
               </div>
@@ -982,15 +932,15 @@
           </div>
         </div>
 
-        <div class="modal-footer justify-content-between no-print">
+        <div class="modal-footer justify-content-between">
           <button type="button" class="btn btn-outline-secondary rounded-3 fw-semibold" data-bs-dismiss="modal">
             กลับไปแก้ไขข้อมูล
           </button>
           <div class="d-flex flex-wrap gap-2">
-            <button type="button" class="btn btn-outline-dark fw-semibold rounded-3" onclick="printSameAsDownload()">
+            <button type="button" class="btn btn-outline-sky rounded-3" onclick="printSameAsDownload()">
               พิมพ์รายงาน
             </button>
-            <button type="button" class="btn btn-sky-teal rounded-3" data-bs-toggle="modal" data-bs-target="#downloadModal">
+            <button type="button" class="btn btn-sky rounded-3" data-bs-toggle="modal" data-bs-target="#downloadModal">
               ดาวน์โหลดรายงาน
             </button>
           </div>
@@ -1015,7 +965,7 @@
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-outline-secondary rounded-3" data-bs-dismiss="modal">ปิด</button>
-          <button type="button" id="btnConfirmDownloadAndSave" class="btn btn-sky-teal rounded-3" onclick="downloadPdfAndSaveReport()">
+          <button type="button" id="btnConfirmDownloadAndSave" class="btn btn-sky rounded-3" onclick="downloadPdfAndSaveReport()">
             <span id="dlBtnText">ดาวน์โหลด PDF และบันทึกรายงาน</span>
             <span id="dlSpinner" class="spinner-border spinner-border-sm ms-2 d-none"></span>
           </button>
@@ -1052,7 +1002,7 @@
       GAS_WEB_APP_URL: 'https://script.google.com/macros/s/AKfycbx0GL6rokZf1yZgaLyvYtxLmHBlJ85bR6YuV00sqMrKLNg6Psnbd6nyGvGklgA8b8K-/exec',
       LOGO_URL: 'https://raw.githubusercontent.com/joodami/school-assets/main/logo.png',
       LOGIN_BG_URL: 'https://raw.githubusercontent.com/phiman-pssarabun/Learning_Site_Reports/main/PC/BG.jpg',
-      SESSION_KEY: 'piman_learning_site_session_v5'
+      SESSION_KEY: 'piman_learning_site_session_v6'
     };
 
     let currentUser = null;
@@ -1120,7 +1070,7 @@
       if (adminMode) {
         pill.textContent = 'ผู้ดูแลระบบ (เห็นทั้งหมด)';
         pill.className = 'badge rounded-pill text-white px-3 py-2';
-        pill.style.background = 'linear-gradient(135deg, #0284c7, #0d9488)';
+        pill.style.backgroundColor = '#0369a1';
         document.getElementById('listHeading').textContent = 'รายการรายงานทั้งหมดในระบบ';
         document.getElementById('listDesc').textContent = 'ผู้ดูแลระบบสามารถดู แก้ไข ลบ เพิ่มรายงาน พิมพ์ ดาวน์โหลด และสรุปสถิติภาพรวมได้';
         document.getElementById('roleScopeSubtitle').textContent = 'ผู้ดูแลระบบ • กลุ่มบริหารวิชาการ โรงเรียนพิมานพิทยาสรรค์';
@@ -1221,9 +1171,9 @@
       document.getElementById('navSummaryBtn').style.color = viewName === 'summary' ? '#0369a1' : '';
 
       document.getElementById('mobNavListBtn').className =
-        viewName === 'list' ? 'btn btn-sky-teal' : 'btn btn-outline-sky-teal';
+        viewName === 'list' ? 'btn btn-sky' : 'btn btn-outline-sky';
       document.getElementById('mobNavSummaryBtn').className =
-        viewName === 'summary' ? 'btn btn-sky-teal' : 'btn btn-outline-sky-teal';
+        viewName === 'summary' ? 'btn btn-sky' : 'btn btn-outline-sky';
 
       if (viewName === 'form') {
         setTimeout(() => resizeSignatureCanvas(), 60);
@@ -1322,7 +1272,7 @@
           <td>${escapeHtml(r.subject_group)}</td>
           <td><span class="${getTypeBadgeClass(r.site_type)}">${escapeHtml(r.site_type)}</span></td>
           <td class="text-center">
-            <button type="button" class="btn btn-sm btn-outline-sky-teal rounded-2" onclick="openSavedReportPreview('${escapeJs(r.report_id)}')">
+            <button type="button" class="btn btn-sm btn-outline-sky rounded-2" onclick="openSavedReportPreview('${escapeJs(r.report_id)}')">
               ดูรายงาน
             </button>
           </td>
@@ -1363,7 +1313,7 @@
             <span class="text-end">${escapeHtml(r.subject_group)}</span>
           </div>
           <div class="d-flex gap-2 mt-3 pt-2 border-top">
-            <button type="button" class="btn btn-sky-teal btn-sm flex-fill rounded-3 py-2" onclick="openSavedReportPreview('${escapeJs(r.report_id)}')">
+            <button type="button" class="btn btn-sky btn-sm flex-fill rounded-3 py-2" onclick="openSavedReportPreview('${escapeJs(r.report_id)}')">
               ดูรายงาน
             </button>
             <button type="button" class="btn btn-warning btn-sm rounded-3 px-3 py-2 fw-semibold" onclick="openFormForEdit('${escapeJs(r.report_id)}')">
@@ -1720,7 +1670,7 @@
         margin: 5,
         filename: `${fileBaseName}.pdf`,
         image: { type: 'jpeg', quality: 0.96 },
-        html2canvas: { scale: 2, useCORS: true, scrollY: 0 },
+        html2canvas: { scale: 2, useCORS: true, allowTaint: true, scrollY: 0 },
         jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
       }).from(element);
     }
@@ -1730,7 +1680,7 @@
         const pdfBlobUrl = await buildPdfWorker().output('bloburl');
         window.open(pdfBlobUrl, '_blank');
       } catch (err) {
-        window.print();
+        showBanner('ไม่สามารถเปิดหน้าต่าง PDF สำหรับพิมพ์ได้', 'danger');
       }
     }
 
