@@ -307,7 +307,7 @@
       background-color: #f8fafc;
     }
 
-    /* ---------------- OFFICIAL A4 REPORT (ไม่มีเส้นใต้/เส้นกรอบ ยกเว้นกรอบรูป, คอลัมน์เดียว, สีดำทั้งหมด, หัวข้อ 18, เนื้อหา 16) ---------------- */
+    /* ---------------- OFFICIAL A4 REPORT ---------------- */
     #previewModal .modal-dialog { max-width: 860px; }
 
     .a4-sheet,
@@ -327,7 +327,7 @@
       max-width: 210mm;
       min-height: 297mm;
       margin: 0 auto;
-      padding: 15mm 18mm;
+      padding: 14mm 18mm;
       line-height: 1.55;
       font-size: 16px;
       display: flex;
@@ -337,13 +337,13 @@
 
     .a4-header {
       text-align: center;
-      padding-bottom: 8px;
-      margin-bottom: 10px;
+      padding-bottom: 6px;
+      margin-bottom: 8px;
     }
 
     .a4-logo {
-      width: 72px;
-      height: 72px;
+      width: 68px;
+      height: 68px;
       object-fit: contain;
       display: block;
       margin: 0 auto 6px;
@@ -365,37 +365,39 @@
       font-size: 18px !important;
       font-weight: 700 !important;
       margin-top: 12px;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
 
-    .a4-single-col-list {
+    .a4-info-list {
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 5px;
       font-size: 16px;
     }
 
-    .a4-row-line {
+    .a4-info-row {
       font-size: 16px;
-      line-height: 1.5;
-      padding: 1px 0;
+      line-height: 1.55;
     }
 
-    .a4-photos-stack {
-      display: flex;
-      flex-direction: column;
+    /* ภาพประกอบ 2 คอลัมน์ คงกรอบรูปไว้ */
+    .a4-photos-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
       gap: 14px;
       margin-top: 8px;
       margin-bottom: 12px;
     }
 
-    /* คงกรอบของรูปภาพทั้ง 2 รูปไว้ตามคำขอ */
     .a4-photo-card {
       border: 1px solid #000000 !important;
       border-radius: 6px;
       padding: 8px;
       background-color: #ffffff;
       text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
 
     .a4-photo-label {
@@ -406,7 +408,7 @@
 
     .a4-photo-img {
       width: 100%;
-      max-height: 190px;
+      height: 185px;
       object-fit: contain;
       display: block;
       margin: 0 auto;
@@ -416,18 +418,25 @@
       display: flex;
       justify-content: flex-end;
       margin-top: 10px;
-      padding-top: 6px;
+      padding-top: 4px;
     }
 
     .a4-sign-box {
       width: 280px;
       text-align: center;
       font-size: 16px;
+      line-height: 1.45;
+    }
+
+    .a4-sign-line {
+      font-size: 16px;
+      font-weight: 600;
+      margin: 2px 0;
     }
 
     .a4-sig-img {
-      height: 58px;
-      max-width: 220px;
+      height: 54px;
+      max-width: 210px;
       object-fit: contain;
       display: block;
       margin: 4px auto;
@@ -477,12 +486,21 @@
         padding: 12mm;
         min-height: auto;
       }
+
+      .a4-photos-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+
+      .a4-photo-img {
+        height: 135px;
+      }
     }
   </style>
 </head>
 <body>
 
-  <!-- 1. หน้า LOGIN โทนฟ้าสบายตา ขยายความกว้างรองรับชื่อระบบ -->
+  <!-- 1. หน้า LOGIN โทนฟ้าสบายตา -->
   <section id="loginScreen">
     <div class="login-card">
       <img id="loginLogo" src="" alt="โลโก้โรงเรียนพิมานพิทยาสรรค์" class="login-logo-img" />
@@ -877,7 +895,7 @@
     </nav>
   </section>
 
-  <!-- 3. โมเดลดูรายงาน (A4, คอลัมน์เดียว, สีดำทั้งหมด, หัวข้อ 18, เนื้อหา 16, ไม่มีเส้นใต้/เส้นกรอบ ยกเว้นกรอบรูป) -->
+  <!-- 3. โมเดลดูรายงาน (A4, รูป 2 คอลัมน์, เว้นวรรค + : หลังหัวข้อ, ลงชื่อ 4 บรรทัด) -->
   <div class="modal fade" id="previewModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-scrollable">
       <div class="modal-content rounded-4">
@@ -896,21 +914,21 @@
               </div>
 
               <div class="a4-section-heading">ข้อมูลรายงาน</div>
-              <div class="a4-single-col-list">
-                <div class="a4-row-line"><strong>ชื่อกิจกรรม:</strong> <span id="pvActivityName"></span></div>
-                <div class="a4-row-line"><strong>ชื่อแหล่งเรียนรู้:</strong> <span id="pvSiteName"></span></div>
-                <div class="a4-row-line"><strong>วันที่ในการศึกษา:</strong> <span id="pvStudyDate"></span></div>
-                <div class="a4-row-line"><strong>ภาคเรียนที่ / ปีการศึกษา:</strong> <span id="pvTermYear"></span></div>
-                <div class="a4-row-line"><strong>กลุ่มบริหารงาน:</strong> <span id="pvAdminGroup"></span></div>
-                <div class="a4-row-line"><strong>กลุ่มสาระการเรียนรู้:</strong> <span id="pvSubjectGroup"></span></div>
-                <div class="a4-row-line"><strong>ประเภทแหล่งเรียนรู้:</strong> <span id="pvSiteType"></span></div>
-                <div class="a4-row-line"><strong>จำนวนนักเรียน:</strong> <span id="pvStudentCount"></span></div>
-                <div class="a4-row-line"><strong>จำนวนครู:</strong> <span id="pvTeacherCount"></span></div>
-                <div class="a4-row-line"><strong>จำนวนผู้เข้าร่วมรวม:</strong> <span id="pvTotalPeople"></span></div>
+              <div class="a4-info-list">
+                <div class="a4-info-row"><strong>ชื่อกิจกรรม :</strong> <span id="pvActivityName"></span></div>
+                <div class="a4-info-row"><strong>ชื่อแหล่งเรียนรู้ :</strong> <span id="pvSiteName"></span></div>
+                <div class="a4-info-row"><strong>วันที่ในการศึกษา :</strong> <span id="pvStudyDate"></span></div>
+                <div class="a4-info-row"><strong>ภาคเรียนที่ / ปีการศึกษา :</strong> <span id="pvTermYear"></span></div>
+                <div class="a4-info-row"><strong>กลุ่มบริหารงาน :</strong> <span id="pvAdminGroup"></span></div>
+                <div class="a4-info-row"><strong>กลุ่มสาระการเรียนรู้ :</strong> <span id="pvSubjectGroup"></span></div>
+                <div class="a4-info-row"><strong>ประเภทแหล่งเรียนรู้ :</strong> <span id="pvSiteType"></span></div>
+                <div class="a4-info-row"><strong>จำนวนนักเรียน :</strong> <span id="pvStudentCount"></span></div>
+                <div class="a4-info-row"><strong>จำนวนครู :</strong> <span id="pvTeacherCount"></span></div>
+                <div class="a4-info-row"><strong>จำนวนผู้เข้าร่วมรวม :</strong> <span id="pvTotalPeople"></span></div>
               </div>
 
               <div class="a4-section-heading">ภาพประกอบ</div>
-              <div class="a4-photos-stack">
+              <div class="a4-photos-grid">
                 <div class="a4-photo-card">
                   <div class="a4-photo-label">ภาพประกอบที่ 1</div>
                   <img id="pvImg1" src="" alt="ภาพประกอบ 1" class="a4-photo-img" />
@@ -924,9 +942,10 @@
 
             <div class="a4-footer-sign">
               <div class="a4-sign-box">
-                <div class="a4-section-heading" style="margin-top:0; margin-bottom:4px;">ลายมือชื่อผู้รายงาน</div>
+                <div class="a4-sign-line">ลงชื่อ</div>
                 <img id="pvSignature" src="" alt="ลายมือชื่อผู้รายงาน" class="a4-sig-img" />
-                <div class="mt-1"><strong>ผู้รายงาน:</strong> (<span id="pvReporterName"></span>)</div>
+                <div class="a4-sign-line">(<span id="pvReporterName"></span>)</div>
+                <div class="a4-sign-line">ผู้รายงาน</div>
               </div>
             </div>
           </div>
@@ -1002,7 +1021,7 @@
       GAS_WEB_APP_URL: 'https://script.google.com/macros/s/AKfycbx0GL6rokZf1yZgaLyvYtxLmHBlJ85bR6YuV00sqMrKLNg6Psnbd6nyGvGklgA8b8K-/exec',
       LOGO_URL: 'https://raw.githubusercontent.com/joodami/school-assets/main/logo.png',
       LOGIN_BG_URL: 'https://raw.githubusercontent.com/phiman-pssarabun/Learning_Site_Reports/main/PC/BG.jpg',
-      SESSION_KEY: 'piman_learning_site_session_v6'
+      SESSION_KEY: 'piman_learning_site_session_v7'
     };
 
     let currentUser = null;
