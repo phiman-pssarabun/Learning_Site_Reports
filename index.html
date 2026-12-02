@@ -11,12 +11,13 @@
   <script src="https://cdn.jsdelivr.net/npm/html2pdf.js@0.10.1/dist/html2pdf.bundle.min.js"></script>
   <style>
     :root {
-      --forest-dark: #064e3b;
-      --forest-mid: #065f46;
-      --forest-accent: #047857;
-      --sage-bg: #f3f7f5;
-      --card-border: #d8e5de;
-      --text-main: #0f291e;
+      --bg-deep: #071e18;
+      --bg-forest: #0d3b2e;
+      --bg-pine: #145340;
+      --accent-gold: #d9a441;
+      --surface-tint: #f4f8f6;
+      --card-border: #d5e3dc;
+      --text-ink: #0c221b;
     }
 
     * {
@@ -26,35 +27,53 @@
 
     body {
       font-family: 'Sarabun', sans-serif;
-      background-color: var(--sage-bg);
-      color: var(--text-main);
+      background-color: var(--surface-tint);
+      color: var(--text-ink);
       margin: 0;
       font-size: 16px;
     }
 
+    /* ---------------- LOGIN SCREEN WITH BACKGROUND IMAGE ---------------- */
     #loginScreen {
+      position: relative;
       min-height: 100vh;
-      background: linear-gradient(155deg, #022c22 0%, #064e3b 52%, #047857 100%);
+      background-image: url('https://raw.githubusercontent.com/phiman-pssarabun/Learning_Site_Reports/main/PC/Backgruo.png');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 20px;
+      overflow: hidden;
+    }
+
+    #loginScreen::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(150deg, rgba(7, 30, 24, 0.56) 0%, rgba(13, 59, 46, 0.44) 55%, rgba(7, 30, 24, 0.62) 100%);
+      z-index: 1;
     }
 
     .login-card {
+      position: relative;
+      z-index: 2;
       width: 100%;
       max-width: 430px;
-      background: #ffffff;
-      border-radius: 24px;
-      box-shadow: 0 24px 55px rgba(2, 44, 34, 0.38);
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 26px;
+      box-shadow: 0 24px 60px rgba(4, 20, 15, 0.42);
       overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.65);
     }
 
     .login-top {
-      background: linear-gradient(160deg, #064e3b 0%, #065f46 100%);
+      background: linear-gradient(160deg, rgba(7, 30, 24, 0.92) 0%, rgba(20, 83, 64, 0.90) 100%);
       color: #ffffff;
-      padding: 30px 24px 24px;
+      padding: 28px 24px 22px;
       text-align: center;
     }
 
@@ -63,36 +82,37 @@
       height: 96px;
       object-fit: contain;
       display: block;
-      margin: 0 auto 14px;
-      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.28));
+      margin: 0 auto 12px;
+      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.35));
     }
 
     .btn-forest {
-      background: linear-gradient(135deg, #065f46 0%, #047857 100%);
+      background: linear-gradient(135deg, #0d3b2e 0%, #145340 100%);
       border: none;
       color: #ffffff;
       font-weight: 600;
-      transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s ease;
     }
 
     .btn-forest:hover:not(:disabled),
     .btn-forest:focus:not(:disabled) {
-      background: linear-gradient(135deg, #064e3b 0%, #065f46 100%);
+      background: linear-gradient(135deg, #071e18 0%, #0d3b2e 100%);
       color: #ffffff;
       transform: translateY(-1px);
-      box-shadow: 0 8px 20px rgba(6, 78, 59, 0.28);
+      box-shadow: 0 8px 20px rgba(7, 30, 24, 0.3);
     }
 
+    /* ---------------- MAIN APP SHELL ---------------- */
     #appScreen {
       display: none;
       min-height: 100vh;
     }
 
     .topbar {
-      background: linear-gradient(90deg, #022c22 0%, #064e3b 55%, #065f46 100%);
+      background: linear-gradient(90deg, #071e18 0%, #0d3b2e 55%, #145340 100%);
       color: #ffffff;
       padding: 12px 20px;
-      box-shadow: 0 4px 16px rgba(2, 44, 34, 0.18);
+      box-shadow: 0 4px 18px rgba(7, 30, 24, 0.2);
       position: sticky;
       top: 0;
       z-index: 1020;
@@ -103,7 +123,7 @@
       height: 46px;
       object-fit: contain;
       display: block;
-      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.25));
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.3));
     }
 
     .nav-pill-btn {
@@ -123,13 +143,13 @@
       background: #ffffff;
       border-radius: 20px;
       border: 1px solid var(--card-border);
-      box-shadow: 0 8px 26px rgba(6, 78, 59, 0.06);
+      box-shadow: 0 8px 26px rgba(7, 30, 24, 0.06);
       padding: 24px;
     }
 
     .stat-box {
-      background: #f4faf7;
-      border: 1px solid #cce3d8;
+      background: #f2f7f5;
+      border: 1px solid #c9dcd3;
       border-radius: 16px;
       padding: 16px;
     }
@@ -137,23 +157,24 @@
     .stat-value {
       font-size: 1.5rem;
       font-weight: 700;
-      color: #064e3b;
+      color: #0d3b2e;
       line-height: 1.2;
     }
 
     .form-control,
     .form-select {
       border-radius: 12px;
-      border: 1.5px solid #cbd9d2;
+      border: 1.5px solid #c5d6ce;
       padding: 10px 14px;
       font-size: 1rem;
-      color: var(--text-main);
+      color: var(--text-ink);
+      background-color: rgba(255, 255, 255, 0.95);
     }
 
     .form-control:focus,
     .form-select:focus {
-      border-color: var(--forest-accent);
-      box-shadow: 0 0 0 3.5px rgba(4, 120, 87, 0.14);
+      border-color: #145340;
+      box-shadow: 0 0 0 3.5px rgba(20, 83, 64, 0.14);
     }
 
     .table-wrap {
@@ -163,7 +184,7 @@
     }
 
     table.report-table th {
-      background-color: #064e3b;
+      background-color: #0d3b2e;
       color: #ffffff;
       font-weight: 600;
       font-size: 0.95rem;
@@ -187,40 +208,39 @@
       display: inline-block;
     }
 
-    .badge-internal { background: #d1fae5; color: #065f46; }
-    .badge-external { background: #e0f2fe; color: #075985; }
-    .badge-wisdom   { background: #fef3c7; color: #92400e; }
+    .badge-internal { background: #d6ebe3; color: #0d3b2e; }
+    .badge-external { background: #e1eff5; color: #124559; }
+    .badge-wisdom   { background: #f7ebd2; color: #6e4709; }
 
     .mobile-cards-list { display: none; }
 
     .mobile-report-card {
       background: #ffffff;
       border: 1px solid var(--card-border);
-      border-left: 5px solid var(--forest-accent);
+      border-left: 5px solid #145340;
       border-radius: 16px;
       padding: 15px;
       margin-bottom: 12px;
-      box-shadow: 0 4px 14px rgba(6, 78, 59, 0.06);
+      box-shadow: 0 4px 14px rgba(7, 30, 24, 0.06);
     }
 
     .mobile-meta-row {
       display: flex;
       justify-content: space-between;
       gap: 8px;
-      font-size: 0.92rem;
+      font-size: 0.94rem;
       padding: 4px 0;
-      border-bottom: 1px dashed #e6efea;
+      border-bottom: 1px dashed #e3ede8;
     }
 
     .mobile-meta-row:last-of-type { border-bottom: none; }
     .mobile-bottom-nav { display: none; }
 
     .sig-pad-box {
-      border: 1.5px dashed #047857;
+      border: 1.5px dashed #145340;
       border-radius: 14px;
       background: #ffffff;
       overflow: hidden;
-      box-shadow: inset 0 1px 4px rgba(6, 78, 59, 0.06);
     }
 
     #sigCanvas {
@@ -241,19 +261,23 @@
       background: #f8fafc;
     }
 
-    #previewModal .modal-dialog { max-width: 880px; }
+    /* ---------------- OFFICIAL A4 REPORT (คอลัมน์เดียว, สีดำทั้งหมด, หัวข้อ 18, เนื้อหา 16) ---------------- */
+    #previewModal .modal-dialog { max-width: 860px; }
+
+    .a4-sheet,
+    .a4-sheet * {
+      font-family: 'Sarabun', sans-serif !important;
+      color: #000000 !important;
+    }
 
     .a4-sheet {
-      font-family: 'Sarabun', sans-serif;
-      color: #111827;
-      background: #ffffff;
+      background: #ffffff !important;
       width: 100%;
       max-width: 210mm;
       min-height: 297mm;
       margin: 0 auto;
-      padding: 16mm 18mm;
-      border: 1px solid #cbd5e1;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      padding: 15mm 18mm;
+      border: 1px solid #000000;
       line-height: 1.5;
       font-size: 16px;
       display: flex;
@@ -263,73 +287,81 @@
 
     .a4-header {
       text-align: center;
-      border-bottom: 2px solid #064e3b;
+      border-bottom: 1.5px solid #000000;
       padding-bottom: 10px;
       margin-bottom: 14px;
     }
 
     .a4-logo {
-      width: 74px;
-      height: 74px;
+      width: 72px;
+      height: 72px;
       object-fit: contain;
       display: block;
       margin: 0 auto 6px;
     }
 
     .a4-title {
-      font-size: 22px;
-      font-weight: 700;
-      color: #064e3b;
+      font-size: 18px !important;
+      font-weight: 700 !important;
       margin: 0;
     }
 
     .a4-subtitle {
-      font-size: 17px;
-      font-weight: 600;
-      color: #065f46;
+      font-size: 18px !important;
+      font-weight: 700 !important;
       margin-top: 2px;
     }
 
-    .a4-info-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px 18px;
-      margin-bottom: 14px;
+    .a4-section-heading {
+      font-size: 18px !important;
+      font-weight: 700 !important;
+      margin-top: 12px;
+      margin-bottom: 6px;
+      border-bottom: 1px solid #000000;
+      padding-bottom: 2px;
     }
 
-    .a4-info-item {
-      border-bottom: 1px dashed #d8e5de;
-      padding-bottom: 4px;
+    .a4-single-col-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 16px;
     }
 
-    .a4-photos-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-      margin-top: 10px;
-      margin-bottom: 14px;
+    .a4-row-line {
+      font-size: 16px;
+      line-height: 1.5;
+      padding: 2px 0;
+      border-bottom: 1px dotted #cccccc;
+    }
+
+    .a4-photos-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 8px;
+      margin-bottom: 12px;
     }
 
     .a4-photo-card {
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
+      border: 1px solid #000000;
+      border-radius: 6px;
       padding: 8px;
-      background: #f9fbfa;
+      background: #ffffff;
       text-align: center;
     }
 
     .a4-photo-label {
-      font-size: 14.5px;
-      font-weight: 600;
-      color: #1f2937;
+      font-size: 16px !important;
+      font-weight: 700 !important;
       margin-bottom: 6px;
     }
 
     .a4-photo-img {
       width: 100%;
-      height: 178px;
-      object-fit: cover;
-      border-radius: 6px;
+      max-height: 195px;
+      object-fit: contain;
+      border-radius: 4px;
       display: block;
       margin: 0 auto;
     }
@@ -338,28 +370,29 @@
       display: flex;
       justify-content: flex-end;
       margin-top: 10px;
-      padding-top: 8px;
+      padding-top: 6px;
     }
 
     .a4-sign-box {
-      width: 265px;
+      width: 280px;
       text-align: center;
+      font-size: 16px;
     }
 
     .a4-sig-img {
-      height: 62px;
-      max-width: 215px;
+      height: 60px;
+      max-width: 220px;
       object-fit: contain;
       display: block;
       margin: 4px auto;
-      border-bottom: 1px dotted #374151;
+      border-bottom: 1px dotted #000000;
     }
 
     .inline-status {
       display: none;
       border-radius: 12px;
       padding: 10px 14px;
-      font-size: 0.95rem;
+      font-size: 0.96rem;
       margin-bottom: 14px;
     }
 
@@ -379,7 +412,7 @@
         right: 0;
         background: #ffffff;
         border-top: 1px solid var(--card-border);
-        box-shadow: 0 -6px 20px rgba(6, 78, 59, 0.12);
+        box-shadow: 0 -6px 20px rgba(7, 30, 24, 0.12);
         z-index: 1030;
         padding: 8px 10px;
         gap: 8px;
@@ -393,23 +426,29 @@
         padding: 9px 6px;
       }
 
-      .a4-sheet { padding: 12mm; min-height: auto; }
-      .a4-info-grid, .a4-photos-grid { grid-template-columns: 1fr; }
+      .a4-sheet {
+        padding: 12mm;
+        min-height: auto;
+      }
     }
 
     @media print {
-      @page { size: A4 portrait; margin: 10mm; }
+      @page {
+        size: A4 portrait;
+        margin: 8mm;
+      }
       body * { visibility: hidden !important; }
-      #printableArea, #printableArea * { visibility: visible !important; }
+      #printableArea, #printableArea * {
+        visibility: visible !important;
+        color: #000000 !important;
+      }
       #printableArea {
-        position: fixed;
-        left: 0;
-        top: 0;
-        width: 100%;
-        max-width: 100%;
-        min-height: auto;
-        padding: 0;
-        margin: 0;
+        position: static !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-height: auto !important;
+        padding: 0 !important;
+        margin: 0 !important;
         border: none !important;
         box-shadow: none !important;
       }
@@ -424,7 +463,7 @@
     <div class="login-card">
       <div class="login-top">
         <img id="loginLogo" src="" alt="โลโก้โรงเรียนพิมานพิทยาสรรค์" class="login-logo-img" />
-        <div class="badge rounded-pill bg-light text-dark mb-2 px-3 py-1" style="font-size:0.88rem; font-weight:600;">
+        <div class="badge rounded-pill bg-light text-dark mb-2 px-3 py-1" style="font-size:0.9rem; font-weight:600;">
           กลุ่มบริหารวิชาการ
         </div>
         <h1 class="h5 fw-bold mb-1">ระบบรายงานแหล่งเรียนรู้และภูมิปัญญาท้องถิ่น</h1>
@@ -468,7 +507,7 @@
         </div>
 
         <div class="desktop-only-nav d-flex flex-wrap align-items-center gap-2">
-          <button type="button" class="btn btn-light nav-pill-btn text-success" id="navListBtn" onclick="switchView('list')">
+          <button type="button" class="btn btn-light nav-pill-btn" style="color:#0d3b2e;" id="navListBtn" onclick="switchView('list')">
             รายการรายงาน
           </button>
           <button type="button" class="btn btn-outline-light nav-pill-btn d-none" id="navSummaryBtn" onclick="switchView('summary')">
@@ -489,18 +528,18 @@
     <main class="main-container">
       <div id="globalBanner" class="alert inline-status" role="alert"></div>
 
-      <!-- 2A. หน้าของตนเอง (ผู้ใช้) หรือ ภาพรวมทั้งหมด (ผู้ดูแลระบบ) -->
+      <!-- 2A. หน้าของผู้ใช้ทั่วไป (เฉพาะของตัวเอง) หรือ ผู้ดูแลระบบ (ภาพรวมทั้งหมด) -->
       <div id="viewList" class="surface-card">
         <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
           <div>
             <div class="d-flex align-items-center gap-2 mb-1">
-              <h2 class="h5 fw-bold mb-0" id="listHeading" style="color:#064e3b;">รายการรายงานของฉัน</h2>
+              <h2 class="h5 fw-bold mb-0" id="listHeading" style="color:#0d3b2e;">รายการรายงานของฉัน</h2>
               <span class="badge rounded-pill" id="rolePillBadge">ผู้ใช้งาน</span>
             </div>
             <p class="text-muted small mb-0" id="listDesc">แสดงเฉพาะรายงานที่คุณเป็นผู้บันทึก สามารถเพิ่ม ดู พิมพ์ แก้ไข หรือลบรายงานของตนเองได้</p>
           </div>
           <div class="d-flex flex-wrap gap-2">
-            <button type="button" class="btn btn-outline-success rounded-3 px-3 fw-semibold" onclick="loadReports()">
+            <button type="button" class="btn btn-outline-success rounded-3 px-3 fw-semibold" style="color:#0d3b2e; border-color:#145340;" onclick="loadReports()">
               รีเฟรชข้อมูล
             </button>
             <button type="button" class="btn btn-forest rounded-3 px-4" onclick="openFormForCreate()">
@@ -560,7 +599,7 @@
       <div id="viewForm" class="surface-card d-none">
         <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 pb-3 mb-4 border-bottom">
           <div>
-            <h2 class="h5 fw-bold mb-1" id="formHeading" style="color:#064e3b;">เพิ่มรายงานแหล่งเรียนรู้และภูมิปัญญาท้องถิ่น</h2>
+            <h2 class="h5 fw-bold mb-1" id="formHeading" style="color:#0d3b2e;">เพิ่มรายงานแหล่งเรียนรู้และภูมิปัญญาท้องถิ่น</h2>
             <p class="text-muted small mb-0">กรอกข้อมูลให้ครบทั้ง 12 หัวข้อ แล้วกด "ดูรายงาน"</p>
           </div>
           <button type="button" class="btn btn-outline-secondary rounded-3 fw-semibold" onclick="switchView('list')">
@@ -676,7 +715,7 @@
             <div class="col-md-6">
               <div class="d-flex align-items-center justify-content-between mb-1">
                 <label class="form-label fw-semibold mb-0">12. ลายมือชื่อผู้รายงาน <span class="text-danger">*</span></label>
-                <button type="button" class="btn btn-sm btn-outline-success rounded-3" onclick="clearSignaturePad()">
+                <button type="button" class="btn btn-sm btn-outline-success rounded-3" style="color:#0d3b2e; border-color:#145340;" onclick="clearSignaturePad()">
                   ล้างลายเซ็น
                 </button>
               </div>
@@ -704,7 +743,7 @@
       <div id="viewSummary" class="surface-card d-none">
         <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
           <div>
-            <h2 class="h5 fw-bold mb-1" style="color:#064e3b;">สรุปรายงานข้อมูลและสถิติภาพรวมทั้งระบบ</h2>
+            <h2 class="h5 fw-bold mb-1" style="color:#0d3b2e;">สรุปรายงานข้อมูลและสถิติภาพรวมทั้งระบบ</h2>
             <p class="text-muted small mb-0">สำหรับผู้ดูแลระบบ แยกตามปีการศึกษาและประเภทแหล่งเรียนรู้</p>
           </div>
 
@@ -744,7 +783,7 @@
         </div>
 
         <div class="mb-4">
-          <h3 class="h6 fw-bold mb-2" style="color:#065f46;">1. ตารางสรุปแหล่งเรียนรู้ภายใน</h3>
+          <h3 class="h6 fw-bold mb-2" style="color:#0d3b2e;">1. ตารางสรุปแหล่งเรียนรู้ภายใน</h3>
           <div class="table-wrap">
             <table class="table table-bordered table-hover report-table mb-0">
               <thead>
@@ -763,7 +802,7 @@
         </div>
 
         <div class="mb-4">
-          <h3 class="h6 fw-bold mb-2" style="color:#065f46;">2. ตารางสรุปแหล่งเรียนรู้ภายนอก</h3>
+          <h3 class="h6 fw-bold mb-2" style="color:#0d3b2e;">2. ตารางสรุปแหล่งเรียนรู้ภายนอก</h3>
           <div class="table-wrap">
             <table class="table table-bordered table-hover report-table mb-0">
               <thead>
@@ -782,7 +821,7 @@
         </div>
 
         <div>
-          <h3 class="h6 fw-bold mb-2" style="color:#065f46;">3. ตารางสรุปภูมิปัญญาท้องถิ่น</h3>
+          <h3 class="h6 fw-bold mb-2" style="color:#0d3b2e;">3. ตารางสรุปภูมิปัญญาท้องถิ่น</h3>
           <div class="table-wrap">
             <table class="table table-bordered table-hover report-table mb-0">
               <thead>
@@ -806,21 +845,21 @@
       <button type="button" class="btn btn-forest" id="mobNavListBtn" onclick="switchView('list')">
         รายการรายงาน
       </button>
-      <button type="button" class="btn btn-outline-success d-none" id="mobNavSummaryBtn" onclick="switchView('summary')">
+      <button type="button" class="btn btn-outline-success d-none" style="color:#0d3b2e; border-color:#145340;" id="mobNavSummaryBtn" onclick="switchView('summary')">
         สรุปสถิติ
       </button>
-      <button type="button" class="btn btn-success fw-bold" onclick="openFormForCreate()">
+      <button type="button" class="btn btn-success fw-bold" style="background-color:#145340; border-color:#145340;" onclick="openFormForCreate()">
         + เพิ่มรายงาน
       </button>
     </nav>
   </section>
 
-  <!-- 3. โมเดลดูรายงาน (A4 PREVIEW) -->
+  <!-- 3. โมเดลดูรายงาน (A4, คอลัมน์เดียว, สีดำทั้งหมด, หัวข้อ 18, เนื้อหา 16) -->
   <div class="modal fade" id="previewModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-scrollable">
       <div class="modal-content rounded-4">
         <div class="modal-header no-print">
-          <h5 class="modal-title fw-bold" style="color:#064e3b;">ตรวจสอบความถูกต้องของรายงาน (A4)</h5>
+          <h5 class="modal-title fw-bold" style="color:#0d3b2e;">ตรวจสอบความถูกต้องของรายงาน (A4)</h5>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="ปิด"></button>
         </div>
 
@@ -829,24 +868,26 @@
             <div>
               <div class="a4-header">
                 <img id="previewSchoolLogo" src="" alt="โลโก้โรงเรียนพิมานพิทยาสรรค์" class="a4-logo" />
-                <h2 class="a4-title">รายงานแหล่งเรียนรู้และภูมิปัญญาท้องถิ่น</h2>
+                <div class="a4-title">รายงานแหล่งเรียนรู้และภูมิปัญญาท้องถิ่น</div>
                 <div class="a4-subtitle">กลุ่มบริหารวิชาการ</div>
               </div>
 
-              <div class="a4-info-grid">
-                <div class="a4-info-item"><strong>ชื่อกิจกรรม:</strong> <span id="pvActivityName"></span></div>
-                <div class="a4-info-item"><strong>ชื่อแหล่งเรียนรู้:</strong> <span id="pvSiteName"></span></div>
-                <div class="a4-info-item"><strong>วันที่ในการศึกษา:</strong> <span id="pvStudyDate"></span></div>
-                <div class="a4-info-item"><strong>ภาคเรียนที่ / ปีการศึกษา:</strong> <span id="pvTermYear"></span></div>
-                <div class="a4-info-item"><strong>กลุ่มบริหารงาน:</strong> <span id="pvAdminGroup"></span></div>
-                <div class="a4-info-item"><strong>กลุ่มสาระการเรียนรู้:</strong> <span id="pvSubjectGroup"></span></div>
-                <div class="a4-info-item"><strong>ประเภทแหล่งเรียนรู้:</strong> <span id="pvSiteType"></span></div>
-                <div class="a4-info-item"><strong>จำนวนนักเรียน:</strong> <span id="pvStudentCount"></span></div>
-                <div class="a4-info-item"><strong>จำนวนครู:</strong> <span id="pvTeacherCount"></span></div>
-                <div class="a4-info-item"><strong>รวมผู้เข้าร่วม:</strong> <span id="pvTotalPeople"></span></div>
+              <div class="a4-section-heading">ข้อมูลรายงาน</div>
+              <div class="a4-single-col-list">
+                <div class="a4-row-line"><strong>ชื่อกิจกรรม:</strong> <span id="pvActivityName"></span></div>
+                <div class="a4-row-line"><strong>ชื่อแหล่งเรียนรู้:</strong> <span id="pvSiteName"></span></div>
+                <div class="a4-row-line"><strong>วันที่ในการศึกษา:</strong> <span id="pvStudyDate"></span></div>
+                <div class="a4-row-line"><strong>ภาคเรียนที่ / ปีการศึกษา:</strong> <span id="pvTermYear"></span></div>
+                <div class="a4-row-line"><strong>กลุ่มบริหารงาน:</strong> <span id="pvAdminGroup"></span></div>
+                <div class="a4-row-line"><strong>กลุ่มสาระการเรียนรู้:</strong> <span id="pvSubjectGroup"></span></div>
+                <div class="a4-row-line"><strong>ประเภทแหล่งเรียนรู้:</strong> <span id="pvSiteType"></span></div>
+                <div class="a4-row-line"><strong>จำนวนนักเรียน:</strong> <span id="pvStudentCount"></span></div>
+                <div class="a4-row-line"><strong>จำนวนครู:</strong> <span id="pvTeacherCount"></span></div>
+                <div class="a4-row-line"><strong>จำนวนผู้เข้าร่วมรวม:</strong> <span id="pvTotalPeople"></span></div>
               </div>
 
-              <div class="a4-photos-grid">
+              <div class="a4-section-heading">ภาพประกอบ</div>
+              <div class="a4-photos-stack">
                 <div class="a4-photo-card">
                   <div class="a4-photo-label">ภาพประกอบที่ 1</div>
                   <img id="pvImg1" src="" alt="ภาพประกอบ 1" class="a4-photo-img" />
@@ -860,7 +901,7 @@
 
             <div class="a4-footer-sign">
               <div class="a4-sign-box">
-                <div class="fw-semibold">ลายมือชื่อผู้รายงาน</div>
+                <div class="a4-section-heading" style="border-bottom:none; margin-top:0; margin-bottom:4px;">ลายมือชื่อผู้รายงาน</div>
                 <img id="pvSignature" src="" alt="ลายมือชื่อผู้รายงาน" class="a4-sig-img" />
                 <div class="mt-1"><strong>ผู้รายงาน:</strong> (<span id="pvReporterName"></span>)</div>
               </div>
@@ -873,7 +914,7 @@
             กลับไปแก้ไขข้อมูล
           </button>
           <div class="d-flex flex-wrap gap-2">
-            <button type="button" class="btn btn-outline-success fw-semibold rounded-3" onclick="window.print()">
+            <button type="button" class="btn btn-outline-dark fw-semibold rounded-3" onclick="printSameAsDownload()">
               พิมพ์รายงาน
             </button>
             <button type="button" class="btn btn-forest rounded-3" data-bs-toggle="modal" data-bs-target="#downloadModal">
@@ -890,7 +931,7 @@
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content rounded-4">
         <div class="modal-header">
-          <h5 class="modal-title fw-bold" style="color:#064e3b;">ดาวน์โหลดและบันทึกรายงาน</h5>
+          <h5 class="modal-title fw-bold" style="color:#0d3b2e;">ดาวน์โหลดและบันทึกรายงาน</h5>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="ปิด"></button>
         </div>
         <div class="modal-body">
@@ -937,7 +978,8 @@
     const CONFIG = {
       GAS_WEB_APP_URL: 'https://script.google.com/macros/s/AKfycbx0GL6rokZf1yZgaLyvYtxLmHBlJ85bR6YuV00sqMrKLNg6Psnbd6nyGvGklgA8b8K-/exec',
       LOGO_URL: 'https://raw.githubusercontent.com/joodami/school-assets/main/logo.png',
-      SESSION_KEY: 'piman_learning_site_session_v3'
+      LOGIN_BG_URL: 'https://raw.githubusercontent.com/phiman-pssarabun/Learning_Site_Reports/main/PC/Backgruo.png',
+      SESSION_KEY: 'piman_learning_site_session_v4'
     };
 
     let currentUser = null;
@@ -961,7 +1003,14 @@
       return currentUser && String(currentUser.role || '').toLowerCase() === 'admin';
     }
 
+    function normalizePhoneClient(p) {
+      const digits = String(p || '').replace(/\D/g, '');
+      if (!digits) return '';
+      return digits.startsWith('0') ? digits : '0' + digits;
+    }
+
     (function initApp() {
+      document.getElementById('loginScreen').style.backgroundImage = `url('${CONFIG.LOGIN_BG_URL}')`;
       document.getElementById('loginLogo').src = CONFIG.LOGO_URL;
       document.getElementById('topLogo').src = CONFIG.LOGO_URL;
       document.getElementById('previewSchoolLogo').src = CONFIG.LOGO_URL;
@@ -982,10 +1031,13 @@
     }
 
     function showAuthenticatedApp(user) {
-      currentUser = user;
+      currentUser = {
+        ...user,
+        phone: normalizePhoneClient(user.phone)
+      };
       document.getElementById('loginScreen').style.display = 'none';
       document.getElementById('appScreen').style.display = 'block';
-      document.getElementById('currentUserBadge').textContent = `${user.name || user.phone} (${user.phone})`;
+      document.getElementById('currentUserBadge').textContent = `${currentUser.name || currentUser.phone} (${currentUser.phone})`;
 
       const adminMode = isAdmin();
       document.getElementById('navSummaryBtn').classList.toggle('d-none', !adminMode);
@@ -994,13 +1046,16 @@
       const pill = document.getElementById('rolePillBadge');
       if (adminMode) {
         pill.textContent = 'ผู้ดูแลระบบ (เห็นทั้งหมด)';
-        pill.className = 'badge rounded-pill bg-success text-white px-3 py-2';
+        pill.className = 'badge rounded-pill text-white px-3 py-2';
+        pill.style.backgroundColor = '#0d3b2e';
         document.getElementById('listHeading').textContent = 'รายการรายงานทั้งหมดในระบบ';
         document.getElementById('listDesc').textContent = 'ผู้ดูแลระบบสามารถดู แก้ไข ลบ เพิ่มรายงาน พิมพ์ ดาวน์โหลด และสรุปสถิติภาพรวมได้';
         document.getElementById('roleScopeSubtitle').textContent = 'ผู้ดูแลระบบ • กลุ่มบริหารวิชาการ โรงเรียนพิมานพิทยาสรรค์';
       } else {
         pill.textContent = 'หน้าผู้ใช้ส่วนตัว';
-        pill.className = 'badge rounded-pill bg-success-subtle text-success-emphasis px-3 py-2';
+        pill.className = 'badge rounded-pill px-3 py-2';
+        pill.style.backgroundColor = '#d6ebe3';
+        pill.style.color = '#0d3b2e';
         document.getElementById('listHeading').textContent = 'รายการรายงานของฉัน';
         document.getElementById('listDesc').textContent = 'แสดงเฉพาะรายงานของคุณ สามารถเพิ่ม ดู พิมพ์ ดาวน์โหลด แก้ไข หรือลบรายงานของตนเองได้';
         document.getElementById('roleScopeSubtitle').textContent = 'พื้นที่ส่วนตัวผู้ใช้งาน • กลุ่มบริหารวิชาการ โรงเรียนพิมานพิทยาสรรค์';
@@ -1085,9 +1140,12 @@
       document.getElementById('viewSummary').classList.toggle('d-none', viewName !== 'summary');
 
       document.getElementById('navListBtn').className =
-        viewName === 'list' ? 'btn btn-light nav-pill-btn text-success' : 'btn btn-outline-light nav-pill-btn';
+        viewName === 'list' ? 'btn btn-light nav-pill-btn' : 'btn btn-outline-light nav-pill-btn';
+      document.getElementById('navListBtn').style.color = viewName === 'list' ? '#0d3b2e' : '';
+
       document.getElementById('navSummaryBtn').className =
-        viewName === 'summary' ? 'btn btn-light nav-pill-btn text-success' : 'btn btn-outline-light nav-pill-btn';
+        viewName === 'summary' ? 'btn btn-light nav-pill-btn' : 'btn btn-outline-light nav-pill-btn';
+      document.getElementById('navSummaryBtn').style.color = viewName === 'summary' ? '#0d3b2e' : '';
 
       document.getElementById('mobNavListBtn').className =
         viewName === 'list' ? 'btn btn-forest' : 'btn btn-outline-success';
@@ -1124,13 +1182,12 @@
           return;
         }
 
-        const myCleanPhone = String(currentUser.phone || '').replace(/\D/g, '');
+        const myPhone = normalizePhoneClient(currentUser.phone);
         const rawList = Array.isArray(res.data) ? res.data : [];
 
-        // ย้ำความปลอดภัยฝั่งหน้าบ้านด้วย: ผู้ใช้ทั่วไปเห็นเฉพาะของตนเอง ผู้ดูแลระบบเห็นทั้งหมด
         allReports = isAdmin()
           ? rawList
-          : rawList.filter(r => String(r.owner_phone || '').replace(/\D/g, '') === myCleanPhone);
+          : rawList.filter(r => normalizePhoneClient(r.owner_phone) === myPhone);
 
         allReports.sort((a, b) => new Date(b.updated_at || b.created_at || 0) - new Date(a.updated_at || a.created_at || 0));
 
@@ -1192,7 +1249,7 @@
           <td>${escapeHtml(r.subject_group)}</td>
           <td><span class="${getTypeBadgeClass(r.site_type)}">${escapeHtml(r.site_type)}</span></td>
           <td class="text-center">
-            <button type="button" class="btn btn-sm btn-outline-success rounded-2 fw-semibold" onclick="openSavedReportPreview('${escapeJs(r.report_id)}')">
+            <button type="button" class="btn btn-sm btn-outline-success rounded-2 fw-semibold" style="color:#0d3b2e; border-color:#145340;" onclick="openSavedReportPreview('${escapeJs(r.report_id)}')">
               ดูรายงาน
             </button>
           </td>
@@ -1211,8 +1268,8 @@
         <div class="mobile-report-card">
           <div class="d-flex align-items-start justify-content-between gap-2 mb-2">
             <div>
-              <span class="badge bg-success-subtle text-success-emphasis mb-1">#${idx + 1}</span>
-              <div class="fw-bold" style="font-size:1.05rem; color:#064e3b;">${escapeHtml(r.activity_name)}</div>
+              <span class="badge mb-1" style="background:#d6ebe3; color:#0d3b2e;">#${idx + 1}</span>
+              <div class="fw-bold" style="font-size:1.05rem; color:#0d3b2e;">${escapeHtml(r.activity_name)}</div>
             </div>
             <span class="${getTypeBadgeClass(r.site_type)}">${escapeHtml(r.site_type)}</span>
           </div>
@@ -1350,7 +1407,7 @@
         ctx.lineWidth = 2.7;
         ctx.lineCap = 'round';
         ctx.lineJoin = 'round';
-        ctx.strokeStyle = '#0f291e';
+        ctx.strokeStyle = '#000000';
 
         if (prevData) {
           const img = new Image();
@@ -1381,7 +1438,7 @@
 
         ctx.beginPath();
         ctx.arc(pt.x, pt.y, 1.35, 0, Math.PI * 2);
-        ctx.fillStyle = '#0f291e';
+        ctx.fillStyle = '#000000';
         ctx.fill();
       }
 
@@ -1580,6 +1637,30 @@
       document.getElementById('pvReporterName').textContent = d.reporter_name || '-';
     }
 
+    function buildPdfWorker() {
+      const element = document.getElementById('printableArea');
+      const fileBaseName = draftPayload && draftPayload.activity_name
+        ? `รายงาน_${draftPayload.activity_name.replace(/[^\u0E00-\u0E7Fa-zA-Z0-9_-]/g, '_')}`
+        : 'รายงานแหล่งเรียนรู้_A4';
+
+      return html2pdf().set({
+        margin: 5,
+        filename: `${fileBaseName}.pdf`,
+        image: { type: 'jpeg', quality: 0.96 },
+        html2canvas: { scale: 2, useCORS: true, scrollY: 0 },
+        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+      }).from(element);
+    }
+
+    async function printSameAsDownload() {
+      try {
+        const pdfBlobUrl = await buildPdfWorker().output('bloburl');
+        window.open(pdfBlobUrl, '_blank');
+      } catch (err) {
+        window.print();
+      }
+    }
+
     async function downloadPdfAndSaveReport() {
       const statusEl = document.getElementById('downloadStatus');
       const btn = document.getElementById('btnConfirmDownloadAndSave');
@@ -1594,25 +1675,14 @@
       btnText.textContent = 'กำลังดำเนินการ...';
 
       try {
-        const element = document.getElementById('printableArea');
-        const fileBaseName = draftPayload && draftPayload.activity_name
-          ? `รายงาน_${draftPayload.activity_name.replace(/[^\u0E00-\u0E7Fa-zA-Z0-9_-]/g, '_')}`
-          : 'รายงานแหล่งเรียนรู้_A4';
-
-        const worker = html2pdf().set({
-          margin: 5,
-          filename: `${fileBaseName}.pdf`,
-          image: { type: 'jpeg', quality: 0.96 },
-          html2canvas: { scale: 2, useCORS: true, scrollY: 0 },
-          jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
-        }).from(element);
-
+        const worker = buildPdfWorker();
         await worker.save();
 
         if (draftPayload) {
           const pdfDataUri = await worker.outputPdf('datauristring');
           const res = await callGas({
             ...draftPayload,
+            actor_phone: currentUser ? currentUser.phone : draftPayload.actor_phone,
             report_pdf_base64: pdfDataUri
           });
 
