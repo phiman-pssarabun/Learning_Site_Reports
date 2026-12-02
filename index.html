@@ -1,0 +1,1490 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ระบบรายงานแหล่งเรียนรู้และภูมิปัญญาท้องถิ่น | กลุ่มบริหารวิชาการ โรงเรียนพิมานพิทยาสรรค์</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/html2pdf.js@0.10.1/dist/html2pdf.bundle.min.js"></script>
+  <style>
+    :root {
+      --navy: #0f172a;
+      --blue: #1e3a8a;
+      --blue-mid: #1d4ed8;
+      --sky: #0284c7;
+      --bg-page: #f1f5f9;
+      --border: #e2e8f0;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'Prompt', sans-serif;
+      background-color: var(--bg-page);
+      color: #0f172a;
+      margin: 0;
+    }
+
+    /* ---------------- LOGIN SCREEN ---------------- */
+    #loginScreen {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #0284c7 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 430px;
+      background: #ffffff;
+      border-radius: 24px;
+      box-shadow: 0 25px 60px rgba(15, 23, 42, 0.35);
+      overflow: hidden;
+    }
+
+    .login-top {
+      background: linear-gradient(160deg, #172554 0%, #1e40af 100%);
+      color: #fff;
+      padding: 30px 24px 24px;
+      text-align: center;
+    }
+
+    .login-logo-box {
+      width: 88px;
+      height: 88px;
+      margin: 0 auto 14px;
+      background: #fff;
+      border-radius: 20px;
+      padding: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+    }
+
+    .login-logo-box img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      border-radius: 12px;
+    }
+
+    /* ---------------- MAIN APP SHELL ---------------- */
+    #appScreen {
+      display: none;
+      min-height: 100vh;
+    }
+
+    .topbar {
+      background: linear-gradient(90deg, #172554 0%, #1e3a8a 60%, #0369a1 100%);
+      color: #fff;
+      padding: 12px 20px;
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.14);
+      position: sticky;
+      top: 0;
+      z-index: 1020;
+    }
+
+    .topbar-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: #fff;
+      padding: 4px;
+      object-fit: contain;
+    }
+
+    .nav-pill-btn {
+      border-radius: 10px;
+      font-weight: 500;
+      padding: 7px 14px;
+      font-size: 0.9rem;
+    }
+
+    .main-container {
+      max-width: 1320px;
+      margin: 24px auto 48px;
+      padding: 0 16px;
+    }
+
+    .surface-card {
+      background: #fff;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.05);
+      padding: 22px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    table.report-table th {
+      background-color: #1e3a8a;
+      color: #fff;
+      font-weight: 500;
+      font-size: 0.86rem;
+      white-space: nowrap;
+      vertical-align: middle;
+      padding: 12px 10px;
+    }
+
+    table.report-table td {
+      font-size: 0.86rem;
+      vertical-align: middle;
+      padding: 10px;
+    }
+
+    .badge-type {
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 5px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .badge-internal { background: #dbeafe; color: #1e40af; }
+    .badge-external { background: #dcfce7; color: #166534; }
+    .badge-wisdom   { background: #fef3c7; color: #92400e; }
+
+    /* ---------------- SIGNATURE PAD ---------------- */
+    .sig-pad-box {
+      border: 1.5px dashed #94a3b8;
+      border-radius: 12px;
+      background: #f8fafc;
+      overflow: hidden;
+    }
+
+    #sigCanvas {
+      width: 100%;
+      height: 170px;
+      display: block;
+      touch-action: none;
+      cursor: crosshair;
+      background: #ffffff;
+    }
+
+    .preview-thumb {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+    }
+
+    /* ---------------- OFFICIAL REPORT PREVIEW & PRINT ---------------- */
+    #previewModal .modal-dialog {
+      max-width: 860px;
+    }
+
+    .official-sheet {
+      font-family: 'Sarabun', sans-serif;
+      color: #111827;
+      background: #ffffff;
+      padding: 28px 32px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      line-height: 1.55;
+      font-size: 16px;
+    }
+
+    .official-header {
+      text-align: center;
+      border-bottom: 2px solid #1e3a8a;
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+    }
+
+    .official-header img {
+      width: 64px;
+      height: 64px;
+      object-fit: contain;
+      margin-bottom: 6px;
+    }
+
+    .official-grid-img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+    }
+
+    .official-sig-img {
+      height: 68px;
+      max-width: 220px;
+      object-fit: contain;
+      border-bottom: 1px dotted #334155;
+    }
+
+    .inline-status {
+      display: none;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      margin-bottom: 14px;
+    }
+
+    @media print {
+      body * { visibility: hidden !important; }
+      #printableArea, #printableArea * { visibility: visible !important; }
+      #printableArea {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 100%;
+        padding: 0;
+        margin: 0;
+        border: none !important;
+      }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===================================================================== -->
+  <!-- 1. หน้า LOGIN (รหัสเข้าระบบเป็นหมายเลขโทรศัพท์ + โลโก้)               -->
+  <!-- ===================================================================== -->
+  <section id="loginScreen">
+    <div class="login-card">
+      <div class="login-top">
+        <div class="login-logo-box">
+          <img id="loginLogo" src="" alt="โลโก้โรงเรียน" />
+        </div>
+        <div class="badge rounded-pill bg-light text-dark mb-2 px-3 py-1" style="font-size:0.78rem;">
+          กลุ่มบริหารวิชาการ
+        </div>
+        <h1 class="h5 fw-semibold mb-1">ระบบรายงานแหล่งเรียนรู้และภูมิปัญญาท้องถิ่น</h1>
+        <p class="small mb-0 opacity-75">โรงเรียนพิมานพิทยาสรรค์</p>
+      </div>
+
+      <div class="p-4">
+        <div id="loginAlert" class="alert alert-danger inline-status" role="alert"></div>
+
+        <form id="loginForm" novalidate>
+          <div class="mb-3">
+            <label for="loginPhone" class="form-label fw-medium">รหัสเข้าสู่ระบบ (หมายเลขโทรศัพท์)</label>
+            <input
+              type="tel"
+              id="loginPhone"
+              class="form-control form-control-lg"
+              placeholder="กรอกหมายเลขโทรศัพท์ เช่น 0812345678"
+              inputmode="numeric"
+              maxlength="15"
+              required
+            />
+          </div>
+          <button type="submit" id="btnLoginSubmit" class="btn btn-primary btn-lg w-100 fw-semibold">
+            <span id="loginBtnLabel">เข้าสู่ระบบ</span>
+            <span id="loginSpinner" class="spinner-border spinner-border-sm ms-2 d-none"></span>
+          </button>
+        </form>
+
+        <div class="text-center text-muted small mt-3">
+          เข้าสู่ระบบด้วยหมายเลขโทรศัพท์ที่ลงทะเบียนไว้
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 2. หน้าหลักระบบหลัง LOGIN                                            -->
+  <!-- ===================================================================== -->
+  <section id="appScreen">
+    <!-- แถบนำทางด้านบน -->
+    <header class="topbar">
+      <div class="container-fluid px-2 px-md-4 d-flex flex-wrap align-items-center justify-content-between gap-2">
+        <div class="d-flex align-items-center gap-3">
+          <img id="topLogo" src="" alt="โลโก้" class="topbar-logo" />
+          <div>
+            <div class="fw-semibold" style="font-size:0.98rem;">ระบบรายงานแหล่งเรียนรู้และภูมิปัญญาท้องถิ่น</div>
+            <div class="small opacity-75">กลุ่มบริหารวิชาการ • โรงเรียนพิมานพิทยาสรรค์</div>
+          </div>
+        </div>
+
+        <div class="d-flex flex-wrap align-items-center gap-2">
+          <button type="button" class="btn btn-light nav-pill-btn" id="navListBtn" onclick="switchView('list')">
+            รายการรายงาน
+          </button>
+          <button type="button" class="btn btn-outline-light nav-pill-btn" id="navSummaryBtn" onclick="switchView('summary')">
+            สรุปรายงานข้อมูล
+          </button>
+          <span class="badge bg-info text-dark px-3 py-2" id="currentUserBadge">ผู้ใช้งาน</span>
+          <button type="button" class="btn btn-danger btn-sm rounded-3 px-3 py-2" onclick="logoutUser()">
+            ออกจากระบบ
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-container">
+      <div id="globalBanner" class="alert inline-status" role="alert"></div>
+
+      <!-- ----------------------------------------------------------------- -->
+      <!-- 2A. มุมมองตารางรายการรายงานทั้งหมด (อัปเดตล่าสุดอยู่ด้านบน)       -->
+      <!-- ----------------------------------------------------------------- -->
+      <div id="viewList" class="surface-card">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+          <div>
+            <h2 class="h5 fw-bold mb-1">รายการรายงานแหล่งเรียนรู้และภูมิปัญญาท้องถิ่น</h2>
+            <p class="text-muted small mb-0">เรียงลำดับรายการอัปเดตล่าสุดไว้ด้านบนสุด สามารถเปิดดู พิมพ์ ดาวน์โหลด แก้ไข หรือลบได้</p>
+          </div>
+          <div class="d-flex flex-wrap gap-2">
+            <button type="button" class="btn btn-outline-primary rounded-3 px-3" onclick="loadReports()">
+              รีเฟรชข้อมูล
+            </button>
+            <button type="button" class="btn btn-primary rounded-3 px-4 fw-semibold" onclick="openFormForCreate()">
+              + เพิ่มรายงานใหม่
+            </button>
+          </div>
+        </div>
+
+        <!-- ช่องค้นหาและตัวกรอง -->
+        <div class="row g-2 mb-3">
+          <div class="col-md-5">
+            <input type="text" id="searchKeyword" class="form-control" placeholder="ค้นหาชื่อกิจกรรม ชื่อแหล่งเรียนรู้ กลุ่มสาระ หรือผู้รายงาน..." oninput="renderReportsTable()" />
+          </div>
+          <div class="col-md-3">
+            <select id="filterYear" class="form-select" onchange="renderReportsTable()">
+              <option value="">ทุกปีการศึกษา</option>
+            </select>
+          </div>
+          <div class="col-md-4">
+            <select id="filterSiteType" class="form-select" onchange="renderReportsTable()">
+              <option value="">ทุกประเภทแหล่งเรียนรู้</option>
+              <option value="แหล่งเรียนรู้ภายใน">แหล่งเรียนรู้ภายใน</option>
+              <option value="แหล่งเรียนรู้ภายนอก">แหล่งเรียนรู้ภายนอก</option>
+              <option value="ภูมิปัญญาท้องถิ่น">ภูมิปัญญาท้องถิ่น</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="table table-hover report-table mb-0">
+            <thead>
+              <tr>
+                <th style="width:65px;" class="text-center">ลำดับ</th>
+                <th>ชื่อกิจกรรม</th>
+                <th>ชื่อแหล่งเรียนรู้</th>
+                <th>วันที่ในการศึกษา</th>
+                <th>กลุ่มบริหาร</th>
+                <th>กลุ่มสาระ</th>
+                <th>ประเภทแหล่งเรียนรู้</th>
+                <th class="text-center">ไฟล์รายงาน</th>
+                <th class="text-center" style="width:140px;">จัดการ</th>
+              </tr>
+            </thead>
+            <tbody id="reportsTableBody">
+              <tr>
+                <td colspan="9" class="text-center py-4 text-muted">กำลังโหลดข้อมูลรายงาน...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ----------------------------------------------------------------- -->
+      <!-- 2B. มุมมองฟอร์มเพิ่ม / แก้ไขรายงาน (ครบทั้ง 12 หัวข้อ)            -->
+      <!-- ----------------------------------------------------------------- -->
+      <div id="viewForm" class="surface-card d-none">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 pb-3 mb-4 border-bottom">
+          <div>
+            <h2 class="h5 fw-bold mb-1" id="formHeading">เพิ่มรายงานแหล่งเรียนรู้และภูมิปัญญาท้องถิ่น</h2>
+            <p class="text-muted small mb-0">กรอกข้อมูลให้ครบทั้ง 12 หัวข้อ จากนั้นกด "ดูรายงาน" เพื่อตรวจสอบก่อนพิมพ์หรือดาวน์โหลด</p>
+          </div>
+          <button type="button" class="btn btn-outline-secondary rounded-3" onclick="switchView('list')">
+            กลับไปหน้ารายการ
+          </button>
+        </div>
+
+        <div id="formAlert" class="alert alert-danger inline-status" role="alert"></div>
+
+        <form id="reportForm" novalidate>
+          <input type="hidden" id="editReportId" value="" />
+          <input type="hidden" id="existingImg1Url" value="" />
+          <input type="hidden" id="existingImg2Url" value="" />
+          <input type="hidden" id="existingSignatureUrl" value="" />
+          <input type="hidden" id="existingReportFileUrl" value="" />
+
+          <div class="row g-3">
+            <!-- 1. ชื่อกิจกรรม -->
+            <div class="col-md-6">
+              <label for="fActivityName" class="form-label fw-medium">1. ชื่อกิจกรรม <span class="text-danger">*</span></label>
+              <input type="text" id="fActivityName" class="form-control" placeholder="ระบุชื่อกิจกรรม" required />
+            </div>
+
+            <!-- 2. ชื่อแหล่งเรียนรู้ -->
+            <div class="col-md-6">
+              <label for="fSiteName" class="form-label fw-medium">2. ชื่อแหล่งเรียนรู้ <span class="text-danger">*</span></label>
+              <input type="text" id="fSiteName" class="form-control" placeholder="ระบุชื่อแหล่งเรียนรู้หรือภูมิปัญญาท้องถิ่น" required />
+            </div>
+
+            <!-- 3. วันที่ในการศึกษา -->
+            <div class="col-md-4">
+              <label for="fStudyDate" class="form-label fw-medium">3. วันที่ในการศึกษา (แหล่งเรียนรู้และภูมิปัญญาท้องถิ่น) <span class="text-danger">*</span></label>
+              <input type="date" id="fStudyDate" class="form-control" required />
+            </div>
+
+            <!-- 4. ภาคเรียนที่ / ปีการศึกษา -->
+            <div class="col-md-4">
+              <label for="fSemester" class="form-label fw-medium">4.1 ภาคเรียนที่ <span class="text-danger">*</span></label>
+              <select id="fSemester" class="form-select" required>
+                <option value="">-- เลือกภาคเรียน --</option>
+                <option value="ภาคเรียนที่ 1">ภาคเรียนที่ 1</option>
+                <option value="ภาคเรียนที่ 2">ภาคเรียนที่ 2</option>
+                <option value="ภาคฤดูร้อน">ภาคฤดูร้อน</option>
+              </select>
+            </div>
+
+            <div class="col-md-4">
+              <label for="fAcademicYear" class="form-label fw-medium">4.2 ปีการศึกษา <span class="text-danger">*</span></label>
+              <input type="text" id="fAcademicYear" class="form-control" placeholder="เช่น 2569" maxlength="4" required />
+            </div>
+
+            <!-- 5. กลุ่มบริหารงาน -->
+            <div class="col-md-4">
+              <label for="fAdminGroup" class="form-label fw-medium">5. กลุ่มบริหารงาน <span class="text-danger">*</span></label>
+              <select id="fAdminGroup" class="form-select" required>
+                <option value="">-- เลือกกลุ่มบริหารงาน --</option>
+                <option value="กลุ่มบริหารวิชาการ">กลุ่มบริหารวิชาการ</option>
+                <option value="กลุ่มบริหารงบประมาณ">กลุ่มบริหารงบประมาณ</option>
+                <option value="กลุ่มบริหารงานบุคคล">กลุ่มบริหารงานบุคคล</option>
+                <option value="กลุ่มบริหารทั่วไป">กลุ่มบริหารทั่วไป</option>
+                <option value="กลุ่มกิจการนักเรียน">กลุ่มกิจการนักเรียน</option>
+              </select>
+            </div>
+
+            <!-- 6. กลุ่มสาระการเรียนรู้ -->
+            <div class="col-md-4">
+              <label for="fSubjectGroup" class="form-label fw-medium">6. กลุ่มสาระการเรียนรู้ <span class="text-danger">*</span></label>
+              <select id="fSubjectGroup" class="form-select" required>
+                <option value="">-- เลือกกลุ่มสาระการเรียนรู้ --</option>
+                <option value="ภาษาไทย">ภาษาไทย</option>
+                <option value="คณิตศาสตร์">คณิตศาสตร์</option>
+                <option value="วิทยาศาสตร์และเทคโนโลยี">วิทยาศาสตร์และเทคโนโลยี</option>
+                <option value="สังคมศึกษา ศาสนา และวัฒนธรรม">สังคมศึกษา ศาสนา และวัฒนธรรม</option>
+                <option value="สุขศึกษาและพลศึกษา">สุขศึกษาและพลศึกษา</option>
+                <option value="ศิลปะ">ศิลปะ</option>
+                <option value="การงานอาชีพ">การงานอาชีพ</option>
+                <option value="ภาษาต่างประเทศ">ภาษาต่างประเทศ</option>
+                <option value="กิจกรรมพัฒนาผู้เรียน">กิจกรรมพัฒนาผู้เรียน</option>
+              </select>
+            </div>
+
+            <!-- 7. ประเภทแหล่งเรียนรู้ -->
+            <div class="col-md-4">
+              <label for="fSiteType" class="form-label fw-medium">7. ประเภทแหล่งเรียนรู้ <span class="text-danger">*</span></label>
+              <select id="fSiteType" class="form-select" required>
+                <option value="">-- เลือกประเภทแหล่งเรียนรู้ --</option>
+                <option value="แหล่งเรียนรู้ภายใน">แหล่งเรียนรู้ภายใน</option>
+                <option value="แหล่งเรียนรู้ภายนอก">แหล่งเรียนรู้ภายนอก</option>
+                <option value="ภูมิปัญญาท้องถิ่น">ภูมิปัญญาท้องถิ่น</option>
+              </select>
+            </div>
+
+            <!-- 8. จำนวนนักเรียน -->
+            <div class="col-md-6">
+              <label for="fStudentCount" class="form-label fw-medium">8. จำนวนนักเรียน (คน) <span class="text-danger">*</span></label>
+              <input type="number" id="fStudentCount" class="form-control" min="0" value="0" required />
+            </div>
+
+            <!-- 9. จำนวนครู -->
+            <div class="col-md-6">
+              <label for="fTeacherCount" class="form-label fw-medium">9. จำนวนครู (คน) <span class="text-danger">*</span></label>
+              <input type="number" id="fTeacherCount" class="form-control" min="0" value="0" required />
+            </div>
+
+            <!-- 10. แนบภาพประกอบ จำนวน 2 รูป -->
+            <div class="col-md-6">
+              <label for="fImg1" class="form-label fw-medium">10.1 แนบภาพประกอบ รูปที่ 1 <span class="text-danger">*</span></label>
+              <input type="file" id="fImg1" class="form-control mb-2" accept="image/*" onchange="handleImageUpload(1, this)" />
+              <img id="previewImg1" src="" alt="ตัวอย่างภาพที่ 1" class="preview-thumb" />
+            </div>
+
+            <div class="col-md-6">
+              <label for="fImg2" class="form-label fw-medium">10.2 แนบภาพประกอบ รูปที่ 2 <span class="text-danger">*</span></label>
+              <input type="file" id="fImg2" class="form-control mb-2" accept="image/*" onchange="handleImageUpload(2, this)" />
+              <img id="previewImg2" src="" alt="ตัวอย่างภาพที่ 2" class="preview-thumb" />
+            </div>
+
+            <!-- 11. ชื่อผู้รายงาน -->
+            <div class="col-md-6">
+              <label for="fReporterName" class="form-label fw-medium">11. ชื่อผู้รายงาน <span class="text-danger">*</span></label>
+              <input type="text" id="fReporterName" class="form-control" placeholder="ระบุชื่อ-นามสกุลผู้รายงาน" required />
+            </div>
+
+            <!-- 12. ลายมือชื่อผู้รายงาน -->
+            <div class="col-md-6">
+              <div class="d-flex align-items-center justify-content-between mb-1">
+                <label class="form-label fw-medium mb-0">12. ลายมือชื่อผู้รายงาน <span class="text-danger">*</span></label>
+                <button type="button" class="btn btn-sm btn-outline-secondary" onclick="clearSignaturePad()">
+                  ล้างลายเซ็น
+                </button>
+              </div>
+              <div class="sig-pad-box">
+                <canvas id="sigCanvas"></canvas>
+              </div>
+              <div id="existingSigHint" class="form-text text-primary d-none mt-1">
+                มีลายมือชื่อเดิมอยู่แล้ว หากไม่เซ็นใหม่ ระบบจะใช้ลายมือชื่อเดิมอัตโนมัติ
+              </div>
+            </div>
+          </div>
+
+          <div class="d-flex flex-wrap justify-content-end gap-2 mt-4 pt-3 border-top">
+            <button type="button" class="btn btn-outline-secondary px-4 py-2 rounded-3" onclick="switchView('list')">
+              ยกเลิก
+            </button>
+            <button type="button" class="btn btn-success px-4 py-2 rounded-3 fw-semibold" onclick="openReportPreviewFromForm()">
+              ดูรายงาน
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- ----------------------------------------------------------------- -->
+      <!-- 2C. มุมมองสรุปรายงานข้อมูล (แยกตามปีการศึกษาและประเภทแหล่งเรียนรู้) -->
+      <!-- ----------------------------------------------------------------- -->
+      <div id="viewSummary" class="surface-card d-none">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+          <div>
+            <h2 class="h5 fw-bold mb-1">สรุปรายงานข้อมูลแหล่งเรียนรู้และภูมิปัญญาท้องถิ่น</h2>
+            <p class="text-muted small mb-0">สรุปข้อมูลจากประเภทแหล่งเรียนรู้ แยกตามปีการศึกษา คำนวณจำนวนคน (นักเรียน + ครู) และจำนวนครั้งที่ใช้</p>
+          </div>
+
+          <div class="d-flex align-items-center gap-2">
+            <label for="summaryYearSelect" class="form-label mb-0 fw-medium text-nowrap">ปีการศึกษา:</label>
+            <select id="summaryYearSelect" class="form-select" style="width:170px;" onchange="loadSummaryData()">
+              <option value="ALL">ทุกปีการศึกษา</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- ตาราง 1: แหล่งเรียนรู้ภายใน -->
+        <div class="mb-4">
+          <h3 class="h6 fw-bold text-primary mb-2">1. ตารางสรุปแหล่งเรียนรู้ภายใน</h3>
+          <div class="table-wrap">
+            <table class="table table-bordered table-hover report-table mb-0">
+              <thead>
+                <tr>
+                  <th style="width:70px;" class="text-center">ลำดับ</th>
+                  <th>ข้อมูลแหล่งเรียนรู้</th>
+                  <th style="width:160px;" class="text-end">จำนวนคน</th>
+                  <th style="width:160px;" class="text-end">จำนวนครั้งที่ใช้</th>
+                </tr>
+              </thead>
+              <tbody id="summaryInternalBody">
+                <tr><td colspan="4" class="text-center text-muted py-3">กำลังประมวลผล...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ตาราง 2: แหล่งเรียนรู้ภายนอก -->
+        <div class="mb-4">
+          <h3 class="h6 fw-bold text-success mb-2">2. ตารางสรุปแหล่งเรียนรู้ภายนอก</h3>
+          <div class="table-wrap">
+            <table class="table table-bordered table-hover report-table mb-0">
+              <thead>
+                <tr>
+                  <th style="width:70px;" class="text-center">ลำดับ</th>
+                  <th>ข้อมูลแหล่งเรียนรู้</th>
+                  <th style="width:160px;" class="text-end">จำนวนคน</th>
+                  <th style="width:160px;" class="text-end">จำนวนครั้งที่ใช้</th>
+                </tr>
+              </thead>
+              <tbody id="summaryExternalBody">
+                <tr><td colspan="4" class="text-center text-muted py-3">กำลังประมวลผล...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ตาราง 3: ภูมิปัญญาท้องถิ่น (เพิ่มเติมให้ครบตัวเลือกที่ 3 ในข้อ 7) -->
+        <div>
+          <h3 class="h6 fw-bold text-warning-emphasis mb-2">3. ตารางสรุปภูมิปัญญาท้องถิ่น</h3>
+          <div class="table-wrap">
+            <table class="table table-bordered table-hover report-table mb-0">
+              <thead>
+                <tr>
+                  <th style="width:70px;" class="text-center">ลำดับ</th>
+                  <th>ข้อมูลแหล่งเรียนรู้</th>
+                  <th style="width:160px;" class="text-end">จำนวนคน</th>
+                  <th style="width:160px;" class="text-end">จำนวนครั้งที่ใช้</th>
+                </tr>
+              </thead>
+              <tbody id="summaryWisdomBody">
+                <tr><td colspan="4" class="text-center text-muted py-3">กำลังประมวลผล...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 3. โมเดลดูรายงาน (PREVIEW) -> พิมพ์รายงาน -> ดาวน์โหลดรายงาน        -->
+  <!-- ===================================================================== -->
+  <div class="modal fade" id="previewModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable">
+      <div class="modal-content rounded-4">
+        <div class="modal-header no-print">
+          <h5 class="modal-title fw-bold">ตรวจสอบความถูกต้องของรายงาน (Preview)</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="ปิด"></button>
+        </div>
+
+        <div class="modal-body bg-light">
+          <div id="printableArea" class="official-sheet">
+            <div class="official-header">
+              <img id="previewSchoolLogo" src="" alt="โลโก้โรงเรียน" />
+              <div class="fw-bold" style="font-size:20px;">แบบรายงานแหล่งเรียนรู้และภูมิปัญญาท้องถิ่น</div>
+              <div style="font-size:16px;">กลุ่มบริหารวิชาการ โรงเรียนพิมานพิทยาสรรค์</div>
+            </div>
+
+            <div class="row g-2 mb-3">
+              <div class="col-md-6"><strong>1. ชื่อกิจกรรม:</strong> <span id="pvActivityName"></span></div>
+              <div class="col-md-6"><strong>2. ชื่อแหล่งเรียนรู้:</strong> <span id="pvSiteName"></span></div>
+              <div class="col-md-6"><strong>3. วันที่ในการศึกษา:</strong> <span id="pvStudyDate"></span></div>
+              <div class="col-md-6"><strong>4. ภาคเรียนที่ / ปีการศึกษา:</strong> <span id="pvTermYear"></span></div>
+              <div class="col-md-6"><strong>5. กลุ่มบริหารงาน:</strong> <span id="pvAdminGroup"></span></div>
+              <div class="col-md-6"><strong>6. กลุ่มสาระการเรียนรู้:</strong> <span id="pvSubjectGroup"></span></div>
+              <div class="col-md-6"><strong>7. ประเภทแหล่งเรียนรู้:</strong> <span id="pvSiteType"></span></div>
+              <div class="col-md-6"><strong>8–9. จำนวนนักเรียน / ครู:</strong> <span id="pvPeopleCounts"></span></div>
+            </div>
+
+            <div class="row g-3 my-2">
+              <div class="col-6">
+                <div class="small fw-semibold mb-1">10.1 ภาพประกอบที่ 1</div>
+                <img id="pvImg1" src="" alt="ภาพประกอบ 1" class="official-grid-img" />
+              </div>
+              <div class="col-6">
+                <div class="small fw-semibold mb-1">10.2 ภาพประกอบที่ 2</div>
+                <img id="pvImg2" src="" alt="ภาพประกอบ 2" class="official-grid-img" />
+              </div>
+            </div>
+
+            <div class="mt-4 pt-2 d-flex justify-content-end">
+              <div class="text-center" style="min-width:240px;">
+                <div class="mb-1"><strong>12. ลายมือชื่อผู้รายงาน</strong></div>
+                <img id="pvSignature" src="" alt="ลายมือชื่อผู้รายงาน" class="official-sig-img" />
+                <div class="mt-1"><strong>11. ผู้รายงาน:</strong> (<span id="pvReporterName"></span>)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer justify-content-between no-print">
+          <button type="button" class="btn btn-outline-secondary rounded-3" data-bs-dismiss="modal">
+            กลับไปแก้ไขข้อมูล
+          </button>
+          <div class="d-flex flex-wrap gap-2">
+            <button type="button" class="btn btn-info text-dark fw-semibold rounded-3" onclick="window.print()">
+              พิมพ์รายงาน
+            </button>
+            <button type="button" class="btn btn-primary fw-semibold rounded-3" data-bs-toggle="modal" data-bs-target="#downloadModal">
+              ดาวน์โหลดรายงาน
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 4. โมเดลดาวน์โหลดรายงาน & บันทึกลงระบบ                               -->
+  <!-- ===================================================================== -->
+  <div class="modal fade" id="downloadModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-4">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold">ดาวน์โหลดและบันทึกรายงาน</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="ปิด"></button>
+        </div>
+        <div class="modal-body">
+          <p class="small text-muted mb-3">
+            ระบบจะสร้างไฟล์รายงาน PDF ให้ดาวน์โหลด และบันทึกข้อมูลลงฐานข้อมูลชีตพร้อมเก็บไฟล์ลงโฟลเดอร์ Google Drive
+          </p>
+          <div id="downloadStatus" class="alert alert-info d-none small"></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary rounded-3" data-bs-dismiss="modal">ปิด</button>
+          <button type="button" id="btnConfirmDownloadAndSave" class="btn btn-success fw-semibold rounded-3" onclick="downloadPdfAndSaveReport()">
+            <span id="dlBtnText">ดาวน์โหลด PDF และบันทึกรายงาน</span>
+            <span id="dlSpinner" class="spinner-border spinner-border-sm ms-2 d-none"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 5. โมเดลยืนยันการลบรายงาน                                           -->
+  <!-- ===================================================================== -->
+  <div class="modal fade" id="deleteModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-4">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold text-danger">ยืนยันการลบรายงาน</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="ปิด"></button>
+        </div>
+        <div class="modal-body">
+          <p class="mb-1">คุณต้องการลบรายงานนี้ใช่หรือไม่?</p>
+          <div class="fw-semibold text-dark" id="deleteTargetTitle"></div>
+          <div class="small text-muted mt-1">การลบจะลบข้อมูลออกจากตารางรายการรายงาน</div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary rounded-3" data-bs-dismiss="modal">ยกเลิก</button>
+          <button type="button" id="btnConfirmDelete" class="btn btn-danger fw-semibold rounded-3" onclick="confirmDeleteReport()">
+            ยืนยันลบรายงาน
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // =======================================================================
+    // ตั้งค่าหลักของระบบ (แก้ 2 ค่านี้ให้ตรงกับของคุณ)
+    // =======================================================================
+    const CONFIG = {
+      GAS_WEB_APP_URL: 'https://script.google.com/macros/s/AKfycbx0GL6rokZf1yZgaLyvYtxLmHBlJ85bR6YuV00sqMrKLNg6Psnbd6nyGvGklgA8b8K-/exec',
+      LOGO_URL: 'https://cdn-icons-png.flaticon.com/512/2602/2602414.png',
+      SESSION_KEY: 'piman_learning_site_session_v1'
+    };
+
+    let allReports = [];
+    let pendingDeleteId = null;
+    let draftPayload = null;
+    let img1Base64 = '';
+    let img2Base64 = '';
+    let isDrawingSig = false;
+    let hasDrawnSig = false;
+
+    const previewModal = new bootstrap.Modal(document.getElementById('previewModal'));
+    const downloadModal = new bootstrap.Modal(document.getElementById('downloadModal'));
+    const deleteModal = new bootstrap.Modal(document.getElementById('deleteModal'));
+
+    // =======================================================================
+    // INITIALIZATION & AUTH
+    // =======================================================================
+    (function initApp() {
+      document.getElementById('loginLogo').src = CONFIG.LOGO_URL;
+      document.getElementById('topLogo').src = CONFIG.LOGO_URL;
+      document.getElementById('previewSchoolLogo').src = CONFIG.LOGO_URL;
+      initSignaturePad();
+
+      const savedUser = sessionStorage.getItem(CONFIG.SESSION_KEY);
+      if (savedUser) {
+        const user = JSON.parse(savedUser);
+        showAuthenticatedApp(user);
+      } else {
+        showLoginScreen();
+      }
+    })();
+
+    function showLoginScreen() {
+      document.getElementById('loginScreen').style.display = 'flex';
+      document.getElementById('appScreen').style.display = 'none';
+    }
+
+    function showAuthenticatedApp(user) {
+      document.getElementById('loginScreen').style.display = 'none';
+      document.getElementById('appScreen').style.display = 'block';
+      document.getElementById('currentUserBadge').textContent = `${user.name || user.phone} (${user.phone})`;
+      switchView('list');
+      loadReports();
+    }
+
+    function logoutUser() {
+      sessionStorage.removeItem(CONFIG.SESSION_KEY);
+      allReports = [];
+      showLoginScreen();
+    }
+
+    document.getElementById('loginPhone').addEventListener('input', (e) => {
+      e.target.value = e.target.value.replace(/\D/g, '');
+    });
+
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const alertEl = document.getElementById('loginAlert');
+      alertEl.style.display = 'none';
+
+      const phone = document.getElementById('loginPhone').value.trim();
+      if (!phone || phone.length < 9) {
+        alertEl.textContent = 'กรุณากรอกหมายเลขโทรศัพท์อย่างน้อย 9–10 หลัก';
+        alertEl.style.display = 'block';
+        return;
+      }
+
+      if (!CONFIG.GAS_WEB_APP_URL || CONFIG.GAS_WEB_APP_URL.includes('ใส่_WEB_APP_URL')) {
+        alertEl.textContent = 'กรุณาตั้งค่า GAS_WEB_APP_URL ในโค้ดก่อนใช้งาน';
+        alertEl.style.display = 'block';
+        return;
+      }
+
+      const btn = document.getElementById('btnLoginSubmit');
+      const spinner = document.getElementById('loginSpinner');
+      const label = document.getElementById('loginBtnLabel');
+      btn.disabled = true;
+      spinner.classList.remove('d-none');
+      label.textContent = 'กำลังตรวจสอบ...';
+
+      try {
+        const res = await callGas({ action: 'login', phone });
+        if (res.success && res.user) {
+          sessionStorage.setItem(CONFIG.SESSION_KEY, JSON.stringify(res.user));
+          showAuthenticatedApp(res.user);
+        } else {
+          alertEl.textContent = res.message || 'ไม่พบหมายเลขโทรศัพท์นี้ในระบบ';
+          alertEl.style.display = 'block';
+        }
+      } catch (err) {
+        alertEl.textContent = 'ไม่สามารถเชื่อมต่อ Google Apps Script ได้';
+        alertEl.style.display = 'block';
+      } finally {
+        btn.disabled = false;
+        spinner.classList.add('d-none');
+        label.textContent = 'เข้าสู่ระบบ';
+      }
+    });
+
+    // =======================================================================
+    // GAS API HELPER & VIEW SWITCHER
+    // =======================================================================
+    async function callGas(payload) {
+      const response = await fetch(CONFIG.GAS_WEB_APP_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      return await response.json();
+    }
+
+    function showBanner(message, type = 'success') {
+      const el = document.getElementById('globalBanner');
+      el.className = `alert alert-${type} inline-status`;
+      el.textContent = message;
+      el.style.display = 'block';
+      setTimeout(() => { el.style.display = 'none'; }, 4500);
+    }
+
+    function switchView(viewName) {
+      document.getElementById('viewList').classList.toggle('d-none', viewName !== 'list');
+      document.getElementById('viewForm').classList.toggle('d-none', viewName !== 'form');
+      document.getElementById('viewSummary').classList.toggle('d-none', viewName !== 'summary');
+
+      document.getElementById('navListBtn').className =
+        viewName === 'list' ? 'btn btn-light nav-pill-btn' : 'btn btn-outline-light nav-pill-btn';
+      document.getElementById('navSummaryBtn').className =
+        viewName === 'summary' ? 'btn btn-light nav-pill-btn' : 'btn btn-outline-light nav-pill-btn';
+
+      if (viewName === 'summary') {
+        populateSummaryYearOptions();
+        loadSummaryData();
+      }
+    }
+
+    // =======================================================================
+    // REPORTS LIST & TABLE RENDERING (อัปเดตล่าสุดอยู่ด้านบน)
+    // =======================================================================
+    async function loadReports() {
+      const tbody = document.getElementById('reportsTableBody');
+      tbody.innerHTML = '<tr><td colspan="9" class="text-center py-4 text-muted">กำลังโหลดข้อมูลรายงาน...</td></tr>';
+
+      try {
+        const res = await callGas({ action: 'getReports' });
+        if (!res.success) {
+          tbody.innerHTML = `<tr><td colspan="9" class="text-center py-4 text-danger">${escapeHtml(res.message || 'โหลดข้อมูลไม่สำเร็จ')}</td></tr>`;
+          return;
+        }
+
+        allReports = Array.isArray(res.data) ? res.data : [];
+        allReports.sort((a, b) => new Date(b.updated_at || b.created_at || 0) - new Date(a.updated_at || a.created_at || 0));
+
+        populateFilterYearOptions();
+        renderReportsTable();
+      } catch (err) {
+        tbody.innerHTML = '<tr><td colspan="9" class="text-center py-4 text-danger">เกิดข้อผิดพลาดในการเชื่อมต่อฐานข้อมูล</td></tr>';
+      }
+    }
+
+    function populateFilterYearOptions() {
+      const select = document.getElementById('filterYear');
+      const currentVal = select.value;
+      const years = [...new Set(allReports.map(r => String(r.academic_year || '').trim()).filter(Boolean))].sort().reverse();
+      select.innerHTML = '<option value="">ทุกปีการศึกษา</option>' +
+        years.map(y => `<option value="${escapeHtml(y)}">ปีการศึกษา ${escapeHtml(y)}</option>`).join('');
+      if (years.includes(currentVal)) select.value = currentVal;
+    }
+
+    function getTypeBadgeClass(type) {
+      if (type === 'แหล่งเรียนรู้ภายใน') return 'badge-type badge-internal';
+      if (type === 'แหล่งเรียนรู้ภายนอก') return 'badge-type badge-external';
+      return 'badge-type badge-wisdom';
+    }
+
+    function renderReportsTable() {
+      const tbody = document.getElementById('reportsTableBody');
+      const kw = (document.getElementById('searchKeyword').value || '').trim().toLowerCase();
+      const yr = document.getElementById('filterYear').value;
+      const stType = document.getElementById('filterSiteType').value;
+
+      const filtered = allReports.filter(item => {
+        const matchYear = !yr || String(item.academic_year || '').trim() === yr;
+        const matchType = !stType || String(item.site_type || '').trim() === stType;
+        const blob = `${item.activity_name} ${item.site_name} ${item.subject_group} ${item.admin_group} ${item.reporter_name}`.toLowerCase();
+        const matchKw = !kw || blob.includes(kw);
+        return matchYear && matchType && matchKw;
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="9" class="text-center py-4 text-muted">ไม่พบข้อมูลรายงาน</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = filtered.map((r, idx) => `
+        <tr>
+          <td class="text-center fw-semibold">${idx + 1}</td>
+          <td class="fw-medium">${escapeHtml(r.activity_name)}</td>
+          <td>${escapeHtml(r.site_name)}</td>
+          <td>${escapeHtml(formatThaiDate(r.study_date))}</td>
+          <td>${escapeHtml(r.admin_group)}</td>
+          <td>${escapeHtml(r.subject_group)}</td>
+          <td><span class="${getTypeBadgeClass(r.site_type)}">${escapeHtml(r.site_type)}</span></td>
+          <td class="text-center">
+            <button type="button" class="btn btn-sm btn-outline-primary rounded-2" onclick="openSavedReportPreview('${escapeJs(r.report_id)}')">
+              ดูรายงาน
+            </button>
+          </td>
+          <td class="text-center text-nowrap">
+            <button type="button" class="btn btn-sm btn-warning rounded-2 me-1" onclick="openFormForEdit('${escapeJs(r.report_id)}')">
+              แก้ไข
+            </button>
+            <button type="button" class="btn btn-sm btn-outline-danger rounded-2" onclick="openDeleteModal('${escapeJs(r.report_id)}', '${escapeJs(r.activity_name)}')">
+              ลบ
+            </button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    // =======================================================================
+    // CREATE & EDIT FORM (12 หัวข้อ + ดึงข้อมูลเดิมเมื่อแก้ไข)
+    // =======================================================================
+    function openFormForCreate() {
+      document.getElementById('formHeading').textContent = 'เพิ่มรายงานแหล่งเรียนรู้และภูมิปัญญาท้องถิ่น (12 หัวข้อ)';
+      document.getElementById('reportForm').reset();
+      document.getElementById('editReportId').value = '';
+      document.getElementById('existingImg1Url').value = '';
+      document.getElementById('existingImg2Url').value = '';
+      document.getElementById('existingSignatureUrl').value = '';
+      document.getElementById('existingReportFileUrl').value = '';
+      document.getElementById('existingSigHint').classList.add('d-none');
+      document.getElementById('formAlert').style.display = 'none';
+
+      img1Base64 = '';
+      img2Base64 = '';
+      document.getElementById('previewImg1').src = '';
+      document.getElementById('previewImg2').src = '';
+      clearSignaturePad();
+
+      const savedUser = JSON.parse(sessionStorage.getItem(CONFIG.SESSION_KEY) || '{}');
+      if (savedUser.name) {
+        document.getElementById('fReporterName').value = savedUser.name;
+      }
+
+      switchView('form');
+    }
+
+    function openFormForEdit(reportId) {
+      const target = allReports.find(r => String(r.report_id) === String(reportId));
+      if (!target) {
+        showBanner('ไม่พบข้อมูลรายงานที่ต้องการแก้ไข', 'danger');
+        return;
+      }
+
+      document.getElementById('formHeading').textContent = `แก้ไขรายงาน: ${target.activity_name || reportId}`;
+      document.getElementById('formAlert').style.display = 'none';
+
+      document.getElementById('editReportId').value = target.report_id;
+      document.getElementById('fActivityName').value = target.activity_name || '';
+      document.getElementById('fSiteName').value = target.site_name || '';
+      document.getElementById('fStudyDate').value = formatInputDate(target.study_date);
+      document.getElementById('fSemester').value = target.semester || '';
+      document.getElementById('fAcademicYear').value = target.academic_year || '';
+      document.getElementById('fAdminGroup').value = target.admin_group || '';
+      document.getElementById('fSubjectGroup').value = target.subject_group || '';
+      document.getElementById('fSiteType').value = target.site_type || '';
+      document.getElementById('fStudentCount').value = Number(target.student_count || 0);
+      document.getElementById('fTeacherCount').value = Number(target.teacher_count || 0);
+      document.getElementById('fReporterName').value = target.reporter_name || '';
+
+      img1Base64 = '';
+      img2Base64 = '';
+      document.getElementById('existingImg1Url').value = target.img1_url || '';
+      document.getElementById('existingImg2Url').value = target.img2_url || '';
+      document.getElementById('existingSignatureUrl').value = target.signature_url || '';
+      document.getElementById('existingReportFileUrl').value = target.report_file_url || '';
+
+      document.getElementById('previewImg1').src = toDirectImageUrl(target.img1_url) || '';
+      document.getElementById('previewImg2').src = toDirectImageUrl(target.img2_url) || '';
+
+      clearSignaturePad();
+      if (target.signature_url) {
+        document.getElementById('existingSigHint').classList.remove('d-none');
+      } else {
+        document.getElementById('existingSigHint').classList.add('d-none');
+      }
+
+      switchView('form');
+    }
+
+    function handleImageUpload(slot, inputEl) {
+      const file = inputEl.files && inputEl.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const dataUrl = ev.target.result;
+        if (slot === 1) {
+          img1Base64 = dataUrl;
+          document.getElementById('previewImg1').src = dataUrl;
+        } else {
+          img2Base64 = dataUrl;
+          document.getElementById('previewImg2').src = dataUrl;
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // =======================================================================
+    // SIGNATURE CANVAS
+    // =======================================================================
+    function initSignaturePad() {
+      const canvas = document.getElementById('sigCanvas');
+      const ctx = canvas.getContext('2d');
+
+      function resizeCanvas() {
+        const rect = canvas.getBoundingClientRect();
+        const prevData = hasDrawnSig ? canvas.toDataURL() : null;
+        canvas.width = rect.width || 400;
+        canvas.height = 170;
+        ctx.lineWidth = 2.4;
+        ctx.lineCap = 'round';
+        ctx.strokeStyle = '#0f172a';
+        if (prevData) {
+          const img = new Image();
+          img.onload = () => ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          img.src = prevData;
+        }
+      }
+
+      resizeCanvas();
+      window.addEventListener('resize', resizeCanvas);
+
+      function getPos(e) {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return { x: clientX - rect.left, y: clientY - rect.top };
+      }
+
+      function startDraw(e) {
+        e.preventDefault();
+        isDrawingSig = true;
+        hasDrawnSig = true;
+        const p = getPos(e);
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+      }
+
+      function moveDraw(e) {
+        if (!isDrawingSig) return;
+        e.preventDefault();
+        const p = getPos(e);
+        ctx.lineTo(p.x, p.y);
+        ctx.stroke();
+      }
+
+      function endDraw() {
+        isDrawingSig = false;
+      }
+
+      canvas.addEventListener('mousedown', startDraw);
+      canvas.addEventListener('mousemove', moveDraw);
+      window.addEventListener('mouseup', endDraw);
+
+      canvas.addEventListener('touchstart', startDraw, { passive: false });
+      canvas.addEventListener('touchmove', moveDraw, { passive: false });
+      window.addEventListener('touchend', endDraw);
+    }
+
+    function clearSignaturePad() {
+      const canvas = document.getElementById('sigCanvas');
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      hasDrawnSig = false;
+    }
+
+    // =======================================================================
+    // PREVIEW -> PRINT -> DOWNLOAD & SAVE
+    // =======================================================================
+    function openReportPreviewFromForm() {
+      const formAlert = document.getElementById('formAlert');
+      formAlert.style.display = 'none';
+
+      const editId = document.getElementById('editReportId').value.trim();
+      const activityName = document.getElementById('fActivityName').value.trim();
+      const siteName = document.getElementById('fSiteName').value.trim();
+      const studyDate = document.getElementById('fStudyDate').value.trim();
+      const semester = document.getElementById('fSemester').value.trim();
+      const academicYear = document.getElementById('fAcademicYear').value.trim();
+      const adminGroup = document.getElementById('fAdminGroup').value.trim();
+      const subjectGroup = document.getElementById('fSubjectGroup').value.trim();
+      const siteType = document.getElementById('fSiteType').value.trim();
+      const studentCount = Number(document.getElementById('fStudentCount').value);
+      const teacherCount = Number(document.getElementById('fTeacherCount').value);
+      const reporterName = document.getElementById('fReporterName').value.trim();
+
+      const existingImg1 = document.getElementById('existingImg1Url').value.trim();
+      const existingImg2 = document.getElementById('existingImg2Url').value.trim();
+      const existingSig = document.getElementById('existingSignatureUrl').value.trim();
+      const existingFile = document.getElementById('existingReportFileUrl').value.trim();
+
+      const finalImg1Src = img1Base64 || toDirectImageUrl(existingImg1);
+      const finalImg2Src = img2Base64 || toDirectImageUrl(existingImg2);
+
+      let sigBase64 = '';
+      let finalSigSrc = toDirectImageUrl(existingSig);
+      if (hasDrawnSig) {
+        sigBase64 = document.getElementById('sigCanvas').toDataURL('image/png');
+        finalSigSrc = sigBase64;
+      }
+
+      const missing = [];
+      if (!activityName) missing.push('1. ชื่อกิจกรรม');
+      if (!siteName) missing.push('2. ชื่อแหล่งเรียนรู้');
+      if (!studyDate) missing.push('3. วันที่ในการศึกษา');
+      if (!semester || !academicYear) missing.push('4. ภาคเรียนที่ / ปีการศึกษา');
+      if (!adminGroup) missing.push('5. กลุ่มบริหารงาน');
+      if (!subjectGroup) missing.push('6. กลุ่มสาระการเรียนรู้');
+      if (!siteType) missing.push('7. ประเภทแหล่งเรียนรู้');
+      if (Number.isNaN(studentCount) || studentCount < 0) missing.push('8. จำนวนนักเรียน');
+      if (Number.isNaN(teacherCount) || teacherCount < 0) missing.push('9. จำนวนครู');
+      if (!finalImg1Src || !finalImg2Src) missing.push('10. แนบภาพประกอบ จำนวน 2 รูป');
+      if (!reporterName) missing.push('11. ชื่อผู้รายงาน');
+      if (!finalSigSrc) missing.push('12. ลายมือชื่อผู้รายงาน');
+
+      if (missing.length > 0) {
+        formAlert.textContent = 'กรุณากรอกข้อมูลให้ครบถ้วน: ' + missing.join(', ');
+        formAlert.style.display = 'block';
+        formAlert.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        return;
+      }
+
+      draftPayload = {
+        action: editId ? 'updateReport' : 'createReport',
+        report_id: editId || undefined,
+        activity_name: activityName,
+        site_name: siteName,
+        study_date: studyDate,
+        semester: semester,
+        academic_year: academicYear,
+        admin_group: adminGroup,
+        subject_group: subjectGroup,
+        site_type: siteType,
+        student_count: studentCount,
+        teacher_count: teacherCount,
+        total_people: studentCount + teacherCount,
+        img1_base64: img1Base64 || undefined,
+        img1_url: !img1Base64 ? existingImg1 : undefined,
+        img2_base64: img2Base64 || undefined,
+        img2_url: !img2Base64 ? existingImg2 : undefined,
+        reporter_name: reporterName,
+        signature_base64: sigBase64 || undefined,
+        signature_url: !sigBase64 ? existingSig : undefined,
+        report_file_url: existingFile
+      };
+
+      renderOfficialPreview({
+        activity_name: activityName,
+        site_name: siteName,
+        study_date: studyDate,
+        semester,
+        academic_year: academicYear,
+        admin_group: adminGroup,
+        subject_group: subjectGroup,
+        site_type: siteType,
+        student_count: studentCount,
+        teacher_count: teacherCount,
+        img1_display: finalImg1Src,
+        img2_display: finalImg2Src,
+        reporter_name: reporterName,
+        sig_display: finalSigSrc
+      });
+
+      previewModal.show();
+    }
+
+    function openSavedReportPreview(reportId) {
+      const r = allReports.find(item => String(item.report_id) === String(reportId));
+      if (!r) return;
+      draftPayload = null;
+
+      renderOfficialPreview({
+        activity_name: r.activity_name,
+        site_name: r.site_name,
+        study_date: r.study_date,
+        semester: r.semester,
+        academic_year: r.academic_year,
+        admin_group: r.admin_group,
+        subject_group: r.subject_group,
+        site_type: r.site_type,
+        student_count: r.student_count,
+        teacher_count: r.teacher_count,
+        img1_display: toDirectImageUrl(r.img1_url),
+        img2_display: toDirectImageUrl(r.img2_url),
+        reporter_name: r.reporter_name,
+        sig_display: toDirectImageUrl(r.signature_url)
+      });
+
+      previewModal.show();
+    }
+
+    function renderOfficialPreview(d) {
+      document.getElementById('pvActivityName').textContent = d.activity_name || '-';
+      document.getElementById('pvSiteName').textContent = d.site_name || '-';
+      document.getElementById('pvStudyDate').textContent = formatThaiDate(d.study_date);
+      document.getElementById('pvTermYear').textContent = `${d.semester || '-'} ปีการศึกษา ${d.academic_year || '-'}`;
+      document.getElementById('pvAdminGroup').textContent = d.admin_group || '-';
+      document.getElementById('pvSubjectGroup').textContent = d.subject_group || '-';
+      document.getElementById('pvSiteType').textContent = d.site_type || '-';
+      document.getElementById('pvPeopleCounts').textContent =
+        `นักเรียน ${Number(d.student_count || 0)} คน / ครู ${Number(d.teacher_count || 0)} คน (รวม ${Number(d.student_count || 0) + Number(d.teacher_count || 0)} คน)`;
+      document.getElementById('pvImg1').src = d.img1_display || '';
+      document.getElementById('pvImg2').src = d.img2_display || '';
+      document.getElementById('pvSignature').src = d.sig_display || '';
+      document.getElementById('pvReporterName').textContent = d.reporter_name || '-';
+    }
+
+    async function downloadPdfAndSaveReport() {
+      const statusEl = document.getElementById('downloadStatus');
+      const btn = document.getElementById('btnConfirmDownloadAndSave');
+      const spinner = document.getElementById('dlSpinner');
+      const btnText = document.getElementById('dlBtnText');
+
+      statusEl.className = 'alert alert-info small';
+      statusEl.textContent = 'กำลังสร้างไฟล์ PDF และดำเนินการ...';
+      statusEl.classList.remove('d-none');
+      btn.disabled = true;
+      spinner.classList.remove('d-none');
+      btnText.textContent = 'กำลังดำเนินการ...';
+
+      try {
+        const element = document.getElementById('printableArea');
+        const fileBaseName = draftPayload && draftPayload.activity_name
+          ? `รายงาน_${draftPayload.activity_name.replace(/[^\u0E00-\u0E7Fa-zA-Z0-9_-]/g, '_')}`
+          : 'รายงานแหล่งเรียนรู้';
+
+        const worker = html2pdf().set({
+          margin: 8,
+          filename: `${fileBaseName}.pdf`,
+          image: { type: 'jpeg', quality: 0.95 },
+          html2canvas: { scale: 2, useCORS: true },
+          jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+        }).from(element);
+
+        await worker.save();
+
+        if (draftPayload) {
+          const pdfDataUri = await worker.outputPdf('datauristring');
+          const payloadToSend = {
+            ...draftPayload,
+            report_pdf_base64: pdfDataUri
+          };
+
+          const res = await callGas(payloadToSend);
+          if (!res.success) {
+            throw new Error(res.message || 'บันทึกข้อมูลลงระบบไม่สำเร็จ');
+          }
+
+          draftPayload = null;
+          downloadModal.hide();
+          previewModal.hide();
+          showBanner(res.message || 'ดาวน์โหลดไฟล์ PDF และบันทึกรายงานเรียบร้อยแล้ว', 'success');
+          switchView('list');
+          await loadReports();
+        } else {
+          downloadModal.hide();
+          showBanner('ดาวน์โหลดไฟล์ PDF เรียบร้อยแล้ว', 'success');
+        }
+      } catch (err) {
+        statusEl.className = 'alert alert-danger small';
+        statusEl.textContent = err.message || 'เกิดข้อผิดพลาดระหว่างดาวน์โหลดหรือบันทึก';
+      } finally {
+        btn.disabled = false;
+        spinner.classList.add('d-none');
+        btnText.textContent = 'ดาวน์โหลด PDF และบันทึกรายงาน';
+      }
+    }
+
+    // =======================================================================
+    // DELETE REPORT
+    // =======================================================================
+    function openDeleteModal(reportId, title) {
+      pendingDeleteId = reportId;
+      document.getElementById('deleteTargetTitle').textContent = title || reportId;
+      deleteModal.show();
+    }
+
+    async function confirmDeleteReport() {
+      if (!pendingDeleteId) return;
+      const btn = document.getElementById('btnConfirmDelete');
+      btn.disabled = true;
+
+      try {
+        const res = await callGas({ action: 'deleteReport', report_id: pendingDeleteId });
+        if (res.success) {
+          deleteModal.hide();
+          showBanner(res.message || 'ลบรายงานเรียบร้อยแล้ว', 'success');
+          await loadReports();
+        } else {
+          showBanner(res.message || 'ไม่สามารถลบรายงานได้', 'danger');
+        }
+      } catch (err) {
+        showBanner('เกิดข้อผิดพลาดในการลบรายงาน', 'danger');
+      } finally {
+        btn.disabled = false;
+        pendingDeleteId = null;
+      }
+    }
+
+    // =======================================================================
+    // SUMMARY VIEW (แยกตามปีการศึกษาและประเภทแหล่งเรียนรู้)
+    // =======================================================================
+    function populateSummaryYearOptions() {
+      const select = document.getElementById('summaryYearSelect');
+      const currentVal = select.value;
+      const years = [...new Set(allReports.map(r => String(r.academic_year || '').trim()).filter(Boolean))].sort().reverse();
+      select.innerHTML = '<option value="ALL">ทุกปีการศึกษา</option>' +
+        years.map(y => `<option value="${escapeHtml(y)}">ปีการศึกษา ${escapeHtml(y)}</option>`).join('');
+      if (years.includes(currentVal) || currentVal === 'ALL') {
+        select.value = currentVal;
+      }
+    }
+
+    async function loadSummaryData() {
+      const academicYear = document.getElementById('summaryYearSelect').value;
+      document.getElementById('summaryInternalBody').innerHTML = '<tr><td colspan="4" class="text-center text-muted py-3">กำลังโหลด...</td></tr>';
+      document.getElementById('summaryExternalBody').innerHTML = '<tr><td colspan="4" class="text-center text-muted py-3">กำลังโหลด...</td></tr>';
+      document.getElementById('summaryWisdomBody').innerHTML = '<tr><td colspan="4" class="text-center text-muted py-3">กำลังโหลด...</td></tr>';
+
+      try {
+        const res = await callGas({ action: 'getSummary', academic_year: academicYear });
+        if (!res.success || !res.summary) {
+          throw new Error(res.message || 'ดึงข้อมูลสรุปไม่สำเร็จ');
+        }
+
+        renderSummaryTable('summaryInternalBody', res.summary.internal || []);
+        renderSummaryTable('summaryExternalBody', res.summary.external || []);
+        renderSummaryTable('summaryWisdomBody', res.summary.localWisdom || []);
+      } catch (err) {
+        const msg = `<tr><td colspan="4" class="text-center text-danger py-3">${escapeHtml(err.message)}</td></tr>`;
+        document.getElementById('summaryInternalBody').innerHTML = msg;
+        document.getElementById('summaryExternalBody').innerHTML = msg;
+        document.getElementById('summaryWisdomBody').innerHTML = msg;
+      }
+    }
+
+    function renderSummaryTable(tbodyId, rows) {
+      const tbody = document.getElementById(tbodyId);
+      if (!rows.length) {
+        tbody.innerHTML = '<tr><td colspan="4" class="text-center text-muted py-3">ไม่มีข้อมูลในช่วงปีการศึกษาที่เลือก</td></tr>';
+        return;
+      }
+
+      let sumPeople = 0;
+      let sumCount = 0;
+
+      const bodyHtml = rows.map((row, i) => {
+        const people = Number(row.total_people || 0);
+        const count = Number(row.usage_count || 0);
+        sumPeople += people;
+        sumCount += count;
+        return `
+          <tr>
+            <td class="text-center">${i + 1}</td>
+            <td class="fw-medium">${escapeHtml(row.site_name)}</td>
+            <td class="text-end">${people.toLocaleString()}</td>
+            <td class="text-end">${count.toLocaleString()}</td>
+          </tr>
+        `;
+      }).join('');
+
+      const totalHtml = `
+        <tr class="table-secondary fw-bold">
+          <td colspan="2" class="text-end">รวมทั้งหมด</td>
+          <td class="text-end">${sumPeople.toLocaleString()}</td>
+          <td class="text-end">${sumCount.toLocaleString()}</td>
+        </tr>
+      `;
+
+      tbody.innerHTML = bodyHtml + totalHtml;
+    }
+
+    // =======================================================================
+    // UTILITIES
+    // =======================================================================
+    function toDirectImageUrl(url) {
+      if (!url) return '';
+      if (url.startsWith('data:image')) return url;
+      const match = String(url).match(/\/d\/([a-zA-Z0-9_-]+)/) || String(url).match(/[?&]id=([a-zA-Z0-9_-]+)/);
+      if (match && match[1]) {
+        return `https://drive.google.com/thumbnail?id=${match[1]}&sz=w1000`;
+      }
+      return url;
+    }
+
+    function formatInputDate(val) {
+      if (!val) return '';
+      const d = new Date(val);
+      if (Number.isNaN(d.getTime())) return String(val).slice(0, 10);
+      return d.toISOString().slice(0, 10);
+    }
+
+    function formatThaiDate(val) {
+      if (!val) return '-';
+      const d = new Date(val);
+      if (Number.isNaN(d.getTime())) return String(val);
+      return d.toLocaleDateString('th-TH', { year: 'numeric', month: 'short', day: 'numeric' });
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function escapeJs(str) {
+      return String(str ?? '')
+        .replace(/\\/g, '\\\\')
+        .replace(/'/g, "\\'")
+        .replace(/"/g, '\\"');
+    }
+  </script>
+</body>
+</html>
