@@ -14,12 +14,9 @@
       --forest-dark: #064e3b;
       --forest-mid: #065f46;
       --forest-accent: #047857;
-      --forest-soft: #ecfdf5;
-      --forest-border: #a7f3d0;
       --sage-bg: #f3f7f5;
       --card-border: #d8e5de;
       --text-main: #0f291e;
-      --text-muted: #4b6358;
     }
 
     * {
@@ -35,7 +32,6 @@
       font-size: 16px;
     }
 
-    /* ---------------- LOGIN SCREEN ---------------- */
     #loginScreen {
       min-height: 100vh;
       background: linear-gradient(155deg, #022c22 0%, #064e3b 52%, #047857 100%);
@@ -87,7 +83,6 @@
       box-shadow: 0 8px 20px rgba(6, 78, 59, 0.28);
     }
 
-    /* ---------------- MAIN APP SHELL ---------------- */
     #appScreen {
       display: none;
       min-height: 100vh;
@@ -132,6 +127,20 @@
       padding: 24px;
     }
 
+    .stat-box {
+      background: #f4faf7;
+      border: 1px solid #cce3d8;
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .stat-value {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #064e3b;
+      line-height: 1.2;
+    }
+
     .form-control,
     .form-select {
       border-radius: 12px;
@@ -147,7 +156,6 @@
       box-shadow: 0 0 0 3.5px rgba(4, 120, 87, 0.14);
     }
 
-    /* ---------------- DESKTOP TABLE ---------------- */
     .table-wrap {
       overflow-x: auto;
       border-radius: 14px;
@@ -183,10 +191,7 @@
     .badge-external { background: #e0f2fe; color: #075985; }
     .badge-wisdom   { background: #fef3c7; color: #92400e; }
 
-    /* ---------------- MOBILE APP CARDS & BOTTOM NAV ---------------- */
-    .mobile-cards-list {
-      display: none;
-    }
+    .mobile-cards-list { display: none; }
 
     .mobile-report-card {
       background: #ffffff;
@@ -207,15 +212,9 @@
       border-bottom: 1px dashed #e6efea;
     }
 
-    .mobile-meta-row:last-of-type {
-      border-bottom: none;
-    }
+    .mobile-meta-row:last-of-type { border-bottom: none; }
+    .mobile-bottom-nav { display: none; }
 
-    .mobile-bottom-nav {
-      display: none;
-    }
-
-    /* ---------------- SIGNATURE PAD ---------------- */
     .sig-pad-box {
       border: 1.5px dashed #047857;
       border-radius: 14px;
@@ -242,10 +241,7 @@
       background: #f8fafc;
     }
 
-    /* ---------------- OFFICIAL A4 REPORT PREVIEW & PRINT ---------------- */
-    #previewModal .modal-dialog {
-      max-width: 880px;
-    }
+    #previewModal .modal-dialog { max-width: 880px; }
 
     .a4-sheet {
       font-family: 'Sarabun', sans-serif;
@@ -367,33 +363,13 @@
       margin-bottom: 14px;
     }
 
-    /* ---------------- RESPONSIVE MOBILE APP MODE ---------------- */
     @media (max-width: 767.98px) {
-      body {
-        padding-bottom: 78px;
-      }
-
-      .main-container {
-        margin: 14px auto 24px;
-        padding: 0 12px;
-      }
-
-      .surface-card {
-        padding: 16px;
-        border-radius: 18px;
-      }
-
-      .desktop-only-nav {
-        display: none !important;
-      }
-
-      .desktop-table-wrap {
-        display: none !important;
-      }
-
-      .mobile-cards-list {
-        display: block;
-      }
+      body { padding-bottom: 78px; }
+      .main-container { margin: 14px auto 24px; padding: 0 12px; }
+      .surface-card { padding: 16px; border-radius: 18px; }
+      .desktop-only-nav { display: none !important; }
+      .desktop-table-wrap { display: none !important; }
+      .mobile-cards-list { display: block; }
 
       .mobile-bottom-nav {
         display: flex;
@@ -417,22 +393,12 @@
         padding: 9px 6px;
       }
 
-      .a4-sheet {
-        padding: 12mm;
-        min-height: auto;
-      }
-
-      .a4-info-grid,
-      .a4-photos-grid {
-        grid-template-columns: 1fr;
-      }
+      .a4-sheet { padding: 12mm; min-height: auto; }
+      .a4-info-grid, .a4-photos-grid { grid-template-columns: 1fr; }
     }
 
     @media print {
-      @page {
-        size: A4 portrait;
-        margin: 10mm;
-      }
+      @page { size: A4 portrait; margin: 10mm; }
       body * { visibility: hidden !important; }
       #printableArea, #printableArea * { visibility: visible !important; }
       #printableArea {
@@ -453,9 +419,7 @@
 </head>
 <body>
 
-  <!-- ===================================================================== -->
-  <!-- 1. หน้า LOGIN                                                         -->
-  <!-- ===================================================================== -->
+  <!-- 1. หน้า LOGIN -->
   <section id="loginScreen">
     <div class="login-card">
       <div class="login-top">
@@ -491,9 +455,7 @@
     </div>
   </section>
 
-  <!-- ===================================================================== -->
-  <!-- 2. หน้าหลักระบบหลัง LOGIN                                            -->
-  <!-- ===================================================================== -->
+  <!-- 2. หน้าหลักระบบหลัง LOGIN -->
   <section id="appScreen">
     <header class="topbar">
       <div class="container-fluid px-1 px-md-4 d-flex align-items-center justify-content-between gap-2">
@@ -501,7 +463,7 @@
           <img id="topLogo" src="" alt="โลโก้โรงเรียนพิมานพิทยาสรรค์" class="topbar-logo" />
           <div>
             <div class="fw-bold" style="font-size:1.05rem; line-height:1.25;">ระบบรายงานแหล่งเรียนรู้และภูมิปัญญาท้องถิ่น</div>
-            <div class="small opacity-90">กลุ่มบริหารวิชาการ • โรงเรียนพิมานพิทยาสรรค์</div>
+            <div class="small opacity-90" id="roleScopeSubtitle">กลุ่มบริหารวิชาการ • โรงเรียนพิมานพิทยาสรรค์</div>
           </div>
         </div>
 
@@ -509,7 +471,7 @@
           <button type="button" class="btn btn-light nav-pill-btn text-success" id="navListBtn" onclick="switchView('list')">
             รายการรายงาน
           </button>
-          <button type="button" class="btn btn-outline-light nav-pill-btn" id="navSummaryBtn" onclick="switchView('summary')">
+          <button type="button" class="btn btn-outline-light nav-pill-btn d-none" id="navSummaryBtn" onclick="switchView('summary')">
             สรุปรายงานข้อมูล
           </button>
           <span class="badge bg-light text-dark px-3 py-2" id="currentUserBadge" style="font-size:0.9rem;">ผู้ใช้งาน</span>
@@ -527,14 +489,15 @@
     <main class="main-container">
       <div id="globalBanner" class="alert inline-status" role="alert"></div>
 
-      <!-- ----------------------------------------------------------------- -->
-      <!-- 2A. มุมมองรายการรายงานทั้งหมด (ตารางในคอม / การ์ดในมือถือ)      -->
-      <!-- ----------------------------------------------------------------- -->
+      <!-- 2A. หน้าของตนเอง (ผู้ใช้) หรือ ภาพรวมทั้งหมด (ผู้ดูแลระบบ) -->
       <div id="viewList" class="surface-card">
         <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
           <div>
-            <h2 class="h5 fw-bold mb-1" style="color:#064e3b;">รายการรายงานแหล่งเรียนรู้และภูมิปัญญาท้องถิ่น</h2>
-            <p class="text-muted small mb-0">เรียงลำดับรายการอัปเดตล่าสุดไว้ด้านบนสุด</p>
+            <div class="d-flex align-items-center gap-2 mb-1">
+              <h2 class="h5 fw-bold mb-0" id="listHeading" style="color:#064e3b;">รายการรายงานของฉัน</h2>
+              <span class="badge rounded-pill" id="rolePillBadge">ผู้ใช้งาน</span>
+            </div>
+            <p class="text-muted small mb-0" id="listDesc">แสดงเฉพาะรายงานที่คุณเป็นผู้บันทึก สามารถเพิ่ม ดู พิมพ์ แก้ไข หรือลบรายงานของตนเองได้</p>
           </div>
           <div class="d-flex flex-wrap gap-2">
             <button type="button" class="btn btn-outline-success rounded-3 px-3 fw-semibold" onclick="loadReports()">
@@ -565,7 +528,6 @@
           </div>
         </div>
 
-        <!-- มุมมองตารางสำหรับคอมพิวเตอร์ -->
         <div class="table-wrap desktop-table-wrap">
           <table class="table table-hover report-table mb-0">
             <thead>
@@ -589,15 +551,12 @@
           </table>
         </div>
 
-        <!-- มุมมองการ์ดสำหรับมือถือสไตล์แอปพลิเคชัน -->
         <div id="mobileReportsCards" class="mobile-cards-list">
           <div class="text-center py-4 text-muted">กำลังโหลดข้อมูลรายงาน...</div>
         </div>
       </div>
 
-      <!-- ----------------------------------------------------------------- -->
-      <!-- 2B. มุมมองฟอร์มเพิ่ม / แก้ไขรายงาน (12 หัวข้อ)                    -->
-      <!-- ----------------------------------------------------------------- -->
+      <!-- 2B. ฟอร์มเพิ่ม / แก้ไขรายงาน (12 หัวข้อ) -->
       <div id="viewForm" class="surface-card d-none">
         <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 pb-3 mb-4 border-bottom">
           <div>
@@ -741,14 +700,12 @@
         </form>
       </div>
 
-      <!-- ----------------------------------------------------------------- -->
-      <!-- 2C. มุมมองสรุปรายงานข้อมูล                                         -->
-      <!-- ----------------------------------------------------------------- -->
+      <!-- 2C. หน้าสรุปรายงานข้อมูลและสถิติภาพรวม (เฉพาะผู้ดูแลระบบ) -->
       <div id="viewSummary" class="surface-card d-none">
         <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
           <div>
-            <h2 class="h5 fw-bold mb-1" style="color:#064e3b;">สรุปรายงานข้อมูลแหล่งเรียนรู้และภูมิปัญญาท้องถิ่น</h2>
-            <p class="text-muted small mb-0">สรุปข้อมูลจากประเภทแหล่งเรียนรู้ แยกตามปีการศึกษา</p>
+            <h2 class="h5 fw-bold mb-1" style="color:#064e3b;">สรุปรายงานข้อมูลและสถิติภาพรวมทั้งระบบ</h2>
+            <p class="text-muted small mb-0">สำหรับผู้ดูแลระบบ แยกตามปีการศึกษาและประเภทแหล่งเรียนรู้</p>
           </div>
 
           <div class="d-flex align-items-center gap-2">
@@ -756,6 +713,33 @@
             <select id="summaryYearSelect" class="form-select" style="width:170px;" onchange="loadSummaryData()">
               <option value="ALL">ทุกปีการศึกษา</option>
             </select>
+          </div>
+        </div>
+
+        <div class="row g-3 mb-4">
+          <div class="col-6 col-md-3">
+            <div class="stat-box">
+              <div class="small text-muted fw-semibold">จำนวนรายงานทั้งหมด</div>
+              <div class="stat-value" id="statTotalReports">0</div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="stat-box">
+              <div class="small text-muted fw-semibold">จำนวนนักเรียนรวม</div>
+              <div class="stat-value" id="statTotalStudents">0</div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="stat-box">
+              <div class="small text-muted fw-semibold">จำนวนครูรวม</div>
+              <div class="stat-value" id="statTotalTeachers">0</div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="stat-box">
+              <div class="small text-muted fw-semibold">จำนวนคนรวมทั้งหมด</div>
+              <div class="stat-value" id="statTotalPeople">0</div>
+            </div>
           </div>
         </div>
 
@@ -818,13 +802,12 @@
       </div>
     </main>
 
-    <!-- แถบเมนูด้านล่างสำหรับมือถือสไตล์แอปพลิเคชัน -->
     <nav class="mobile-bottom-nav no-print">
       <button type="button" class="btn btn-forest" id="mobNavListBtn" onclick="switchView('list')">
         รายการรายงาน
       </button>
-      <button type="button" class="btn btn-outline-success" id="mobNavSummaryBtn" onclick="switchView('summary')">
-        สรุปข้อมูล
+      <button type="button" class="btn btn-outline-success d-none" id="mobNavSummaryBtn" onclick="switchView('summary')">
+        สรุปสถิติ
       </button>
       <button type="button" class="btn btn-success fw-bold" onclick="openFormForCreate()">
         + เพิ่มรายงาน
@@ -832,9 +815,7 @@
     </nav>
   </section>
 
-  <!-- ===================================================================== -->
-  <!-- 3. โมเดลดูรายงาน (A4 PREVIEW) -> พิมพ์รายงาน -> ดาวน์โหลดรายงาน     -->
-  <!-- ===================================================================== -->
+  <!-- 3. โมเดลดูรายงาน (A4 PREVIEW) -->
   <div class="modal fade" id="previewModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-scrollable">
       <div class="modal-content rounded-4">
@@ -904,9 +885,7 @@
     </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- 4. โมเดลดาวน์โหลดรายงาน & บันทึกลงระบบ                               -->
-  <!-- ===================================================================== -->
+  <!-- 4. โมเดลดาวน์โหลดรายงาน & บันทึกลงระบบ -->
   <div class="modal fade" id="downloadModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content rounded-4">
@@ -931,9 +910,7 @@
     </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- 5. โมเดลยืนยันการลบรายงาน                                           -->
-  <!-- ===================================================================== -->
+  <!-- 5. โมเดลยืนยันการลบรายงาน -->
   <div class="modal fade" id="deleteModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content rounded-4">
@@ -960,9 +937,10 @@
     const CONFIG = {
       GAS_WEB_APP_URL: 'https://script.google.com/macros/s/AKfycbx0GL6rokZf1yZgaLyvYtxLmHBlJ85bR6YuV00sqMrKLNg6Psnbd6nyGvGklgA8b8K-/exec',
       LOGO_URL: 'https://raw.githubusercontent.com/joodami/school-assets/main/logo.png',
-      SESSION_KEY: 'piman_learning_site_session_v2'
+      SESSION_KEY: 'piman_learning_site_session_v3'
     };
 
+    let currentUser = null;
     let allReports = [];
     let pendingDeleteId = null;
     let draftPayload = null;
@@ -979,6 +957,10 @@
     const downloadModal = new bootstrap.Modal(document.getElementById('downloadModal'));
     const deleteModal = new bootstrap.Modal(document.getElementById('deleteModal'));
 
+    function isAdmin() {
+      return currentUser && String(currentUser.role || '').toLowerCase() === 'admin';
+    }
+
     (function initApp() {
       document.getElementById('loginLogo').src = CONFIG.LOGO_URL;
       document.getElementById('topLogo').src = CONFIG.LOGO_URL;
@@ -994,14 +976,36 @@
     })();
 
     function showLoginScreen() {
+      currentUser = null;
       document.getElementById('loginScreen').style.display = 'flex';
       document.getElementById('appScreen').style.display = 'none';
     }
 
     function showAuthenticatedApp(user) {
+      currentUser = user;
       document.getElementById('loginScreen').style.display = 'none';
       document.getElementById('appScreen').style.display = 'block';
       document.getElementById('currentUserBadge').textContent = `${user.name || user.phone} (${user.phone})`;
+
+      const adminMode = isAdmin();
+      document.getElementById('navSummaryBtn').classList.toggle('d-none', !adminMode);
+      document.getElementById('mobNavSummaryBtn').classList.toggle('d-none', !adminMode);
+
+      const pill = document.getElementById('rolePillBadge');
+      if (adminMode) {
+        pill.textContent = 'ผู้ดูแลระบบ (เห็นทั้งหมด)';
+        pill.className = 'badge rounded-pill bg-success text-white px-3 py-2';
+        document.getElementById('listHeading').textContent = 'รายการรายงานทั้งหมดในระบบ';
+        document.getElementById('listDesc').textContent = 'ผู้ดูแลระบบสามารถดู แก้ไข ลบ เพิ่มรายงาน พิมพ์ ดาวน์โหลด และสรุปสถิติภาพรวมได้';
+        document.getElementById('roleScopeSubtitle').textContent = 'ผู้ดูแลระบบ • กลุ่มบริหารวิชาการ โรงเรียนพิมานพิทยาสรรค์';
+      } else {
+        pill.textContent = 'หน้าผู้ใช้ส่วนตัว';
+        pill.className = 'badge rounded-pill bg-success-subtle text-success-emphasis px-3 py-2';
+        document.getElementById('listHeading').textContent = 'รายการรายงานของฉัน';
+        document.getElementById('listDesc').textContent = 'แสดงเฉพาะรายงานของคุณ สามารถเพิ่ม ดู พิมพ์ ดาวน์โหลด แก้ไข หรือลบรายงานของตนเองได้';
+        document.getElementById('roleScopeSubtitle').textContent = 'พื้นที่ส่วนตัวผู้ใช้งาน • กลุ่มบริหารวิชาการ โรงเรียนพิมานพิทยาสรรค์';
+      }
+
       switchView('list');
       loadReports();
     }
@@ -1072,6 +1076,10 @@
     }
 
     function switchView(viewName) {
+      if (viewName === 'summary' && !isAdmin()) {
+        viewName = 'list';
+      }
+
       document.getElementById('viewList').classList.toggle('d-none', viewName !== 'list');
       document.getElementById('viewForm').classList.toggle('d-none', viewName !== 'form');
       document.getElementById('viewSummary').classList.toggle('d-none', viewName !== 'summary');
@@ -1090,27 +1098,40 @@
         setTimeout(() => resizeSignatureCanvas(), 60);
       }
 
-      if (viewName === 'summary') {
+      if (viewName === 'summary' && isAdmin()) {
         populateSummaryYearOptions();
         loadSummaryData();
       }
     }
 
     async function loadReports() {
+      if (!currentUser) return;
       const tbody = document.getElementById('reportsTableBody');
       const mobBox = document.getElementById('mobileReportsCards');
       tbody.innerHTML = '<tr><td colspan="9" class="text-center py-4 text-muted">กำลังโหลดข้อมูลรายงาน...</td></tr>';
       mobBox.innerHTML = '<div class="text-center py-4 text-muted">กำลังโหลดข้อมูลรายงาน...</div>';
 
       try {
-        const res = await callGas({ action: 'getReports' });
+        const res = await callGas({
+          action: 'getReports',
+          phone: currentUser.phone,
+          role: currentUser.role
+        });
+
         if (!res.success) {
           tbody.innerHTML = `<tr><td colspan="9" class="text-center py-4 text-danger">${escapeHtml(res.message || 'โหลดข้อมูลไม่สำเร็จ')}</td></tr>`;
           mobBox.innerHTML = `<div class="text-center py-4 text-danger">${escapeHtml(res.message || 'โหลดข้อมูลไม่สำเร็จ')}</div>`;
           return;
         }
 
-        allReports = Array.isArray(res.data) ? res.data : [];
+        const myCleanPhone = String(currentUser.phone || '').replace(/\D/g, '');
+        const rawList = Array.isArray(res.data) ? res.data : [];
+
+        // ย้ำความปลอดภัยฝั่งหน้าบ้านด้วย: ผู้ใช้ทั่วไปเห็นเฉพาะของตนเอง ผู้ดูแลระบบเห็นทั้งหมด
+        allReports = isAdmin()
+          ? rawList
+          : rawList.filter(r => String(r.owner_phone || '').replace(/\D/g, '') === myCleanPhone);
+
         allReports.sort((a, b) => new Date(b.updated_at || b.created_at || 0) - new Date(a.updated_at || a.created_at || 0));
 
         populateFilterYearOptions();
@@ -1243,9 +1264,8 @@
       document.getElementById('previewImg2').src = '';
       clearSignaturePad();
 
-      const savedUser = JSON.parse(sessionStorage.getItem(CONFIG.SESSION_KEY) || '{}');
-      if (savedUser.name) {
-        document.getElementById('fReporterName').value = savedUser.name;
+      if (currentUser && currentUser.name) {
+        document.getElementById('fReporterName').value = currentUser.name;
       }
 
       switchView('form');
@@ -1473,6 +1493,7 @@
 
       draftPayload = {
         action: editId ? 'updateReport' : 'createReport',
+        actor_phone: currentUser ? currentUser.phone : '',
         report_id: editId || undefined,
         activity_name: activityName,
         site_name: siteName,
@@ -1590,12 +1611,11 @@
 
         if (draftPayload) {
           const pdfDataUri = await worker.outputPdf('datauristring');
-          const payloadToSend = {
+          const res = await callGas({
             ...draftPayload,
             report_pdf_base64: pdfDataUri
-          };
+          });
 
-          const res = await callGas(payloadToSend);
           if (!res.success) {
             throw new Error(res.message || 'บันทึกข้อมูลลงระบบไม่สำเร็จ');
           }
@@ -1627,12 +1647,17 @@
     }
 
     async function confirmDeleteReport() {
-      if (!pendingDeleteId) return;
+      if (!pendingDeleteId || !currentUser) return;
       const btn = document.getElementById('btnConfirmDelete');
       btn.disabled = true;
 
       try {
-        const res = await callGas({ action: 'deleteReport', report_id: pendingDeleteId });
+        const res = await callGas({
+          action: 'deleteReport',
+          report_id: pendingDeleteId,
+          phone: currentUser.phone,
+          role: currentUser.role
+        });
         if (res.success) {
           deleteModal.hide();
           showBanner(res.message || 'ลบรายงานเรียบร้อยแล้ว', 'success');
@@ -1660,16 +1685,27 @@
     }
 
     async function loadSummaryData() {
+      if (!isAdmin()) return;
       const academicYear = document.getElementById('summaryYearSelect').value;
       document.getElementById('summaryInternalBody').innerHTML = '<tr><td colspan="4" class="text-center text-muted py-3">กำลังโหลด...</td></tr>';
       document.getElementById('summaryExternalBody').innerHTML = '<tr><td colspan="4" class="text-center text-muted py-3">กำลังโหลด...</td></tr>';
       document.getElementById('summaryWisdomBody').innerHTML = '<tr><td colspan="4" class="text-center text-muted py-3">กำลังโหลด...</td></tr>';
 
       try {
-        const res = await callGas({ action: 'getSummary', academic_year: academicYear });
+        const res = await callGas({
+          action: 'getSummary',
+          academic_year: academicYear,
+          role: currentUser.role
+        });
         if (!res.success || !res.summary) {
           throw new Error(res.message || 'ดึงข้อมูลสรุปไม่สำเร็จ');
         }
+
+        const st = res.summary.stats || {};
+        document.getElementById('statTotalReports').textContent = Number(st.totalReports || 0).toLocaleString();
+        document.getElementById('statTotalStudents').textContent = Number(st.totalStudents || 0).toLocaleString();
+        document.getElementById('statTotalTeachers').textContent = Number(st.totalTeachers || 0).toLocaleString();
+        document.getElementById('statTotalPeople').textContent = Number(st.totalPeople || 0).toLocaleString();
 
         renderSummaryTable('summaryInternalBody', res.summary.internal || []);
         renderSummaryTable('summaryExternalBody', res.summary.external || []);
