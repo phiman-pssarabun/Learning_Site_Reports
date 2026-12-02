@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>ระบบรายงานแหล่งเรียนรู้และภูมิปัญญาท้องถิ่น | กลุ่มบริหารวิชาการ โรงเรียนพิมานพิทยาสรรค์</title>
+  <link rel="preload" as="image" href="https://raw.githubusercontent.com/phiman-pssarabun/Learning_Site_Reports/main/PC/BG.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
@@ -11,13 +12,16 @@
   <script src="https://cdn.jsdelivr.net/npm/html2pdf.js@0.10.1/dist/html2pdf.bundle.min.js"></script>
   <style>
     :root {
-      --bg-deep: #071e18;
-      --bg-forest: #0d3b2e;
-      --bg-pine: #145340;
-      --accent-gold: #d9a441;
-      --surface-tint: #f4f8f6;
-      --card-border: #d5e3dc;
-      --text-ink: #0c221b;
+      --blue-deep: #0c4a6e;
+      --blue-primary: #0284c7;
+      --blue-soft: #e0f2fe;
+      --teal-primary: #0d9488;
+      --teal-emerald: #10b981;
+      --teal-soft: #d1fae5;
+      --surface-bg: #f0f9ff;
+      --card-border: #bae6fd;
+      --text-ink: #0f293a;
+      --text-muted-soft: #475569;
     }
 
     * {
@@ -27,17 +31,19 @@
 
     body {
       font-family: 'Sarabun', sans-serif;
-      background-color: var(--surface-tint);
+      background: linear-gradient(180deg, #f0f9ff 0%, #ecfdf5 100%);
       color: var(--text-ink);
       margin: 0;
       font-size: 16px;
+      min-height: 100vh;
     }
 
-    /* ---------------- LOGIN SCREEN WITH BACKGROUND IMAGE ---------------- */
+    /* ---------------- MODERN SKY-TEAL LOGIN SCREEN ---------------- */
     #loginScreen {
       position: relative;
       min-height: 100vh;
-      background-image: url('https://raw.githubusercontent.com/phiman-pssarabun/Learning_Site_Reports/main/PC/Backgruo.png');
+      background-color: #0c4a6e;
+      background-image: url('https://raw.githubusercontent.com/phiman-pssarabun/Learning_Site_Reports/main/PC/BG.jpg');
       background-size: cover;
       background-position: center;
       background-repeat: no-repeat;
@@ -52,7 +58,12 @@
       content: '';
       position: absolute;
       inset: 0;
-      background: linear-gradient(150deg, rgba(7, 30, 24, 0.56) 0%, rgba(13, 59, 46, 0.44) 55%, rgba(7, 30, 24, 0.62) 100%);
+      background: linear-gradient(
+        135deg,
+        rgba(12, 74, 110, 0.52) 0%,
+        rgba(2, 132, 199, 0.34) 48%,
+        rgba(13, 148, 136, 0.48) 100%
+      );
       z-index: 1;
     }
 
@@ -60,46 +71,101 @@
       position: relative;
       z-index: 2;
       width: 100%;
-      max-width: 430px;
-      background: rgba(255, 255, 255, 0.86);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-radius: 26px;
-      box-shadow: 0 24px 60px rgba(4, 20, 15, 0.42);
+      max-width: 440px;
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: 28px;
+      box-shadow: 0 25px 60px rgba(12, 74, 110, 0.28), 0 0 0 1px rgba(255, 255, 255, 0.75) inset;
       overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.65);
-    }
-
-    .login-top {
-      background: linear-gradient(160deg, rgba(7, 30, 24, 0.92) 0%, rgba(20, 83, 64, 0.90) 100%);
-      color: #ffffff;
-      padding: 28px 24px 22px;
+      padding: 34px 30px 30px;
       text-align: center;
     }
 
-    .login-logo-img {
-      width: 96px;
-      height: 96px;
-      object-fit: contain;
-      display: block;
-      margin: 0 auto 12px;
-      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.35));
+    .login-logo-ring {
+      width: 108px;
+      height: 108px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(224, 242, 254, 0.85));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+      box-shadow: 0 10px 25px rgba(2, 132, 199, 0.22);
+      border: 2px solid rgba(255, 255, 255, 0.9);
     }
 
-    .btn-forest {
-      background: linear-gradient(135deg, #0d3b2e 0%, #145340 100%);
+    .login-logo-img {
+      width: 84px;
+      height: 84px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .login-dept-pill {
+      display: inline-block;
+      background: linear-gradient(135deg, #e0f2fe 0%, #d1fae5 100%);
+      color: #0c4a6e;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 5px 16px;
+      border-radius: 999px;
+      border: 1px solid #bae6fd;
+      margin-bottom: 10px;
+    }
+
+    .login-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #0c4a6e;
+      line-height: 1.35;
+      margin-bottom: 4px;
+    }
+
+    .login-school {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: #0d9488;
+      margin-bottom: 22px;
+    }
+
+    .login-form-box {
+      text-align: left;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(186, 230, 253, 0.9);
+      border-radius: 20px;
+      padding: 20px;
+    }
+
+    /* ---------------- SKY-TEAL BUTTONS & CONTROLS ---------------- */
+    .btn-sky-teal {
+      background: linear-gradient(135deg, #0284c7 0%, #0d9488 100%);
       border: none;
       color: #ffffff;
       font-weight: 600;
-      transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+      transition: transform 0.16s ease, box-shadow 0.2s ease, filter 0.2s ease;
     }
 
-    .btn-forest:hover:not(:disabled),
-    .btn-forest:focus:not(:disabled) {
-      background: linear-gradient(135deg, #071e18 0%, #0d3b2e 100%);
+    .btn-sky-teal:hover:not(:disabled),
+    .btn-sky-teal:focus:not(:disabled) {
+      background: linear-gradient(135deg, #0369a1 0%, #0f766e 100%);
       color: #ffffff;
       transform: translateY(-1px);
-      box-shadow: 0 8px 20px rgba(7, 30, 24, 0.3);
+      box-shadow: 0 10px 22px rgba(2, 132, 199, 0.28);
+    }
+
+    .btn-outline-sky-teal {
+      border: 1.5px solid #0284c7;
+      color: #0369a1;
+      background: #ffffff;
+      font-weight: 600;
+      transition: all 0.16s ease;
+    }
+
+    .btn-outline-sky-teal:hover {
+      background: linear-gradient(135deg, #e0f2fe 0%, #d1fae5 100%);
+      border-color: #0d9488;
+      color: #0c4a6e;
     }
 
     /* ---------------- MAIN APP SHELL ---------------- */
@@ -109,10 +175,10 @@
     }
 
     .topbar {
-      background: linear-gradient(90deg, #071e18 0%, #0d3b2e 55%, #145340 100%);
+      background: linear-gradient(90deg, #0c4a6e 0%, #0284c7 52%, #0d9488 100%);
       color: #ffffff;
       padding: 12px 20px;
-      box-shadow: 0 4px 18px rgba(7, 30, 24, 0.2);
+      box-shadow: 0 4px 20px rgba(12, 74, 110, 0.18);
       position: sticky;
       top: 0;
       z-index: 1020;
@@ -123,7 +189,10 @@
       height: 46px;
       object-fit: contain;
       display: block;
-      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.3));
+      background: rgba(255, 255, 255, 0.92);
+      border-radius: 50%;
+      padding: 4px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
     }
 
     .nav-pill-btn {
@@ -140,57 +209,58 @@
     }
 
     .surface-card {
-      background: #ffffff;
-      border-radius: 20px;
-      border: 1px solid var(--card-border);
-      box-shadow: 0 8px 26px rgba(7, 30, 24, 0.06);
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 22px;
+      border: 1px solid #bae6fd;
+      box-shadow: 0 10px 28px rgba(2, 132, 199, 0.07);
       padding: 24px;
     }
 
     .stat-box {
-      background: #f2f7f5;
-      border: 1px solid #c9dcd3;
+      background: linear-gradient(145deg, #f0f9ff 0%, #ecfdf5 100%);
+      border: 1px solid #a7f3d0;
       border-radius: 16px;
       padding: 16px;
     }
 
     .stat-value {
-      font-size: 1.5rem;
+      font-size: 1.55rem;
       font-weight: 700;
-      color: #0d3b2e;
+      color: #0369a1;
       line-height: 1.2;
     }
 
     .form-control,
     .form-select {
       border-radius: 12px;
-      border: 1.5px solid #c5d6ce;
+      border: 1.5px solid #bae6fd;
       padding: 10px 14px;
       font-size: 1rem;
       color: var(--text-ink);
-      background-color: rgba(255, 255, 255, 0.95);
+      background-color: #ffffff;
     }
 
     .form-control:focus,
     .form-select:focus {
-      border-color: #145340;
-      box-shadow: 0 0 0 3.5px rgba(20, 83, 64, 0.14);
+      border-color: #0284c7;
+      box-shadow: 0 0 0 3.5px rgba(2, 132, 199, 0.16);
     }
 
     .table-wrap {
       overflow-x: auto;
       border-radius: 14px;
-      border: 1px solid var(--card-border);
+      border: 1px solid #bae6fd;
     }
 
     table.report-table th {
-      background-color: #0d3b2e;
+      background: linear-gradient(90deg, #0369a1 0%, #0d9488 100%);
       color: #ffffff;
       font-weight: 600;
       font-size: 0.95rem;
       white-space: nowrap;
       vertical-align: middle;
       padding: 12px 11px;
+      border-color: rgba(255, 255, 255, 0.18);
     }
 
     table.report-table td {
@@ -208,20 +278,20 @@
       display: inline-block;
     }
 
-    .badge-internal { background: #d6ebe3; color: #0d3b2e; }
-    .badge-external { background: #e1eff5; color: #124559; }
-    .badge-wisdom   { background: #f7ebd2; color: #6e4709; }
+    .badge-internal { background: #d1fae5; color: #065f46; }
+    .badge-external { background: #e0f2fe; color: #0369a1; }
+    .badge-wisdom   { background: #ccfbf1; color: #115e59; }
 
     .mobile-cards-list { display: none; }
 
     .mobile-report-card {
       background: #ffffff;
-      border: 1px solid var(--card-border);
-      border-left: 5px solid #145340;
+      border: 1px solid #bae6fd;
+      border-left: 5px solid #0284c7;
       border-radius: 16px;
       padding: 15px;
       margin-bottom: 12px;
-      box-shadow: 0 4px 14px rgba(7, 30, 24, 0.06);
+      box-shadow: 0 4px 14px rgba(2, 132, 199, 0.07);
     }
 
     .mobile-meta-row {
@@ -230,14 +300,14 @@
       gap: 8px;
       font-size: 0.94rem;
       padding: 4px 0;
-      border-bottom: 1px dashed #e3ede8;
+      border-bottom: 1px dashed #e0f2fe;
     }
 
     .mobile-meta-row:last-of-type { border-bottom: none; }
     .mobile-bottom-nav { display: none; }
 
     .sig-pad-box {
-      border: 1.5px dashed #145340;
+      border: 1.5px dashed #0284c7;
       border-radius: 14px;
       background: #ffffff;
       overflow: hidden;
@@ -257,7 +327,7 @@
       height: 160px;
       object-fit: cover;
       border-radius: 12px;
-      border: 1px solid var(--card-border);
+      border: 1px solid #bae6fd;
       background: #f8fafc;
     }
 
@@ -400,6 +470,7 @@
       body { padding-bottom: 78px; }
       .main-container { margin: 14px auto 24px; padding: 0 12px; }
       .surface-card { padding: 16px; border-radius: 18px; }
+      .login-card { padding: 26px 20px 24px; border-radius: 24px; }
       .desktop-only-nav { display: none !important; }
       .desktop-table-wrap { display: none !important; }
       .mobile-cards-list { display: block; }
@@ -410,9 +481,10 @@
         bottom: 0;
         left: 0;
         right: 0;
-        background: #ffffff;
-        border-top: 1px solid var(--card-border);
-        box-shadow: 0 -6px 20px rgba(7, 30, 24, 0.12);
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(10px);
+        border-top: 1px solid #bae6fd;
+        box-shadow: 0 -6px 20px rgba(2, 132, 199, 0.12);
         z-index: 1030;
         padding: 8px 10px;
         gap: 8px;
@@ -458,24 +530,25 @@
 </head>
 <body>
 
-  <!-- 1. หน้า LOGIN -->
+  <!-- 1. หน้า LOGIN ทันสมัย โทนฟ้า-เขียว โปร่งแสงรับภาพพื้นหลัง -->
   <section id="loginScreen">
     <div class="login-card">
-      <div class="login-top">
+      <div class="login-logo-ring">
         <img id="loginLogo" src="" alt="โลโก้โรงเรียนพิมานพิทยาสรรค์" class="login-logo-img" />
-        <div class="badge rounded-pill bg-light text-dark mb-2 px-3 py-1" style="font-size:0.9rem; font-weight:600;">
-          กลุ่มบริหารวิชาการ
-        </div>
-        <h1 class="h5 fw-bold mb-1">ระบบรายงานแหล่งเรียนรู้และภูมิปัญญาท้องถิ่น</h1>
-        <p class="small mb-0 opacity-90">โรงเรียนพิมานพิทยาสรรค์</p>
       </div>
 
-      <div class="p-4">
-        <div id="loginAlert" class="alert alert-danger inline-status" role="alert"></div>
+      <div class="login-dept-pill">กลุ่มบริหารวิชาการ</div>
+      <h1 class="login-title">ระบบรายงานแหล่งเรียนรู้และภูมิปัญญาท้องถิ่น</h1>
+      <div class="login-school">โรงเรียนพิมานพิทยาสรรค์</div>
 
+      <div id="loginAlert" class="alert alert-danger inline-status text-start" role="alert"></div>
+
+      <div class="login-form-box">
         <form id="loginForm" novalidate>
           <div class="mb-3">
-            <label for="loginPhone" class="form-label fw-semibold">รหัสเข้าสู่ระบบ (หมายเลขโทรศัพท์)</label>
+            <label for="loginPhone" class="form-label fw-semibold" style="color:#0c4a6e;">
+              รหัสเข้าสู่ระบบ (หมายเลขโทรศัพท์)
+            </label>
             <input
               type="tel"
               id="loginPhone"
@@ -485,7 +558,7 @@
               required
             />
           </div>
-          <button type="submit" id="btnLoginSubmit" class="btn btn-forest btn-lg w-100 rounded-3 py-2">
+          <button type="submit" id="btnLoginSubmit" class="btn btn-sky-teal btn-lg w-100 rounded-3 py-2">
             <span id="loginBtnLabel">เข้าสู่ระบบ</span>
             <span id="loginSpinner" class="spinner-border spinner-border-sm ms-2 d-none"></span>
           </button>
@@ -507,13 +580,13 @@
         </div>
 
         <div class="desktop-only-nav d-flex flex-wrap align-items-center gap-2">
-          <button type="button" class="btn btn-light nav-pill-btn" style="color:#0d3b2e;" id="navListBtn" onclick="switchView('list')">
+          <button type="button" class="btn btn-light nav-pill-btn" style="color:#0369a1;" id="navListBtn" onclick="switchView('list')">
             รายการรายงาน
           </button>
           <button type="button" class="btn btn-outline-light nav-pill-btn d-none" id="navSummaryBtn" onclick="switchView('summary')">
             สรุปรายงานข้อมูล
           </button>
-          <span class="badge bg-light text-dark px-3 py-2" id="currentUserBadge" style="font-size:0.9rem;">ผู้ใช้งาน</span>
+          <span class="badge bg-light text-dark px-3 py-2 rounded-3" id="currentUserBadge" style="font-size:0.9rem;">ผู้ใช้งาน</span>
           <button type="button" class="btn btn-danger btn-sm rounded-3 px-3 py-2 fw-semibold" onclick="logoutUser()">
             ออกจากระบบ
           </button>
@@ -533,16 +606,16 @@
         <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
           <div>
             <div class="d-flex align-items-center gap-2 mb-1">
-              <h2 class="h5 fw-bold mb-0" id="listHeading" style="color:#0d3b2e;">รายการรายงานของฉัน</h2>
+              <h2 class="h5 fw-bold mb-0" id="listHeading" style="color:#0c4a6e;">รายการรายงานของฉัน</h2>
               <span class="badge rounded-pill" id="rolePillBadge">ผู้ใช้งาน</span>
             </div>
             <p class="text-muted small mb-0" id="listDesc">แสดงเฉพาะรายงานที่คุณเป็นผู้บันทึก สามารถเพิ่ม ดู พิมพ์ แก้ไข หรือลบรายงานของตนเองได้</p>
           </div>
           <div class="d-flex flex-wrap gap-2">
-            <button type="button" class="btn btn-outline-success rounded-3 px-3 fw-semibold" style="color:#0d3b2e; border-color:#145340;" onclick="loadReports()">
+            <button type="button" class="btn btn-outline-sky-teal rounded-3 px-3" onclick="loadReports()">
               รีเฟรชข้อมูล
             </button>
-            <button type="button" class="btn btn-forest rounded-3 px-4" onclick="openFormForCreate()">
+            <button type="button" class="btn btn-sky-teal rounded-3 px-4" onclick="openFormForCreate()">
               + เพิ่มรายงานใหม่
             </button>
           </div>
@@ -599,10 +672,10 @@
       <div id="viewForm" class="surface-card d-none">
         <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 pb-3 mb-4 border-bottom">
           <div>
-            <h2 class="h5 fw-bold mb-1" id="formHeading" style="color:#0d3b2e;">เพิ่มรายงานแหล่งเรียนรู้และภูมิปัญญาท้องถิ่น</h2>
+            <h2 class="h5 fw-bold mb-1" id="formHeading" style="color:#0c4a6e;">เพิ่มรายงานแหล่งเรียนรู้และภูมิปัญญาท้องถิ่น</h2>
             <p class="text-muted small mb-0">กรอกข้อมูลให้ครบทั้ง 12 หัวข้อ แล้วกด "ดูรายงาน"</p>
           </div>
-          <button type="button" class="btn btn-outline-secondary rounded-3 fw-semibold" onclick="switchView('list')">
+          <button type="button" class="btn btn-outline-sky-teal rounded-3" onclick="switchView('list')">
             กลับไปหน้ารายการ
           </button>
         </div>
@@ -715,14 +788,14 @@
             <div class="col-md-6">
               <div class="d-flex align-items-center justify-content-between mb-1">
                 <label class="form-label fw-semibold mb-0">12. ลายมือชื่อผู้รายงาน <span class="text-danger">*</span></label>
-                <button type="button" class="btn btn-sm btn-outline-success rounded-3" style="color:#0d3b2e; border-color:#145340;" onclick="clearSignaturePad()">
+                <button type="button" class="btn btn-sm btn-outline-sky-teal rounded-3" onclick="clearSignaturePad()">
                   ล้างลายเซ็น
                 </button>
               </div>
               <div class="sig-pad-box">
                 <canvas id="sigCanvas"></canvas>
               </div>
-              <div id="existingSigHint" class="form-text text-success fw-semibold d-none mt-1">
+              <div id="existingSigHint" class="form-text fw-semibold d-none mt-1" style="color:#0d9488;">
                 มีลายมือชื่อเดิมอยู่แล้ว หากไม่เซ็นใหม่ ระบบจะใช้ลายมือชื่อเดิม
               </div>
             </div>
@@ -732,7 +805,7 @@
             <button type="button" class="btn btn-outline-secondary px-4 py-2 rounded-3 fw-semibold" onclick="switchView('list')">
               ยกเลิก
             </button>
-            <button type="button" class="btn btn-forest px-4 py-2 rounded-3" onclick="openReportPreviewFromForm()">
+            <button type="button" class="btn btn-sky-teal px-4 py-2 rounded-3" onclick="openReportPreviewFromForm()">
               ดูรายงาน
             </button>
           </div>
@@ -743,7 +816,7 @@
       <div id="viewSummary" class="surface-card d-none">
         <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
           <div>
-            <h2 class="h5 fw-bold mb-1" style="color:#0d3b2e;">สรุปรายงานข้อมูลและสถิติภาพรวมทั้งระบบ</h2>
+            <h2 class="h5 fw-bold mb-1" style="color:#0c4a6e;">สรุปรายงานข้อมูลและสถิติภาพรวมทั้งระบบ</h2>
             <p class="text-muted small mb-0">สำหรับผู้ดูแลระบบ แยกตามปีการศึกษาและประเภทแหล่งเรียนรู้</p>
           </div>
 
@@ -783,7 +856,7 @@
         </div>
 
         <div class="mb-4">
-          <h3 class="h6 fw-bold mb-2" style="color:#0d3b2e;">1. ตารางสรุปแหล่งเรียนรู้ภายใน</h3>
+          <h3 class="h6 fw-bold mb-2" style="color:#0369a1;">1. ตารางสรุปแหล่งเรียนรู้ภายใน</h3>
           <div class="table-wrap">
             <table class="table table-bordered table-hover report-table mb-0">
               <thead>
@@ -802,7 +875,7 @@
         </div>
 
         <div class="mb-4">
-          <h3 class="h6 fw-bold mb-2" style="color:#0d3b2e;">2. ตารางสรุปแหล่งเรียนรู้ภายนอก</h3>
+          <h3 class="h6 fw-bold mb-2" style="color:#0369a1;">2. ตารางสรุปแหล่งเรียนรู้ภายนอก</h3>
           <div class="table-wrap">
             <table class="table table-bordered table-hover report-table mb-0">
               <thead>
@@ -821,7 +894,7 @@
         </div>
 
         <div>
-          <h3 class="h6 fw-bold mb-2" style="color:#0d3b2e;">3. ตารางสรุปภูมิปัญญาท้องถิ่น</h3>
+          <h3 class="h6 fw-bold mb-2" style="color:#0369a1;">3. ตารางสรุปภูมิปัญญาท้องถิ่น</h3>
           <div class="table-wrap">
             <table class="table table-bordered table-hover report-table mb-0">
               <thead>
@@ -842,13 +915,13 @@
     </main>
 
     <nav class="mobile-bottom-nav no-print">
-      <button type="button" class="btn btn-forest" id="mobNavListBtn" onclick="switchView('list')">
+      <button type="button" class="btn btn-sky-teal" id="mobNavListBtn" onclick="switchView('list')">
         รายการรายงาน
       </button>
-      <button type="button" class="btn btn-outline-success d-none" style="color:#0d3b2e; border-color:#145340;" id="mobNavSummaryBtn" onclick="switchView('summary')">
+      <button type="button" class="btn btn-outline-sky-teal d-none" id="mobNavSummaryBtn" onclick="switchView('summary')">
         สรุปสถิติ
       </button>
-      <button type="button" class="btn btn-success fw-bold" style="background-color:#145340; border-color:#145340;" onclick="openFormForCreate()">
+      <button type="button" class="btn btn-sky-teal fw-bold" onclick="openFormForCreate()">
         + เพิ่มรายงาน
       </button>
     </nav>
@@ -859,7 +932,7 @@
     <div class="modal-dialog modal-dialog-scrollable">
       <div class="modal-content rounded-4">
         <div class="modal-header no-print">
-          <h5 class="modal-title fw-bold" style="color:#0d3b2e;">ตรวจสอบความถูกต้องของรายงาน (A4)</h5>
+          <h5 class="modal-title fw-bold" style="color:#0c4a6e;">ตรวจสอบความถูกต้องของรายงาน (A4)</h5>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="ปิด"></button>
         </div>
 
@@ -917,7 +990,7 @@
             <button type="button" class="btn btn-outline-dark fw-semibold rounded-3" onclick="printSameAsDownload()">
               พิมพ์รายงาน
             </button>
-            <button type="button" class="btn btn-forest rounded-3" data-bs-toggle="modal" data-bs-target="#downloadModal">
+            <button type="button" class="btn btn-sky-teal rounded-3" data-bs-toggle="modal" data-bs-target="#downloadModal">
               ดาวน์โหลดรายงาน
             </button>
           </div>
@@ -931,7 +1004,7 @@
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content rounded-4">
         <div class="modal-header">
-          <h5 class="modal-title fw-bold" style="color:#0d3b2e;">ดาวน์โหลดและบันทึกรายงาน</h5>
+          <h5 class="modal-title fw-bold" style="color:#0c4a6e;">ดาวน์โหลดและบันทึกรายงาน</h5>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="ปิด"></button>
         </div>
         <div class="modal-body">
@@ -942,7 +1015,7 @@
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-outline-secondary rounded-3" data-bs-dismiss="modal">ปิด</button>
-          <button type="button" id="btnConfirmDownloadAndSave" class="btn btn-forest rounded-3" onclick="downloadPdfAndSaveReport()">
+          <button type="button" id="btnConfirmDownloadAndSave" class="btn btn-sky-teal rounded-3" onclick="downloadPdfAndSaveReport()">
             <span id="dlBtnText">ดาวน์โหลด PDF และบันทึกรายงาน</span>
             <span id="dlSpinner" class="spinner-border spinner-border-sm ms-2 d-none"></span>
           </button>
@@ -978,8 +1051,8 @@
     const CONFIG = {
       GAS_WEB_APP_URL: 'https://script.google.com/macros/s/AKfycbx0GL6rokZf1yZgaLyvYtxLmHBlJ85bR6YuV00sqMrKLNg6Psnbd6nyGvGklgA8b8K-/exec',
       LOGO_URL: 'https://raw.githubusercontent.com/joodami/school-assets/main/logo.png',
-      LOGIN_BG_URL: 'https://raw.githubusercontent.com/phiman-pssarabun/Learning_Site_Reports/main/PC/Backgruo.png',
-      SESSION_KEY: 'piman_learning_site_session_v4'
+      LOGIN_BG_URL: 'https://raw.githubusercontent.com/phiman-pssarabun/Learning_Site_Reports/main/PC/BG.jpg',
+      SESSION_KEY: 'piman_learning_site_session_v5'
     };
 
     let currentUser = null;
@@ -1047,15 +1120,15 @@
       if (adminMode) {
         pill.textContent = 'ผู้ดูแลระบบ (เห็นทั้งหมด)';
         pill.className = 'badge rounded-pill text-white px-3 py-2';
-        pill.style.backgroundColor = '#0d3b2e';
+        pill.style.background = 'linear-gradient(135deg, #0284c7, #0d9488)';
         document.getElementById('listHeading').textContent = 'รายการรายงานทั้งหมดในระบบ';
         document.getElementById('listDesc').textContent = 'ผู้ดูแลระบบสามารถดู แก้ไข ลบ เพิ่มรายงาน พิมพ์ ดาวน์โหลด และสรุปสถิติภาพรวมได้';
         document.getElementById('roleScopeSubtitle').textContent = 'ผู้ดูแลระบบ • กลุ่มบริหารวิชาการ โรงเรียนพิมานพิทยาสรรค์';
       } else {
         pill.textContent = 'หน้าผู้ใช้ส่วนตัว';
         pill.className = 'badge rounded-pill px-3 py-2';
-        pill.style.backgroundColor = '#d6ebe3';
-        pill.style.color = '#0d3b2e';
+        pill.style.backgroundColor = '#e0f2fe';
+        pill.style.color = '#0369a1';
         document.getElementById('listHeading').textContent = 'รายการรายงานของฉัน';
         document.getElementById('listDesc').textContent = 'แสดงเฉพาะรายงานของคุณ สามารถเพิ่ม ดู พิมพ์ ดาวน์โหลด แก้ไข หรือลบรายงานของตนเองได้';
         document.getElementById('roleScopeSubtitle').textContent = 'พื้นที่ส่วนตัวผู้ใช้งาน • กลุ่มบริหารวิชาการ โรงเรียนพิมานพิทยาสรรค์';
@@ -1141,16 +1214,16 @@
 
       document.getElementById('navListBtn').className =
         viewName === 'list' ? 'btn btn-light nav-pill-btn' : 'btn btn-outline-light nav-pill-btn';
-      document.getElementById('navListBtn').style.color = viewName === 'list' ? '#0d3b2e' : '';
+      document.getElementById('navListBtn').style.color = viewName === 'list' ? '#0369a1' : '';
 
       document.getElementById('navSummaryBtn').className =
         viewName === 'summary' ? 'btn btn-light nav-pill-btn' : 'btn btn-outline-light nav-pill-btn';
-      document.getElementById('navSummaryBtn').style.color = viewName === 'summary' ? '#0d3b2e' : '';
+      document.getElementById('navSummaryBtn').style.color = viewName === 'summary' ? '#0369a1' : '';
 
       document.getElementById('mobNavListBtn').className =
-        viewName === 'list' ? 'btn btn-forest' : 'btn btn-outline-success';
+        viewName === 'list' ? 'btn btn-sky-teal' : 'btn btn-outline-sky-teal';
       document.getElementById('mobNavSummaryBtn').className =
-        viewName === 'summary' ? 'btn btn-forest' : 'btn btn-outline-success';
+        viewName === 'summary' ? 'btn btn-sky-teal' : 'btn btn-outline-sky-teal';
 
       if (viewName === 'form') {
         setTimeout(() => resizeSignatureCanvas(), 60);
@@ -1249,7 +1322,7 @@
           <td>${escapeHtml(r.subject_group)}</td>
           <td><span class="${getTypeBadgeClass(r.site_type)}">${escapeHtml(r.site_type)}</span></td>
           <td class="text-center">
-            <button type="button" class="btn btn-sm btn-outline-success rounded-2 fw-semibold" style="color:#0d3b2e; border-color:#145340;" onclick="openSavedReportPreview('${escapeJs(r.report_id)}')">
+            <button type="button" class="btn btn-sm btn-outline-sky-teal rounded-2" onclick="openSavedReportPreview('${escapeJs(r.report_id)}')">
               ดูรายงาน
             </button>
           </td>
@@ -1268,8 +1341,8 @@
         <div class="mobile-report-card">
           <div class="d-flex align-items-start justify-content-between gap-2 mb-2">
             <div>
-              <span class="badge mb-1" style="background:#d6ebe3; color:#0d3b2e;">#${idx + 1}</span>
-              <div class="fw-bold" style="font-size:1.05rem; color:#0d3b2e;">${escapeHtml(r.activity_name)}</div>
+              <span class="badge mb-1" style="background:#e0f2fe; color:#0369a1;">#${idx + 1}</span>
+              <div class="fw-bold" style="font-size:1.05rem; color:#0c4a6e;">${escapeHtml(r.activity_name)}</div>
             </div>
             <span class="${getTypeBadgeClass(r.site_type)}">${escapeHtml(r.site_type)}</span>
           </div>
@@ -1290,7 +1363,7 @@
             <span class="text-end">${escapeHtml(r.subject_group)}</span>
           </div>
           <div class="d-flex gap-2 mt-3 pt-2 border-top">
-            <button type="button" class="btn btn-forest btn-sm flex-fill rounded-3 py-2" onclick="openSavedReportPreview('${escapeJs(r.report_id)}')">
+            <button type="button" class="btn btn-sky-teal btn-sm flex-fill rounded-3 py-2" onclick="openSavedReportPreview('${escapeJs(r.report_id)}')">
               ดูรายงาน
             </button>
             <button type="button" class="btn btn-warning btn-sm rounded-3 px-3 py-2 fw-semibold" onclick="openFormForEdit('${escapeJs(r.report_id)}')">
@@ -1814,7 +1887,7 @@
       }).join('');
 
       const totalHtml = `
-        <tr class="table-success fw-bold">
+        <tr class="table-info fw-bold">
           <td colspan="2" class="text-end">รวมทั้งหมด</td>
           <td class="text-end">${sumPeople.toLocaleString()}</td>
           <td class="text-end">${sumCount.toLocaleString()}</td>
