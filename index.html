@@ -156,15 +156,16 @@
 
     /* ---------------- SIGNATURE PAD ---------------- */
     .sig-pad-box {
-      border: 1.5px dashed #94a3b8;
+      border: 1.5px dashed #64748b;
       border-radius: 12px;
-      background: #f8fafc;
+      background: #ffffff;
       overflow: hidden;
+      box-shadow: inset 0 1px 4px rgba(15, 23, 42, 0.05);
     }
 
     #sigCanvas {
       width: 100%;
-      height: 170px;
+      height: 175px;
       display: block;
       touch-action: none;
       cursor: crosshair;
@@ -173,56 +174,131 @@
 
     .preview-thumb {
       width: 100%;
-      height: 150px;
+      height: 155px;
       object-fit: cover;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: #f8fafc;
     }
 
-    /* ---------------- OFFICIAL REPORT PREVIEW & PRINT ---------------- */
+    /* ---------------- OFFICIAL A4 REPORT PREVIEW & PRINT ---------------- */
     #previewModal .modal-dialog {
-      max-width: 860px;
+      max-width: 880px;
     }
 
-    .official-sheet {
+    .a4-sheet {
       font-family: 'Sarabun', sans-serif;
       color: #111827;
       background: #ffffff;
-      padding: 28px 32px;
-      border: 1px solid #d1d5db;
-      border-radius: 8px;
-      line-height: 1.55;
-      font-size: 16px;
+      width: 100%;
+      max-width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto;
+      padding: 16mm 18mm;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      line-height: 1.5;
+      font-size: 15.5px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
 
-    .official-header {
+    .a4-header {
       text-align: center;
       border-bottom: 2px solid #1e3a8a;
-      padding-bottom: 12px;
-      margin-bottom: 18px;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
     }
 
-    .official-header img {
-      width: 64px;
-      height: 64px;
+    .a4-logo {
+      width: 68px;
+      height: 68px;
       object-fit: contain;
       margin-bottom: 6px;
     }
 
-    .official-grid-img {
-      width: 100%;
-      height: 210px;
-      object-fit: cover;
-      border-radius: 6px;
-      border: 1px solid #cbd5e1;
+    .a4-title {
+      font-size: 21px;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 0;
     }
 
-    .official-sig-img {
-      height: 68px;
-      max-width: 220px;
+    .a4-subtitle {
+      font-size: 16.5px;
+      font-weight: 600;
+      color: #1e3a8a;
+      margin-top: 2px;
+    }
+
+    .a4-info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 18px;
+      margin-bottom: 14px;
+    }
+
+    .a4-info-item {
+      border-bottom: 1px dashed #e2e8f0;
+      padding-bottom: 4px;
+    }
+
+    .a4-info-item.full-row {
+      grid-column: 1 / -1;
+    }
+
+    .a4-photos-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 10px;
+      margin-bottom: 14px;
+    }
+
+    .a4-photo-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 8px;
+      background: #f8fafc;
+      text-align: center;
+    }
+
+    .a4-photo-label {
+      font-size: 14px;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 6px;
+    }
+
+    .a4-photo-img {
+      width: 100%;
+      height: 175px;
+      object-fit: cover;
+      border-radius: 6px;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .a4-footer-sign {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 10px;
+      padding-top: 8px;
+    }
+
+    .a4-sign-box {
+      width: 260px;
+      text-align: center;
+    }
+
+    .a4-sig-img {
+      height: 62px;
+      max-width: 210px;
       object-fit: contain;
-      border-bottom: 1px dotted #334155;
+      display: block;
+      margin: 4px auto;
+      border-bottom: 1px dotted #475569;
     }
 
     .inline-status {
@@ -233,7 +309,22 @@
       margin-bottom: 14px;
     }
 
+    @media (max-width: 768px) {
+      .a4-sheet {
+        padding: 12mm;
+        min-height: auto;
+      }
+      .a4-info-grid,
+      .a4-photos-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
     @media print {
+      @page {
+        size: A4 portrait;
+        margin: 10mm;
+      }
       body * { visibility: hidden !important; }
       #printableArea, #printableArea * { visibility: visible !important; }
       #printableArea {
@@ -241,9 +332,12 @@
         left: 0;
         top: 0;
         width: 100%;
+        max-width: 100%;
+        min-height: auto;
         padding: 0;
         margin: 0;
         border: none !important;
+        box-shadow: none !important;
       }
       .no-print { display: none !important; }
     }
@@ -300,7 +394,6 @@
   <!-- 2. หน้าหลักระบบหลัง LOGIN                                            -->
   <!-- ===================================================================== -->
   <section id="appScreen">
-    <!-- แถบนำทางด้านบน -->
     <header class="topbar">
       <div class="container-fluid px-2 px-md-4 d-flex flex-wrap align-items-center justify-content-between gap-2">
         <div class="d-flex align-items-center gap-3">
@@ -348,7 +441,6 @@
           </div>
         </div>
 
-        <!-- ช่องค้นหาและตัวกรอง -->
         <div class="row g-2 mb-3">
           <div class="col-md-5">
             <input type="text" id="searchKeyword" class="form-control" placeholder="ค้นหาชื่อกิจกรรม ชื่อแหล่งเรียนรู้ กลุ่มสาระ หรือผู้รายงาน..." oninput="renderReportsTable()" />
@@ -416,25 +508,21 @@
           <input type="hidden" id="existingReportFileUrl" value="" />
 
           <div class="row g-3">
-            <!-- 1. ชื่อกิจกรรม -->
             <div class="col-md-6">
               <label for="fActivityName" class="form-label fw-medium">1. ชื่อกิจกรรม <span class="text-danger">*</span></label>
               <input type="text" id="fActivityName" class="form-control" placeholder="ระบุชื่อกิจกรรม" required />
             </div>
 
-            <!-- 2. ชื่อแหล่งเรียนรู้ -->
             <div class="col-md-6">
               <label for="fSiteName" class="form-label fw-medium">2. ชื่อแหล่งเรียนรู้ <span class="text-danger">*</span></label>
               <input type="text" id="fSiteName" class="form-control" placeholder="ระบุชื่อแหล่งเรียนรู้หรือภูมิปัญญาท้องถิ่น" required />
             </div>
 
-            <!-- 3. วันที่ในการศึกษา -->
             <div class="col-md-4">
               <label for="fStudyDate" class="form-label fw-medium">3. วันที่ในการศึกษา (แหล่งเรียนรู้และภูมิปัญญาท้องถิ่น) <span class="text-danger">*</span></label>
               <input type="date" id="fStudyDate" class="form-control" required />
             </div>
 
-            <!-- 4. ภาคเรียนที่ / ปีการศึกษา -->
             <div class="col-md-4">
               <label for="fSemester" class="form-label fw-medium">4.1 ภาคเรียนที่ <span class="text-danger">*</span></label>
               <select id="fSemester" class="form-select" required>
@@ -450,7 +538,6 @@
               <input type="text" id="fAcademicYear" class="form-control" placeholder="เช่น 2569" maxlength="4" required />
             </div>
 
-            <!-- 5. กลุ่มบริหารงาน -->
             <div class="col-md-4">
               <label for="fAdminGroup" class="form-label fw-medium">5. กลุ่มบริหารงาน <span class="text-danger">*</span></label>
               <select id="fAdminGroup" class="form-select" required>
@@ -463,7 +550,6 @@
               </select>
             </div>
 
-            <!-- 6. กลุ่มสาระการเรียนรู้ -->
             <div class="col-md-4">
               <label for="fSubjectGroup" class="form-label fw-medium">6. กลุ่มสาระการเรียนรู้ <span class="text-danger">*</span></label>
               <select id="fSubjectGroup" class="form-select" required>
@@ -480,7 +566,6 @@
               </select>
             </div>
 
-            <!-- 7. ประเภทแหล่งเรียนรู้ -->
             <div class="col-md-4">
               <label for="fSiteType" class="form-label fw-medium">7. ประเภทแหล่งเรียนรู้ <span class="text-danger">*</span></label>
               <select id="fSiteType" class="form-select" required>
@@ -491,19 +576,16 @@
               </select>
             </div>
 
-            <!-- 8. จำนวนนักเรียน -->
             <div class="col-md-6">
               <label for="fStudentCount" class="form-label fw-medium">8. จำนวนนักเรียน (คน) <span class="text-danger">*</span></label>
               <input type="number" id="fStudentCount" class="form-control" min="0" value="0" required />
             </div>
 
-            <!-- 9. จำนวนครู -->
             <div class="col-md-6">
               <label for="fTeacherCount" class="form-label fw-medium">9. จำนวนครู (คน) <span class="text-danger">*</span></label>
               <input type="number" id="fTeacherCount" class="form-control" min="0" value="0" required />
             </div>
 
-            <!-- 10. แนบภาพประกอบ จำนวน 2 รูป -->
             <div class="col-md-6">
               <label for="fImg1" class="form-label fw-medium">10.1 แนบภาพประกอบ รูปที่ 1 <span class="text-danger">*</span></label>
               <input type="file" id="fImg1" class="form-control mb-2" accept="image/*" onchange="handleImageUpload(1, this)" />
@@ -516,13 +598,11 @@
               <img id="previewImg2" src="" alt="ตัวอย่างภาพที่ 2" class="preview-thumb" />
             </div>
 
-            <!-- 11. ชื่อผู้รายงาน -->
             <div class="col-md-6">
               <label for="fReporterName" class="form-label fw-medium">11. ชื่อผู้รายงาน <span class="text-danger">*</span></label>
               <input type="text" id="fReporterName" class="form-control" placeholder="ระบุชื่อ-นามสกุลผู้รายงาน" required />
             </div>
 
-            <!-- 12. ลายมือชื่อผู้รายงาน -->
             <div class="col-md-6">
               <div class="d-flex align-items-center justify-content-between mb-1">
                 <label class="form-label fw-medium mb-0">12. ลายมือชื่อผู้รายงาน <span class="text-danger">*</span></label>
@@ -568,7 +648,6 @@
           </div>
         </div>
 
-        <!-- ตาราง 1: แหล่งเรียนรู้ภายใน -->
         <div class="mb-4">
           <h3 class="h6 fw-bold text-primary mb-2">1. ตารางสรุปแหล่งเรียนรู้ภายใน</h3>
           <div class="table-wrap">
@@ -588,7 +667,6 @@
           </div>
         </div>
 
-        <!-- ตาราง 2: แหล่งเรียนรู้ภายนอก -->
         <div class="mb-4">
           <h3 class="h6 fw-bold text-success mb-2">2. ตารางสรุปแหล่งเรียนรู้ภายนอก</h3>
           <div class="table-wrap">
@@ -608,7 +686,6 @@
           </div>
         </div>
 
-        <!-- ตาราง 3: ภูมิปัญญาท้องถิ่น (เพิ่มเติมให้ครบตัวเลือกที่ 3 ในข้อ 7) -->
         <div>
           <h3 class="h6 fw-bold text-warning-emphasis mb-2">3. ตารางสรุปภูมิปัญญาท้องถิ่น</h3>
           <div class="table-wrap">
@@ -632,51 +709,53 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- 3. โมเดลดูรายงาน (PREVIEW) -> พิมพ์รายงาน -> ดาวน์โหลดรายงาน        -->
+  <!-- 3. โมเดลดูรายงาน (A4 PREVIEW) -> พิมพ์รายงาน -> ดาวน์โหลดรายงาน     -->
   <!-- ===================================================================== -->
   <div class="modal fade" id="previewModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-scrollable">
       <div class="modal-content rounded-4">
         <div class="modal-header no-print">
-          <h5 class="modal-title fw-bold">ตรวจสอบความถูกต้องของรายงาน (Preview)</h5>
+          <h5 class="modal-title fw-bold">ตรวจสอบความถูกต้องของรายงาน (ขนาด A4)</h5>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="ปิด"></button>
         </div>
 
-        <div class="modal-body bg-light">
-          <div id="printableArea" class="official-sheet">
-            <div class="official-header">
-              <img id="previewSchoolLogo" src="" alt="โลโก้โรงเรียน" />
-              <div class="fw-bold" style="font-size:20px;">แบบรายงานแหล่งเรียนรู้และภูมิปัญญาท้องถิ่น</div>
-              <div style="font-size:16px;">กลุ่มบริหารวิชาการ โรงเรียนพิมานพิทยาสรรค์</div>
-            </div>
-
-            <div class="row g-2 mb-3">
-              <div class="col-md-6"><strong>1. ชื่อกิจกรรม:</strong> <span id="pvActivityName"></span></div>
-              <div class="col-md-6"><strong>2. ชื่อแหล่งเรียนรู้:</strong> <span id="pvSiteName"></span></div>
-              <div class="col-md-6"><strong>3. วันที่ในการศึกษา:</strong> <span id="pvStudyDate"></span></div>
-              <div class="col-md-6"><strong>4. ภาคเรียนที่ / ปีการศึกษา:</strong> <span id="pvTermYear"></span></div>
-              <div class="col-md-6"><strong>5. กลุ่มบริหารงาน:</strong> <span id="pvAdminGroup"></span></div>
-              <div class="col-md-6"><strong>6. กลุ่มสาระการเรียนรู้:</strong> <span id="pvSubjectGroup"></span></div>
-              <div class="col-md-6"><strong>7. ประเภทแหล่งเรียนรู้:</strong> <span id="pvSiteType"></span></div>
-              <div class="col-md-6"><strong>8–9. จำนวนนักเรียน / ครู:</strong> <span id="pvPeopleCounts"></span></div>
-            </div>
-
-            <div class="row g-3 my-2">
-              <div class="col-6">
-                <div class="small fw-semibold mb-1">10.1 ภาพประกอบที่ 1</div>
-                <img id="pvImg1" src="" alt="ภาพประกอบ 1" class="official-grid-img" />
+        <div class="modal-body bg-secondary bg-opacity-10 py-3">
+          <div id="printableArea" class="a4-sheet">
+            <div>
+              <div class="a4-header">
+                <img id="previewSchoolLogo" src="" alt="โลโก้โรงเรียน" class="a4-logo" />
+                <h2 class="a4-title">รายงานแหล่งเรียนรู้และภูมิปัญญาท้องถิ่น</h2>
+                <div class="a4-subtitle">กลุ่มบริหารวิชาการ โรงเรียนพิมานพิทยาสรรค์</div>
               </div>
-              <div class="col-6">
-                <div class="small fw-semibold mb-1">10.2 ภาพประกอบที่ 2</div>
-                <img id="pvImg2" src="" alt="ภาพประกอบ 2" class="official-grid-img" />
+
+              <div class="a4-info-grid">
+                <div class="a4-info-item"><strong>ชื่อกิจกรรม:</strong> <span id="pvActivityName"></span></div>
+                <div class="a4-info-item"><strong>ชื่อแหล่งเรียนรู้:</strong> <span id="pvSiteName"></span></div>
+                <div class="a4-info-item"><strong>วันที่ในการศึกษา:</strong> <span id="pvStudyDate"></span></div>
+                <div class="a4-info-item"><strong>ภาคเรียนที่ / ปีการศึกษา:</strong> <span id="pvTermYear"></span></div>
+                <div class="a4-info-item"><strong>กลุ่มบริหารงาน:</strong> <span id="pvAdminGroup"></span></div>
+                <div class="a4-info-item"><strong>กลุ่มสาระการเรียนรู้:</strong> <span id="pvSubjectGroup"></span></div>
+                <div class="a4-info-item"><strong>ประเภทแหล่งเรียนรู้:</strong> <span id="pvSiteType"></span></div>
+                <div class="a4-info-item"><strong>จำนวนนักเรียน / ครู:</strong> <span id="pvPeopleCounts"></span></div>
+              </div>
+
+              <div class="a4-photos-grid">
+                <div class="a4-photo-card">
+                  <div class="a4-photo-label">ภาพประกอบที่ 1</div>
+                  <img id="pvImg1" src="" alt="ภาพประกอบ 1" class="a4-photo-img" />
+                </div>
+                <div class="a4-photo-card">
+                  <div class="a4-photo-label">ภาพประกอบที่ 2</div>
+                  <img id="pvImg2" src="" alt="ภาพประกอบ 2" class="a4-photo-img" />
+                </div>
               </div>
             </div>
 
-            <div class="mt-4 pt-2 d-flex justify-content-end">
-              <div class="text-center" style="min-width:240px;">
-                <div class="mb-1"><strong>12. ลายมือชื่อผู้รายงาน</strong></div>
-                <img id="pvSignature" src="" alt="ลายมือชื่อผู้รายงาน" class="official-sig-img" />
-                <div class="mt-1"><strong>11. ผู้รายงาน:</strong> (<span id="pvReporterName"></span>)</div>
+            <div class="a4-footer-sign">
+              <div class="a4-sign-box">
+                <div class="fw-semibold">ลายมือชื่อผู้รายงาน</div>
+                <img id="pvSignature" src="" alt="ลายมือชื่อผู้รายงาน" class="a4-sig-img" />
+                <div class="mt-1"><strong>ผู้รายงาน:</strong> (<span id="pvReporterName"></span>)</div>
               </div>
             </div>
           </div>
@@ -711,7 +790,7 @@
         </div>
         <div class="modal-body">
           <p class="small text-muted mb-3">
-            ระบบจะสร้างไฟล์รายงาน PDF ให้ดาวน์โหลด และบันทึกข้อมูลลงฐานข้อมูลชีตพร้อมเก็บไฟล์ลงโฟลเดอร์ Google Drive
+            ระบบจะสร้างไฟล์รายงาน PDF ขนาด A4 ให้ดาวน์โหลด และบันทึกข้อมูลลงชีตพร้อมเก็บไฟล์ลงโฟลเดอร์ Google Drive
           </p>
           <div id="downloadStatus" class="alert alert-info d-none small"></div>
         </div>
@@ -767,16 +846,17 @@
     let draftPayload = null;
     let img1Base64 = '';
     let img2Base64 = '';
+
+    // ตัวแปรสำหรับลายเซ็นที่ลื่นขึ้น
     let isDrawingSig = false;
     let hasDrawnSig = false;
+    let lastSigPoint = null;
+    let midSigPoint = null;
 
     const previewModal = new bootstrap.Modal(document.getElementById('previewModal'));
     const downloadModal = new bootstrap.Modal(document.getElementById('downloadModal'));
     const deleteModal = new bootstrap.Modal(document.getElementById('deleteModal'));
 
-    // =======================================================================
-    // INITIALIZATION & AUTH
-    // =======================================================================
     (function initApp() {
       document.getElementById('loginLogo').src = CONFIG.LOGO_URL;
       document.getElementById('topLogo').src = CONFIG.LOGO_URL;
@@ -859,9 +939,6 @@
       }
     });
 
-    // =======================================================================
-    // GAS API HELPER & VIEW SWITCHER
-    // =======================================================================
     async function callGas(payload) {
       const response = await fetch(CONFIG.GAS_WEB_APP_URL, {
         method: 'POST',
@@ -876,7 +953,7 @@
       el.className = `alert alert-${type} inline-status`;
       el.textContent = message;
       el.style.display = 'block';
-      setTimeout(() => { el.style.display = 'none'; }, 4500);
+      setTimeout(() => { el.style.display = 'none'; }, 5000);
     }
 
     function switchView(viewName) {
@@ -889,15 +966,16 @@
       document.getElementById('navSummaryBtn').className =
         viewName === 'summary' ? 'btn btn-light nav-pill-btn' : 'btn btn-outline-light nav-pill-btn';
 
+      if (viewName === 'form') {
+        setTimeout(() => resizeSignatureCanvas(), 50);
+      }
+
       if (viewName === 'summary') {
         populateSummaryYearOptions();
         loadSummaryData();
       }
     }
 
-    // =======================================================================
-    // REPORTS LIST & TABLE RENDERING (อัปเดตล่าสุดอยู่ด้านบน)
-    // =======================================================================
     async function loadReports() {
       const tbody = document.getElementById('reportsTableBody');
       tbody.innerHTML = '<tr><td colspan="9" class="text-center py-4 text-muted">กำลังโหลดข้อมูลรายงาน...</td></tr>';
@@ -979,9 +1057,6 @@
       `).join('');
     }
 
-    // =======================================================================
-    // CREATE & EDIT FORM (12 หัวข้อ + ดึงข้อมูลเดิมเมื่อแก้ไข)
-    // =======================================================================
     function openFormForCreate() {
       document.getElementById('formHeading').textContent = 'เพิ่มรายงานแหล่งเรียนรู้และภูมิปัญญาท้องถิ่น (12 หัวข้อ)';
       document.getElementById('reportForm').reset();
@@ -1069,76 +1144,121 @@
     }
 
     // =======================================================================
-    // SIGNATURE CANVAS
+    // SMOOTH SIGNATURE PAD (ลื่นและคมขึ้นด้วย quadraticCurveTo + DPR)
     // =======================================================================
+    let resizeSignatureCanvas = () => {};
+
     function initSignaturePad() {
       const canvas = document.getElementById('sigCanvas');
       const ctx = canvas.getContext('2d');
+      const cssHeight = 175;
 
-      function resizeCanvas() {
+      resizeSignatureCanvas = function () {
         const rect = canvas.getBoundingClientRect();
-        const prevData = hasDrawnSig ? canvas.toDataURL() : null;
-        canvas.width = rect.width || 400;
-        canvas.height = 170;
-        ctx.lineWidth = 2.4;
+        const width = Math.max(rect.width || canvas.parentElement.clientWidth || 300, 100);
+        const dpr = window.devicePixelRatio || 1;
+        const prevData = hasDrawnSig ? canvas.toDataURL('image/png') : null;
+
+        canvas.width = Math.round(width * dpr);
+        canvas.height = Math.round(cssHeight * dpr);
+        canvas.style.height = cssHeight + 'px';
+
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.lineWidth = 2.6;
         ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
         ctx.strokeStyle = '#0f172a';
+
         if (prevData) {
           const img = new Image();
-          img.onload = () => ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          img.onload = () => {
+            ctx.drawImage(img, 0, 0, width, cssHeight);
+          };
           img.src = prevData;
         }
-      }
+      };
 
-      resizeCanvas();
-      window.addEventListener('resize', resizeCanvas);
+      resizeSignatureCanvas();
+      window.addEventListener('resize', resizeSignatureCanvas);
 
-      function getPos(e) {
+      function getPoint(e) {
         const rect = canvas.getBoundingClientRect();
-        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-        return { x: clientX - rect.left, y: clientY - rect.top };
+        const src = (e.touches && e.touches[0]) || (e.changedTouches && e.changedTouches[0]) || e;
+        return {
+          x: src.clientX - rect.left,
+          y: src.clientY - rect.top
+        };
       }
 
-      function startDraw(e) {
-        e.preventDefault();
+      function onStart(e) {
+        if (e.cancelable) e.preventDefault();
         isDrawingSig = true;
         hasDrawnSig = true;
-        const p = getPos(e);
+        const pt = getPoint(e);
+        lastSigPoint = pt;
+        midSigPoint = pt;
+
         ctx.beginPath();
-        ctx.moveTo(p.x, p.y);
+        ctx.arc(pt.x, pt.y, 1.3, 0, Math.PI * 2);
+        ctx.fillStyle = '#0f172a';
+        ctx.fill();
       }
 
-      function moveDraw(e) {
+      function onMove(e) {
         if (!isDrawingSig) return;
-        e.preventDefault();
-        const p = getPos(e);
-        ctx.lineTo(p.x, p.y);
+        if (e.cancelable) e.preventDefault();
+
+        const currentPt = getPoint(e);
+        const newMid = {
+          x: (lastSigPoint.x + currentPt.x) / 2,
+          y: (lastSigPoint.y + currentPt.y) / 2
+        };
+
+        ctx.beginPath();
+        ctx.moveTo(midSigPoint.x, midSigPoint.y);
+        ctx.quadraticCurveTo(lastSigPoint.x, lastSigPoint.y, newMid.x, newMid.y);
         ctx.stroke();
+
+        lastSigPoint = currentPt;
+        midSigPoint = newMid;
       }
 
-      function endDraw() {
+      function onEnd(e) {
+        if (!isDrawingSig) return;
+        if (e && e.cancelable) e.preventDefault();
+        if (lastSigPoint && midSigPoint) {
+          ctx.beginPath();
+          ctx.moveTo(midSigPoint.x, midSigPoint.y);
+          ctx.lineTo(lastSigPoint.x, lastSigPoint.y);
+          ctx.stroke();
+        }
         isDrawingSig = false;
+        lastSigPoint = null;
+        midSigPoint = null;
       }
 
-      canvas.addEventListener('mousedown', startDraw);
-      canvas.addEventListener('mousemove', moveDraw);
-      window.addEventListener('mouseup', endDraw);
-
-      canvas.addEventListener('touchstart', startDraw, { passive: false });
-      canvas.addEventListener('touchmove', moveDraw, { passive: false });
-      window.addEventListener('touchend', endDraw);
+      canvas.addEventListener('pointerdown', onStart);
+      canvas.addEventListener('pointermove', onMove);
+      window.addEventListener('pointerup', onEnd);
+      canvas.addEventListener('pointercancel', onEnd);
     }
 
     function clearSignaturePad() {
       const canvas = document.getElementById('sigCanvas');
       const ctx = canvas.getContext('2d');
+      const dpr = window.devicePixelRatio || 1;
+      ctx.save();
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.restore();
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       hasDrawnSig = false;
+      lastSigPoint = null;
+      midSigPoint = null;
     }
 
     // =======================================================================
-    // PREVIEW -> PRINT -> DOWNLOAD & SAVE
+    // PREVIEW (A4, ครบทุกข้อ, ไม่มีตัวเลขหน้าหัวข้อ) -> PRINT -> DOWNLOAD
     // =======================================================================
     function openReportPreviewFromForm() {
       const formAlert = document.getElementById('formAlert');
@@ -1263,6 +1383,8 @@
     }
 
     function renderOfficialPreview(d) {
+      const stu = Number(d.student_count || 0);
+      const tch = Number(d.teacher_count || 0);
       document.getElementById('pvActivityName').textContent = d.activity_name || '-';
       document.getElementById('pvSiteName').textContent = d.site_name || '-';
       document.getElementById('pvStudyDate').textContent = formatThaiDate(d.study_date);
@@ -1271,7 +1393,7 @@
       document.getElementById('pvSubjectGroup').textContent = d.subject_group || '-';
       document.getElementById('pvSiteType').textContent = d.site_type || '-';
       document.getElementById('pvPeopleCounts').textContent =
-        `นักเรียน ${Number(d.student_count || 0)} คน / ครู ${Number(d.teacher_count || 0)} คน (รวม ${Number(d.student_count || 0) + Number(d.teacher_count || 0)} คน)`;
+        `นักเรียน ${stu.toLocaleString()} คน / ครู ${tch.toLocaleString()} คน (รวม ${(stu + tch).toLocaleString()} คน)`;
       document.getElementById('pvImg1').src = d.img1_display || '';
       document.getElementById('pvImg2').src = d.img2_display || '';
       document.getElementById('pvSignature').src = d.sig_display || '';
@@ -1285,7 +1407,7 @@
       const btnText = document.getElementById('dlBtnText');
 
       statusEl.className = 'alert alert-info small';
-      statusEl.textContent = 'กำลังสร้างไฟล์ PDF และดำเนินการ...';
+      statusEl.textContent = 'กำลังสร้างไฟล์ PDF ขนาด A4 และดำเนินการ...';
       statusEl.classList.remove('d-none');
       btn.disabled = true;
       spinner.classList.remove('d-none');
@@ -1295,13 +1417,13 @@
         const element = document.getElementById('printableArea');
         const fileBaseName = draftPayload && draftPayload.activity_name
           ? `รายงาน_${draftPayload.activity_name.replace(/[^\u0E00-\u0E7Fa-zA-Z0-9_-]/g, '_')}`
-          : 'รายงานแหล่งเรียนรู้';
+          : 'รายงานแหล่งเรียนรู้_A4';
 
         const worker = html2pdf().set({
-          margin: 8,
+          margin: 5,
           filename: `${fileBaseName}.pdf`,
-          image: { type: 'jpeg', quality: 0.95 },
-          html2canvas: { scale: 2, useCORS: true },
+          image: { type: 'jpeg', quality: 0.96 },
+          html2canvas: { scale: 2, useCORS: true, scrollY: 0 },
           jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
         }).from(element);
 
@@ -1339,9 +1461,6 @@
       }
     }
 
-    // =======================================================================
-    // DELETE REPORT
-    // =======================================================================
     function openDeleteModal(reportId, title) {
       pendingDeleteId = reportId;
       document.getElementById('deleteTargetTitle').textContent = title || reportId;
@@ -1370,9 +1489,6 @@
       }
     }
 
-    // =======================================================================
-    // SUMMARY VIEW (แยกตามปีการศึกษาและประเภทแหล่งเรียนรู้)
-    // =======================================================================
     function populateSummaryYearOptions() {
       const select = document.getElementById('summaryYearSelect');
       const currentVal = select.value;
@@ -1443,9 +1559,6 @@
       tbody.innerHTML = bodyHtml + totalHtml;
     }
 
-    // =======================================================================
-    // UTILITIES
-    // =======================================================================
     function toDirectImageUrl(url) {
       if (!url) return '';
       if (url.startsWith('data:image')) return url;
