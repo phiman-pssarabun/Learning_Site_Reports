@@ -2,36 +2,43 @@
 <html lang="th">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>ระบบรายงานแหล่งเรียนรู้และภูมิปัญญาท้องถิ่น | กลุ่มบริหารวิชาการ โรงเรียนพิมานพิทยาสรรค์</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/html2pdf.js@0.10.1/dist/html2pdf.bundle.min.js"></script>
   <style>
     :root {
-      --navy: #0f172a;
-      --blue: #1e3a8a;
-      --blue-mid: #1d4ed8;
-      --sky: #0284c7;
-      --bg-page: #f1f5f9;
-      --border: #e2e8f0;
+      --forest-dark: #064e3b;
+      --forest-mid: #065f46;
+      --forest-accent: #047857;
+      --forest-soft: #ecfdf5;
+      --forest-border: #a7f3d0;
+      --sage-bg: #f3f7f5;
+      --card-border: #d8e5de;
+      --text-main: #0f291e;
+      --text-muted: #4b6358;
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+      font-family: 'Sarabun', sans-serif !important;
+    }
 
     body {
-      font-family: 'Prompt', sans-serif;
-      background-color: var(--bg-page);
-      color: #0f172a;
+      font-family: 'Sarabun', sans-serif;
+      background-color: var(--sage-bg);
+      color: var(--text-main);
       margin: 0;
+      font-size: 16px;
     }
 
     /* ---------------- LOGIN SCREEN ---------------- */
     #loginScreen {
       min-height: 100vh;
-      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #0284c7 100%);
+      background: linear-gradient(155deg, #022c22 0%, #064e3b 52%, #047857 100%);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -43,35 +50,41 @@
       max-width: 430px;
       background: #ffffff;
       border-radius: 24px;
-      box-shadow: 0 25px 60px rgba(15, 23, 42, 0.35);
+      box-shadow: 0 24px 55px rgba(2, 44, 34, 0.38);
       overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.25);
     }
 
     .login-top {
-      background: linear-gradient(160deg, #172554 0%, #1e40af 100%);
-      color: #fff;
+      background: linear-gradient(160deg, #064e3b 0%, #065f46 100%);
+      color: #ffffff;
       padding: 30px 24px 24px;
       text-align: center;
     }
 
-    .login-logo-box {
-      width: 88px;
-      height: 88px;
+    .login-logo-img {
+      width: 96px;
+      height: 96px;
+      object-fit: contain;
+      display: block;
       margin: 0 auto 14px;
-      background: #fff;
-      border-radius: 20px;
-      padding: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.28));
     }
 
-    .login-logo-box img {
-      max-width: 100%;
-      max-height: 100%;
-      object-fit: contain;
-      border-radius: 12px;
+    .btn-forest {
+      background: linear-gradient(135deg, #065f46 0%, #047857 100%);
+      border: none;
+      color: #ffffff;
+      font-weight: 600;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-forest:hover:not(:disabled),
+    .btn-forest:focus:not(:disabled) {
+      background: linear-gradient(135deg, #064e3b 0%, #065f46 100%);
+      color: #ffffff;
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(6, 78, 59, 0.28);
     }
 
     /* ---------------- MAIN APP SHELL ---------------- */
@@ -81,86 +94,134 @@
     }
 
     .topbar {
-      background: linear-gradient(90deg, #172554 0%, #1e3a8a 60%, #0369a1 100%);
-      color: #fff;
+      background: linear-gradient(90deg, #022c22 0%, #064e3b 55%, #065f46 100%);
+      color: #ffffff;
       padding: 12px 20px;
-      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.14);
+      box-shadow: 0 4px 16px rgba(2, 44, 34, 0.18);
       position: sticky;
       top: 0;
       z-index: 1020;
     }
 
     .topbar-logo {
-      width: 42px;
-      height: 42px;
-      border-radius: 10px;
-      background: #fff;
-      padding: 4px;
+      width: 46px;
+      height: 46px;
       object-fit: contain;
+      display: block;
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.25));
     }
 
     .nav-pill-btn {
-      border-radius: 10px;
-      font-weight: 500;
-      padding: 7px 14px;
-      font-size: 0.9rem;
+      border-radius: 12px;
+      font-weight: 600;
+      padding: 7px 15px;
+      font-size: 0.96rem;
     }
 
     .main-container {
       max-width: 1320px;
-      margin: 24px auto 48px;
+      margin: 22px auto 48px;
       padding: 0 16px;
     }
 
     .surface-card {
-      background: #fff;
-      border-radius: 18px;
-      border: 1px solid var(--border);
-      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.05);
-      padding: 22px;
+      background: #ffffff;
+      border-radius: 20px;
+      border: 1px solid var(--card-border);
+      box-shadow: 0 8px 26px rgba(6, 78, 59, 0.06);
+      padding: 24px;
     }
 
+    .form-control,
+    .form-select {
+      border-radius: 12px;
+      border: 1.5px solid #cbd9d2;
+      padding: 10px 14px;
+      font-size: 1rem;
+      color: var(--text-main);
+    }
+
+    .form-control:focus,
+    .form-select:focus {
+      border-color: var(--forest-accent);
+      box-shadow: 0 0 0 3.5px rgba(4, 120, 87, 0.14);
+    }
+
+    /* ---------------- DESKTOP TABLE ---------------- */
     .table-wrap {
       overflow-x: auto;
-      border-radius: 12px;
-      border: 1px solid var(--border);
+      border-radius: 14px;
+      border: 1px solid var(--card-border);
     }
 
     table.report-table th {
-      background-color: #1e3a8a;
-      color: #fff;
-      font-weight: 500;
-      font-size: 0.86rem;
+      background-color: #064e3b;
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.95rem;
       white-space: nowrap;
       vertical-align: middle;
-      padding: 12px 10px;
+      padding: 12px 11px;
     }
 
     table.report-table td {
-      font-size: 0.86rem;
+      font-size: 0.95rem;
       vertical-align: middle;
-      padding: 10px;
+      padding: 11px;
     }
 
     .badge-type {
-      font-size: 0.78rem;
-      font-weight: 500;
-      padding: 5px 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 5px 11px;
       border-radius: 999px;
       white-space: nowrap;
+      display: inline-block;
     }
 
-    .badge-internal { background: #dbeafe; color: #1e40af; }
-    .badge-external { background: #dcfce7; color: #166534; }
+    .badge-internal { background: #d1fae5; color: #065f46; }
+    .badge-external { background: #e0f2fe; color: #075985; }
     .badge-wisdom   { background: #fef3c7; color: #92400e; }
+
+    /* ---------------- MOBILE APP CARDS & BOTTOM NAV ---------------- */
+    .mobile-cards-list {
+      display: none;
+    }
+
+    .mobile-report-card {
+      background: #ffffff;
+      border: 1px solid var(--card-border);
+      border-left: 5px solid var(--forest-accent);
+      border-radius: 16px;
+      padding: 15px;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 14px rgba(6, 78, 59, 0.06);
+    }
+
+    .mobile-meta-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.92rem;
+      padding: 4px 0;
+      border-bottom: 1px dashed #e6efea;
+    }
+
+    .mobile-meta-row:last-of-type {
+      border-bottom: none;
+    }
+
+    .mobile-bottom-nav {
+      display: none;
+    }
 
     /* ---------------- SIGNATURE PAD ---------------- */
     .sig-pad-box {
-      border: 1.5px dashed #64748b;
-      border-radius: 12px;
+      border: 1.5px dashed #047857;
+      border-radius: 14px;
       background: #ffffff;
       overflow: hidden;
-      box-shadow: inset 0 1px 4px rgba(15, 23, 42, 0.05);
+      box-shadow: inset 0 1px 4px rgba(6, 78, 59, 0.06);
     }
 
     #sigCanvas {
@@ -174,10 +235,10 @@
 
     .preview-thumb {
       width: 100%;
-      height: 155px;
+      height: 160px;
       object-fit: cover;
-      border-radius: 10px;
-      border: 1px solid var(--border);
+      border-radius: 12px;
+      border: 1px solid var(--card-border);
       background: #f8fafc;
     }
 
@@ -198,7 +259,7 @@
       border: 1px solid #cbd5e1;
       box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
       line-height: 1.5;
-      font-size: 15.5px;
+      font-size: 16px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -206,29 +267,30 @@
 
     .a4-header {
       text-align: center;
-      border-bottom: 2px solid #1e3a8a;
+      border-bottom: 2px solid #064e3b;
       padding-bottom: 10px;
       margin-bottom: 14px;
     }
 
     .a4-logo {
-      width: 68px;
-      height: 68px;
+      width: 74px;
+      height: 74px;
       object-fit: contain;
-      margin-bottom: 6px;
+      display: block;
+      margin: 0 auto 6px;
     }
 
     .a4-title {
-      font-size: 21px;
+      font-size: 22px;
       font-weight: 700;
-      color: #0f172a;
+      color: #064e3b;
       margin: 0;
     }
 
     .a4-subtitle {
-      font-size: 16.5px;
+      font-size: 17px;
       font-weight: 600;
-      color: #1e3a8a;
+      color: #065f46;
       margin-top: 2px;
     }
 
@@ -240,12 +302,8 @@
     }
 
     .a4-info-item {
-      border-bottom: 1px dashed #e2e8f0;
+      border-bottom: 1px dashed #d8e5de;
       padding-bottom: 4px;
-    }
-
-    .a4-info-item.full-row {
-      grid-column: 1 / -1;
     }
 
     .a4-photos-grid {
@@ -260,20 +318,20 @@
       border: 1px solid #cbd5e1;
       border-radius: 8px;
       padding: 8px;
-      background: #f8fafc;
+      background: #f9fbfa;
       text-align: center;
     }
 
     .a4-photo-label {
-      font-size: 14px;
+      font-size: 14.5px;
       font-weight: 600;
-      color: #334155;
+      color: #1f2937;
       margin-bottom: 6px;
     }
 
     .a4-photo-img {
       width: 100%;
-      height: 175px;
+      height: 178px;
       object-fit: cover;
       border-radius: 6px;
       display: block;
@@ -288,32 +346,82 @@
     }
 
     .a4-sign-box {
-      width: 260px;
+      width: 265px;
       text-align: center;
     }
 
     .a4-sig-img {
       height: 62px;
-      max-width: 210px;
+      max-width: 215px;
       object-fit: contain;
       display: block;
       margin: 4px auto;
-      border-bottom: 1px dotted #475569;
+      border-bottom: 1px dotted #374151;
     }
 
     .inline-status {
       display: none;
       border-radius: 12px;
       padding: 10px 14px;
-      font-size: 0.9rem;
+      font-size: 0.95rem;
       margin-bottom: 14px;
     }
 
-    @media (max-width: 768px) {
+    /* ---------------- RESPONSIVE MOBILE APP MODE ---------------- */
+    @media (max-width: 767.98px) {
+      body {
+        padding-bottom: 78px;
+      }
+
+      .main-container {
+        margin: 14px auto 24px;
+        padding: 0 12px;
+      }
+
+      .surface-card {
+        padding: 16px;
+        border-radius: 18px;
+      }
+
+      .desktop-only-nav {
+        display: none !important;
+      }
+
+      .desktop-table-wrap {
+        display: none !important;
+      }
+
+      .mobile-cards-list {
+        display: block;
+      }
+
+      .mobile-bottom-nav {
+        display: flex;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: #ffffff;
+        border-top: 1px solid var(--card-border);
+        box-shadow: 0 -6px 20px rgba(6, 78, 59, 0.12);
+        z-index: 1030;
+        padding: 8px 10px;
+        gap: 8px;
+      }
+
+      .mobile-bottom-nav button {
+        flex: 1;
+        border-radius: 12px;
+        font-weight: 600;
+        font-size: 0.95rem;
+        padding: 9px 6px;
+      }
+
       .a4-sheet {
         padding: 12mm;
         min-height: auto;
       }
+
       .a4-info-grid,
       .a4-photos-grid {
         grid-template-columns: 1fr;
@@ -346,19 +454,17 @@
 <body>
 
   <!-- ===================================================================== -->
-  <!-- 1. หน้า LOGIN (รหัสเข้าระบบเป็นหมายเลขโทรศัพท์ + โลโก้)               -->
+  <!-- 1. หน้า LOGIN                                                         -->
   <!-- ===================================================================== -->
   <section id="loginScreen">
     <div class="login-card">
       <div class="login-top">
-        <div class="login-logo-box">
-          <img id="loginLogo" src="https://raw.githubusercontent.com/joodami/school-assets/main/logo.png" alt="โลโก้โรงเรียน" />
-        </div>
-        <div class="badge rounded-pill bg-light text-dark mb-2 px-3 py-1" style="font-size:0.78rem;">
+        <img id="loginLogo" src="" alt="โลโก้โรงเรียนพิมานพิทยาสรรค์" class="login-logo-img" />
+        <div class="badge rounded-pill bg-light text-dark mb-2 px-3 py-1" style="font-size:0.88rem; font-weight:600;">
           กลุ่มบริหารวิชาการ
         </div>
-        <h1 class="h5 fw-semibold mb-1">ระบบรายงานแหล่งเรียนรู้และภูมิปัญญาท้องถิ่น</h1>
-        <p class="small mb-0 opacity-75">โรงเรียนพิมานพิทยาสรรค์</p>
+        <h1 class="h5 fw-bold mb-1">ระบบรายงานแหล่งเรียนรู้และภูมิปัญญาท้องถิ่น</h1>
+        <p class="small mb-0 opacity-90">โรงเรียนพิมานพิทยาสรรค์</p>
       </div>
 
       <div class="p-4">
@@ -366,26 +472,21 @@
 
         <form id="loginForm" novalidate>
           <div class="mb-3">
-            <label for="loginPhone" class="form-label fw-medium">รหัสเข้าสู่ระบบ (หมายเลขโทรศัพท์)</label>
+            <label for="loginPhone" class="form-label fw-semibold">รหัสเข้าสู่ระบบ (หมายเลขโทรศัพท์)</label>
             <input
               type="tel"
               id="loginPhone"
               class="form-control form-control-lg"
-              placeholder="กรอกหมายเลขโทรศัพท์ เช่น 0812345678"
               inputmode="numeric"
               maxlength="15"
               required
             />
           </div>
-          <button type="submit" id="btnLoginSubmit" class="btn btn-primary btn-lg w-100 fw-semibold">
+          <button type="submit" id="btnLoginSubmit" class="btn btn-forest btn-lg w-100 rounded-3 py-2">
             <span id="loginBtnLabel">เข้าสู่ระบบ</span>
             <span id="loginSpinner" class="spinner-border spinner-border-sm ms-2 d-none"></span>
           </button>
         </form>
-
-        <div class="text-center text-muted small mt-3">
-          เข้าสู่ระบบด้วยหมายเลขโทรศัพท์ที่ลงทะเบียนไว้
-        </div>
       </div>
     </div>
   </section>
@@ -395,27 +496,31 @@
   <!-- ===================================================================== -->
   <section id="appScreen">
     <header class="topbar">
-      <div class="container-fluid px-2 px-md-4 d-flex flex-wrap align-items-center justify-content-between gap-2">
-        <div class="d-flex align-items-center gap-3">
-          <img id="topLogo" src="" alt="โลโก้" class="topbar-logo" />
+      <div class="container-fluid px-1 px-md-4 d-flex align-items-center justify-content-between gap-2">
+        <div class="d-flex align-items-center gap-2 gap-md-3">
+          <img id="topLogo" src="" alt="โลโก้โรงเรียนพิมานพิทยาสรรค์" class="topbar-logo" />
           <div>
-            <div class="fw-semibold" style="font-size:0.98rem;">ระบบรายงานแหล่งเรียนรู้และภูมิปัญญาท้องถิ่น</div>
-            <div class="small opacity-75">กลุ่มบริหารวิชาการ • โรงเรียนพิมานพิทยาสรรค์</div>
+            <div class="fw-bold" style="font-size:1.05rem; line-height:1.25;">ระบบรายงานแหล่งเรียนรู้และภูมิปัญญาท้องถิ่น</div>
+            <div class="small opacity-90">กลุ่มบริหารวิชาการ • โรงเรียนพิมานพิทยาสรรค์</div>
           </div>
         </div>
 
-        <div class="d-flex flex-wrap align-items-center gap-2">
-          <button type="button" class="btn btn-light nav-pill-btn" id="navListBtn" onclick="switchView('list')">
+        <div class="desktop-only-nav d-flex flex-wrap align-items-center gap-2">
+          <button type="button" class="btn btn-light nav-pill-btn text-success" id="navListBtn" onclick="switchView('list')">
             รายการรายงาน
           </button>
           <button type="button" class="btn btn-outline-light nav-pill-btn" id="navSummaryBtn" onclick="switchView('summary')">
             สรุปรายงานข้อมูล
           </button>
-          <span class="badge bg-info text-dark px-3 py-2" id="currentUserBadge">ผู้ใช้งาน</span>
-          <button type="button" class="btn btn-danger btn-sm rounded-3 px-3 py-2" onclick="logoutUser()">
+          <span class="badge bg-light text-dark px-3 py-2" id="currentUserBadge" style="font-size:0.9rem;">ผู้ใช้งาน</span>
+          <button type="button" class="btn btn-danger btn-sm rounded-3 px-3 py-2 fw-semibold" onclick="logoutUser()">
             ออกจากระบบ
           </button>
         </div>
+
+        <button type="button" class="btn btn-outline-light btn-sm rounded-3 d-md-none px-2 py-1" onclick="logoutUser()">
+          ออก
+        </button>
       </div>
     </header>
 
@@ -423,19 +528,19 @@
       <div id="globalBanner" class="alert inline-status" role="alert"></div>
 
       <!-- ----------------------------------------------------------------- -->
-      <!-- 2A. มุมมองตารางรายการรายงานทั้งหมด (อัปเดตล่าสุดอยู่ด้านบน)       -->
+      <!-- 2A. มุมมองรายการรายงานทั้งหมด (ตารางในคอม / การ์ดในมือถือ)      -->
       <!-- ----------------------------------------------------------------- -->
       <div id="viewList" class="surface-card">
         <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
           <div>
-            <h2 class="h5 fw-bold mb-1">รายการรายงานแหล่งเรียนรู้และภูมิปัญญาท้องถิ่น</h2>
-            <p class="text-muted small mb-0">เรียงลำดับรายการอัปเดตล่าสุดไว้ด้านบนสุด สามารถเปิดดู พิมพ์ ดาวน์โหลด แก้ไข หรือลบได้</p>
+            <h2 class="h5 fw-bold mb-1" style="color:#064e3b;">รายการรายงานแหล่งเรียนรู้และภูมิปัญญาท้องถิ่น</h2>
+            <p class="text-muted small mb-0">เรียงลำดับรายการอัปเดตล่าสุดไว้ด้านบนสุด</p>
           </div>
           <div class="d-flex flex-wrap gap-2">
-            <button type="button" class="btn btn-outline-primary rounded-3 px-3" onclick="loadReports()">
+            <button type="button" class="btn btn-outline-success rounded-3 px-3 fw-semibold" onclick="loadReports()">
               รีเฟรชข้อมูล
             </button>
-            <button type="button" class="btn btn-primary rounded-3 px-4 fw-semibold" onclick="openFormForCreate()">
+            <button type="button" class="btn btn-forest rounded-3 px-4" onclick="openFormForCreate()">
               + เพิ่มรายงานใหม่
             </button>
           </div>
@@ -443,15 +548,15 @@
 
         <div class="row g-2 mb-3">
           <div class="col-md-5">
-            <input type="text" id="searchKeyword" class="form-control" placeholder="ค้นหาชื่อกิจกรรม ชื่อแหล่งเรียนรู้ กลุ่มสาระ หรือผู้รายงาน..." oninput="renderReportsTable()" />
+            <input type="text" id="searchKeyword" class="form-control" oninput="renderReportsView()" />
           </div>
           <div class="col-md-3">
-            <select id="filterYear" class="form-select" onchange="renderReportsTable()">
+            <select id="filterYear" class="form-select" onchange="renderReportsView()">
               <option value="">ทุกปีการศึกษา</option>
             </select>
           </div>
           <div class="col-md-4">
-            <select id="filterSiteType" class="form-select" onchange="renderReportsTable()">
+            <select id="filterSiteType" class="form-select" onchange="renderReportsView()">
               <option value="">ทุกประเภทแหล่งเรียนรู้</option>
               <option value="แหล่งเรียนรู้ภายใน">แหล่งเรียนรู้ภายใน</option>
               <option value="แหล่งเรียนรู้ภายนอก">แหล่งเรียนรู้ภายนอก</option>
@@ -460,7 +565,8 @@
           </div>
         </div>
 
-        <div class="table-wrap">
+        <!-- มุมมองตารางสำหรับคอมพิวเตอร์ -->
+        <div class="table-wrap desktop-table-wrap">
           <table class="table table-hover report-table mb-0">
             <thead>
               <tr>
@@ -472,7 +578,7 @@
                 <th>กลุ่มสาระ</th>
                 <th>ประเภทแหล่งเรียนรู้</th>
                 <th class="text-center">ไฟล์รายงาน</th>
-                <th class="text-center" style="width:140px;">จัดการ</th>
+                <th class="text-center" style="width:145px;">จัดการ</th>
               </tr>
             </thead>
             <tbody id="reportsTableBody">
@@ -482,18 +588,23 @@
             </tbody>
           </table>
         </div>
+
+        <!-- มุมมองการ์ดสำหรับมือถือสไตล์แอปพลิเคชัน -->
+        <div id="mobileReportsCards" class="mobile-cards-list">
+          <div class="text-center py-4 text-muted">กำลังโหลดข้อมูลรายงาน...</div>
+        </div>
       </div>
 
       <!-- ----------------------------------------------------------------- -->
-      <!-- 2B. มุมมองฟอร์มเพิ่ม / แก้ไขรายงาน (ครบทั้ง 12 หัวข้อ)            -->
+      <!-- 2B. มุมมองฟอร์มเพิ่ม / แก้ไขรายงาน (12 หัวข้อ)                    -->
       <!-- ----------------------------------------------------------------- -->
       <div id="viewForm" class="surface-card d-none">
         <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 pb-3 mb-4 border-bottom">
           <div>
-            <h2 class="h5 fw-bold mb-1" id="formHeading">เพิ่มรายงานแหล่งเรียนรู้และภูมิปัญญาท้องถิ่น</h2>
-            <p class="text-muted small mb-0">กรอกข้อมูลให้ครบทั้ง 12 หัวข้อ จากนั้นกด "ดูรายงาน" เพื่อตรวจสอบก่อนพิมพ์หรือดาวน์โหลด</p>
+            <h2 class="h5 fw-bold mb-1" id="formHeading" style="color:#064e3b;">เพิ่มรายงานแหล่งเรียนรู้และภูมิปัญญาท้องถิ่น</h2>
+            <p class="text-muted small mb-0">กรอกข้อมูลให้ครบทั้ง 12 หัวข้อ แล้วกด "ดูรายงาน"</p>
           </div>
-          <button type="button" class="btn btn-outline-secondary rounded-3" onclick="switchView('list')">
+          <button type="button" class="btn btn-outline-secondary rounded-3 fw-semibold" onclick="switchView('list')">
             กลับไปหน้ารายการ
           </button>
         </div>
@@ -509,22 +620,22 @@
 
           <div class="row g-3">
             <div class="col-md-6">
-              <label for="fActivityName" class="form-label fw-medium">1. ชื่อกิจกรรม <span class="text-danger">*</span></label>
-              <input type="text" id="fActivityName" class="form-control" placeholder="ระบุชื่อกิจกรรม" required />
+              <label for="fActivityName" class="form-label fw-semibold">1. ชื่อกิจกรรม <span class="text-danger">*</span></label>
+              <input type="text" id="fActivityName" class="form-control" required />
             </div>
 
             <div class="col-md-6">
-              <label for="fSiteName" class="form-label fw-medium">2. ชื่อแหล่งเรียนรู้ <span class="text-danger">*</span></label>
-              <input type="text" id="fSiteName" class="form-control" placeholder="ระบุชื่อแหล่งเรียนรู้หรือภูมิปัญญาท้องถิ่น" required />
+              <label for="fSiteName" class="form-label fw-semibold">2. ชื่อแหล่งเรียนรู้ <span class="text-danger">*</span></label>
+              <input type="text" id="fSiteName" class="form-control" required />
             </div>
 
             <div class="col-md-4">
-              <label for="fStudyDate" class="form-label fw-medium">3. วันที่ในการศึกษา (แหล่งเรียนรู้และภูมิปัญญาท้องถิ่น) <span class="text-danger">*</span></label>
+              <label for="fStudyDate" class="form-label fw-semibold">3. วันที่ในการศึกษา (แหล่งเรียนรู้และภูมิปัญญาท้องถิ่น) <span class="text-danger">*</span></label>
               <input type="date" id="fStudyDate" class="form-control" required />
             </div>
 
             <div class="col-md-4">
-              <label for="fSemester" class="form-label fw-medium">4.1 ภาคเรียนที่ <span class="text-danger">*</span></label>
+              <label for="fSemester" class="form-label fw-semibold">4.1 ภาคเรียนที่ <span class="text-danger">*</span></label>
               <select id="fSemester" class="form-select" required>
                 <option value="">-- เลือกภาคเรียน --</option>
                 <option value="ภาคเรียนที่ 1">ภาคเรียนที่ 1</option>
@@ -534,12 +645,12 @@
             </div>
 
             <div class="col-md-4">
-              <label for="fAcademicYear" class="form-label fw-medium">4.2 ปีการศึกษา <span class="text-danger">*</span></label>
-              <input type="text" id="fAcademicYear" class="form-control" placeholder="เช่น 2569" maxlength="4" required />
+              <label for="fAcademicYear" class="form-label fw-semibold">4.2 ปีการศึกษา <span class="text-danger">*</span></label>
+              <input type="text" id="fAcademicYear" class="form-control" maxlength="4" required />
             </div>
 
             <div class="col-md-4">
-              <label for="fAdminGroup" class="form-label fw-medium">5. กลุ่มบริหารงาน <span class="text-danger">*</span></label>
+              <label for="fAdminGroup" class="form-label fw-semibold">5. กลุ่มบริหารงาน <span class="text-danger">*</span></label>
               <select id="fAdminGroup" class="form-select" required>
                 <option value="">-- เลือกกลุ่มบริหารงาน --</option>
                 <option value="กลุ่มบริหารวิชาการ">กลุ่มบริหารวิชาการ</option>
@@ -551,7 +662,7 @@
             </div>
 
             <div class="col-md-4">
-              <label for="fSubjectGroup" class="form-label fw-medium">6. กลุ่มสาระการเรียนรู้ <span class="text-danger">*</span></label>
+              <label for="fSubjectGroup" class="form-label fw-semibold">6. กลุ่มสาระการเรียนรู้ <span class="text-danger">*</span></label>
               <select id="fSubjectGroup" class="form-select" required>
                 <option value="">-- เลือกกลุ่มสาระการเรียนรู้ --</option>
                 <option value="ภาษาไทย">ภาษาไทย</option>
@@ -567,7 +678,7 @@
             </div>
 
             <div class="col-md-4">
-              <label for="fSiteType" class="form-label fw-medium">7. ประเภทแหล่งเรียนรู้ <span class="text-danger">*</span></label>
+              <label for="fSiteType" class="form-label fw-semibold">7. ประเภทแหล่งเรียนรู้ <span class="text-danger">*</span></label>
               <select id="fSiteType" class="form-select" required>
                 <option value="">-- เลือกประเภทแหล่งเรียนรู้ --</option>
                 <option value="แหล่งเรียนรู้ภายใน">แหล่งเรียนรู้ภายใน</option>
@@ -577,53 +688,53 @@
             </div>
 
             <div class="col-md-6">
-              <label for="fStudentCount" class="form-label fw-medium">8. จำนวนนักเรียน (คน) <span class="text-danger">*</span></label>
+              <label for="fStudentCount" class="form-label fw-semibold">8. จำนวนนักเรียน <span class="text-danger">*</span></label>
               <input type="number" id="fStudentCount" class="form-control" min="0" value="0" required />
             </div>
 
             <div class="col-md-6">
-              <label for="fTeacherCount" class="form-label fw-medium">9. จำนวนครู (คน) <span class="text-danger">*</span></label>
+              <label for="fTeacherCount" class="form-label fw-semibold">9. จำนวนครู <span class="text-danger">*</span></label>
               <input type="number" id="fTeacherCount" class="form-control" min="0" value="0" required />
             </div>
 
             <div class="col-md-6">
-              <label for="fImg1" class="form-label fw-medium">10.1 แนบภาพประกอบ รูปที่ 1 <span class="text-danger">*</span></label>
+              <label for="fImg1" class="form-label fw-semibold">10.1 แนบภาพประกอบ รูปที่ 1 <span class="text-danger">*</span></label>
               <input type="file" id="fImg1" class="form-control mb-2" accept="image/*" onchange="handleImageUpload(1, this)" />
               <img id="previewImg1" src="" alt="ตัวอย่างภาพที่ 1" class="preview-thumb" />
             </div>
 
             <div class="col-md-6">
-              <label for="fImg2" class="form-label fw-medium">10.2 แนบภาพประกอบ รูปที่ 2 <span class="text-danger">*</span></label>
+              <label for="fImg2" class="form-label fw-semibold">10.2 แนบภาพประกอบ รูปที่ 2 <span class="text-danger">*</span></label>
               <input type="file" id="fImg2" class="form-control mb-2" accept="image/*" onchange="handleImageUpload(2, this)" />
               <img id="previewImg2" src="" alt="ตัวอย่างภาพที่ 2" class="preview-thumb" />
             </div>
 
             <div class="col-md-6">
-              <label for="fReporterName" class="form-label fw-medium">11. ชื่อผู้รายงาน <span class="text-danger">*</span></label>
-              <input type="text" id="fReporterName" class="form-control" placeholder="ระบุชื่อ-นามสกุลผู้รายงาน" required />
+              <label for="fReporterName" class="form-label fw-semibold">11. ชื่อผู้รายงาน <span class="text-danger">*</span></label>
+              <input type="text" id="fReporterName" class="form-control" required />
             </div>
 
             <div class="col-md-6">
               <div class="d-flex align-items-center justify-content-between mb-1">
-                <label class="form-label fw-medium mb-0">12. ลายมือชื่อผู้รายงาน <span class="text-danger">*</span></label>
-                <button type="button" class="btn btn-sm btn-outline-secondary" onclick="clearSignaturePad()">
+                <label class="form-label fw-semibold mb-0">12. ลายมือชื่อผู้รายงาน <span class="text-danger">*</span></label>
+                <button type="button" class="btn btn-sm btn-outline-success rounded-3" onclick="clearSignaturePad()">
                   ล้างลายเซ็น
                 </button>
               </div>
               <div class="sig-pad-box">
                 <canvas id="sigCanvas"></canvas>
               </div>
-              <div id="existingSigHint" class="form-text text-primary d-none mt-1">
-                มีลายมือชื่อเดิมอยู่แล้ว หากไม่เซ็นใหม่ ระบบจะใช้ลายมือชื่อเดิมอัตโนมัติ
+              <div id="existingSigHint" class="form-text text-success fw-semibold d-none mt-1">
+                มีลายมือชื่อเดิมอยู่แล้ว หากไม่เซ็นใหม่ ระบบจะใช้ลายมือชื่อเดิม
               </div>
             </div>
           </div>
 
           <div class="d-flex flex-wrap justify-content-end gap-2 mt-4 pt-3 border-top">
-            <button type="button" class="btn btn-outline-secondary px-4 py-2 rounded-3" onclick="switchView('list')">
+            <button type="button" class="btn btn-outline-secondary px-4 py-2 rounded-3 fw-semibold" onclick="switchView('list')">
               ยกเลิก
             </button>
-            <button type="button" class="btn btn-success px-4 py-2 rounded-3 fw-semibold" onclick="openReportPreviewFromForm()">
+            <button type="button" class="btn btn-forest px-4 py-2 rounded-3" onclick="openReportPreviewFromForm()">
               ดูรายงาน
             </button>
           </div>
@@ -631,17 +742,17 @@
       </div>
 
       <!-- ----------------------------------------------------------------- -->
-      <!-- 2C. มุมมองสรุปรายงานข้อมูล (แยกตามปีการศึกษาและประเภทแหล่งเรียนรู้) -->
+      <!-- 2C. มุมมองสรุปรายงานข้อมูล                                         -->
       <!-- ----------------------------------------------------------------- -->
       <div id="viewSummary" class="surface-card d-none">
         <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
           <div>
-            <h2 class="h5 fw-bold mb-1">สรุปรายงานข้อมูลแหล่งเรียนรู้และภูมิปัญญาท้องถิ่น</h2>
-            <p class="text-muted small mb-0">สรุปข้อมูลจากประเภทแหล่งเรียนรู้ แยกตามปีการศึกษา คำนวณจำนวนคน (นักเรียน + ครู) และจำนวนครั้งที่ใช้</p>
+            <h2 class="h5 fw-bold mb-1" style="color:#064e3b;">สรุปรายงานข้อมูลแหล่งเรียนรู้และภูมิปัญญาท้องถิ่น</h2>
+            <p class="text-muted small mb-0">สรุปข้อมูลจากประเภทแหล่งเรียนรู้ แยกตามปีการศึกษา</p>
           </div>
 
           <div class="d-flex align-items-center gap-2">
-            <label for="summaryYearSelect" class="form-label mb-0 fw-medium text-nowrap">ปีการศึกษา:</label>
+            <label for="summaryYearSelect" class="form-label mb-0 fw-semibold text-nowrap">ปีการศึกษา:</label>
             <select id="summaryYearSelect" class="form-select" style="width:170px;" onchange="loadSummaryData()">
               <option value="ALL">ทุกปีการศึกษา</option>
             </select>
@@ -649,7 +760,7 @@
         </div>
 
         <div class="mb-4">
-          <h3 class="h6 fw-bold text-primary mb-2">1. ตารางสรุปแหล่งเรียนรู้ภายใน</h3>
+          <h3 class="h6 fw-bold mb-2" style="color:#065f46;">1. ตารางสรุปแหล่งเรียนรู้ภายใน</h3>
           <div class="table-wrap">
             <table class="table table-bordered table-hover report-table mb-0">
               <thead>
@@ -668,7 +779,7 @@
         </div>
 
         <div class="mb-4">
-          <h3 class="h6 fw-bold text-success mb-2">2. ตารางสรุปแหล่งเรียนรู้ภายนอก</h3>
+          <h3 class="h6 fw-bold mb-2" style="color:#065f46;">2. ตารางสรุปแหล่งเรียนรู้ภายนอก</h3>
           <div class="table-wrap">
             <table class="table table-bordered table-hover report-table mb-0">
               <thead>
@@ -687,7 +798,7 @@
         </div>
 
         <div>
-          <h3 class="h6 fw-bold text-warning-emphasis mb-2">3. ตารางสรุปภูมิปัญญาท้องถิ่น</h3>
+          <h3 class="h6 fw-bold mb-2" style="color:#065f46;">3. ตารางสรุปภูมิปัญญาท้องถิ่น</h3>
           <div class="table-wrap">
             <table class="table table-bordered table-hover report-table mb-0">
               <thead>
@@ -706,6 +817,19 @@
         </div>
       </div>
     </main>
+
+    <!-- แถบเมนูด้านล่างสำหรับมือถือสไตล์แอปพลิเคชัน -->
+    <nav class="mobile-bottom-nav no-print">
+      <button type="button" class="btn btn-forest" id="mobNavListBtn" onclick="switchView('list')">
+        รายการรายงาน
+      </button>
+      <button type="button" class="btn btn-outline-success" id="mobNavSummaryBtn" onclick="switchView('summary')">
+        สรุปข้อมูล
+      </button>
+      <button type="button" class="btn btn-success fw-bold" onclick="openFormForCreate()">
+        + เพิ่มรายงาน
+      </button>
+    </nav>
   </section>
 
   <!-- ===================================================================== -->
@@ -715,17 +839,17 @@
     <div class="modal-dialog modal-dialog-scrollable">
       <div class="modal-content rounded-4">
         <div class="modal-header no-print">
-          <h5 class="modal-title fw-bold">ตรวจสอบความถูกต้องของรายงาน (ขนาด A4)</h5>
+          <h5 class="modal-title fw-bold" style="color:#064e3b;">ตรวจสอบความถูกต้องของรายงาน (A4)</h5>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="ปิด"></button>
         </div>
 
-        <div class="modal-body bg-secondary bg-opacity-10 py-3">
+        <div class="modal-body bg-light py-3">
           <div id="printableArea" class="a4-sheet">
             <div>
               <div class="a4-header">
-                <img id="previewSchoolLogo" src="" alt="โลโก้โรงเรียน" class="a4-logo" />
+                <img id="previewSchoolLogo" src="" alt="โลโก้โรงเรียนพิมานพิทยาสรรค์" class="a4-logo" />
                 <h2 class="a4-title">รายงานแหล่งเรียนรู้และภูมิปัญญาท้องถิ่น</h2>
-                <div class="a4-subtitle">กลุ่มบริหารวิชาการ โรงเรียนพิมานพิทยาสรรค์</div>
+                <div class="a4-subtitle">กลุ่มบริหารวิชาการ</div>
               </div>
 
               <div class="a4-info-grid">
@@ -736,7 +860,9 @@
                 <div class="a4-info-item"><strong>กลุ่มบริหารงาน:</strong> <span id="pvAdminGroup"></span></div>
                 <div class="a4-info-item"><strong>กลุ่มสาระการเรียนรู้:</strong> <span id="pvSubjectGroup"></span></div>
                 <div class="a4-info-item"><strong>ประเภทแหล่งเรียนรู้:</strong> <span id="pvSiteType"></span></div>
-                <div class="a4-info-item"><strong>จำนวนนักเรียน / ครู:</strong> <span id="pvPeopleCounts"></span></div>
+                <div class="a4-info-item"><strong>จำนวนนักเรียน:</strong> <span id="pvStudentCount"></span></div>
+                <div class="a4-info-item"><strong>จำนวนครู:</strong> <span id="pvTeacherCount"></span></div>
+                <div class="a4-info-item"><strong>รวมผู้เข้าร่วม:</strong> <span id="pvTotalPeople"></span></div>
               </div>
 
               <div class="a4-photos-grid">
@@ -762,14 +888,14 @@
         </div>
 
         <div class="modal-footer justify-content-between no-print">
-          <button type="button" class="btn btn-outline-secondary rounded-3" data-bs-dismiss="modal">
+          <button type="button" class="btn btn-outline-secondary rounded-3 fw-semibold" data-bs-dismiss="modal">
             กลับไปแก้ไขข้อมูล
           </button>
           <div class="d-flex flex-wrap gap-2">
-            <button type="button" class="btn btn-info text-dark fw-semibold rounded-3" onclick="window.print()">
+            <button type="button" class="btn btn-outline-success fw-semibold rounded-3" onclick="window.print()">
               พิมพ์รายงาน
             </button>
-            <button type="button" class="btn btn-primary fw-semibold rounded-3" data-bs-toggle="modal" data-bs-target="#downloadModal">
+            <button type="button" class="btn btn-forest rounded-3" data-bs-toggle="modal" data-bs-target="#downloadModal">
               ดาวน์โหลดรายงาน
             </button>
           </div>
@@ -785,18 +911,18 @@
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content rounded-4">
         <div class="modal-header">
-          <h5 class="modal-title fw-bold">ดาวน์โหลดและบันทึกรายงาน</h5>
+          <h5 class="modal-title fw-bold" style="color:#064e3b;">ดาวน์โหลดและบันทึกรายงาน</h5>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="ปิด"></button>
         </div>
         <div class="modal-body">
           <p class="small text-muted mb-3">
-            ระบบจะสร้างไฟล์รายงาน PDF ขนาด A4 ให้ดาวน์โหลด และบันทึกข้อมูลลงชีตพร้อมเก็บไฟล์ลงโฟลเดอร์ Google Drive
+            ระบบจะสร้างไฟล์ PDF ขนาด A4 ให้ดาวน์โหลด และบันทึกข้อมูลลงชีตพร้อมเก็บไฟล์ลงโฟลเดอร์ Google Drive
           </p>
           <div id="downloadStatus" class="alert alert-info d-none small"></div>
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-outline-secondary rounded-3" data-bs-dismiss="modal">ปิด</button>
-          <button type="button" id="btnConfirmDownloadAndSave" class="btn btn-success fw-semibold rounded-3" onclick="downloadPdfAndSaveReport()">
+          <button type="button" id="btnConfirmDownloadAndSave" class="btn btn-forest rounded-3" onclick="downloadPdfAndSaveReport()">
             <span id="dlBtnText">ดาวน์โหลด PDF และบันทึกรายงาน</span>
             <span id="dlSpinner" class="spinner-border spinner-border-sm ms-2 d-none"></span>
           </button>
@@ -817,8 +943,7 @@
         </div>
         <div class="modal-body">
           <p class="mb-1">คุณต้องการลบรายงานนี้ใช่หรือไม่?</p>
-          <div class="fw-semibold text-dark" id="deleteTargetTitle"></div>
-          <div class="small text-muted mt-1">การลบจะลบข้อมูลออกจากตารางรายการรายงาน</div>
+          <div class="fw-bold text-dark" id="deleteTargetTitle"></div>
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-secondary rounded-3" data-bs-dismiss="modal">ยกเลิก</button>
@@ -832,13 +957,10 @@
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script>
-    // =======================================================================
-    // ตั้งค่าหลักของระบบ (แก้ 2 ค่านี้ให้ตรงกับของคุณ)
-    // =======================================================================
     const CONFIG = {
       GAS_WEB_APP_URL: 'https://script.google.com/macros/s/AKfycbx0GL6rokZf1yZgaLyvYtxLmHBlJ85bR6YuV00sqMrKLNg6Psnbd6nyGvGklgA8b8K-/exec',
-      LOGO_URL: 'https://cdn-icons-png.flaticon.com/512/2602/2602414.png',
-      SESSION_KEY: 'piman_learning_site_session_v1'
+      LOGO_URL: 'https://raw.githubusercontent.com/joodami/school-assets/main/logo.png',
+      SESSION_KEY: 'piman_learning_site_session_v2'
     };
 
     let allReports = [];
@@ -847,11 +969,11 @@
     let img1Base64 = '';
     let img2Base64 = '';
 
-    // ตัวแปรสำหรับลายเซ็นที่ลื่นขึ้น
     let isDrawingSig = false;
     let hasDrawnSig = false;
     let lastSigPoint = null;
     let midSigPoint = null;
+    let resizeSignatureCanvas = () => {};
 
     const previewModal = new bootstrap.Modal(document.getElementById('previewModal'));
     const downloadModal = new bootstrap.Modal(document.getElementById('downloadModal'));
@@ -865,8 +987,7 @@
 
       const savedUser = sessionStorage.getItem(CONFIG.SESSION_KEY);
       if (savedUser) {
-        const user = JSON.parse(savedUser);
-        showAuthenticatedApp(user);
+        showAuthenticatedApp(JSON.parse(savedUser));
       } else {
         showLoginScreen();
       }
@@ -907,12 +1028,6 @@
         return;
       }
 
-      if (!CONFIG.GAS_WEB_APP_URL || CONFIG.GAS_WEB_APP_URL.includes('ใส่_WEB_APP_URL')) {
-        alertEl.textContent = 'กรุณาตั้งค่า GAS_WEB_APP_URL ในโค้ดก่อนใช้งาน';
-        alertEl.style.display = 'block';
-        return;
-      }
-
       const btn = document.getElementById('btnLoginSubmit');
       const spinner = document.getElementById('loginSpinner');
       const label = document.getElementById('loginBtnLabel');
@@ -930,7 +1045,7 @@
           alertEl.style.display = 'block';
         }
       } catch (err) {
-        alertEl.textContent = 'ไม่สามารถเชื่อมต่อ Google Apps Script ได้';
+        alertEl.textContent = 'ไม่สามารถเชื่อมต่อระบบหลังบ้านได้';
         alertEl.style.display = 'block';
       } finally {
         btn.disabled = false;
@@ -962,12 +1077,17 @@
       document.getElementById('viewSummary').classList.toggle('d-none', viewName !== 'summary');
 
       document.getElementById('navListBtn').className =
-        viewName === 'list' ? 'btn btn-light nav-pill-btn' : 'btn btn-outline-light nav-pill-btn';
+        viewName === 'list' ? 'btn btn-light nav-pill-btn text-success' : 'btn btn-outline-light nav-pill-btn';
       document.getElementById('navSummaryBtn').className =
-        viewName === 'summary' ? 'btn btn-light nav-pill-btn' : 'btn btn-outline-light nav-pill-btn';
+        viewName === 'summary' ? 'btn btn-light nav-pill-btn text-success' : 'btn btn-outline-light nav-pill-btn';
+
+      document.getElementById('mobNavListBtn').className =
+        viewName === 'list' ? 'btn btn-forest' : 'btn btn-outline-success';
+      document.getElementById('mobNavSummaryBtn').className =
+        viewName === 'summary' ? 'btn btn-forest' : 'btn btn-outline-success';
 
       if (viewName === 'form') {
-        setTimeout(() => resizeSignatureCanvas(), 50);
+        setTimeout(() => resizeSignatureCanvas(), 60);
       }
 
       if (viewName === 'summary') {
@@ -978,12 +1098,15 @@
 
     async function loadReports() {
       const tbody = document.getElementById('reportsTableBody');
+      const mobBox = document.getElementById('mobileReportsCards');
       tbody.innerHTML = '<tr><td colspan="9" class="text-center py-4 text-muted">กำลังโหลดข้อมูลรายงาน...</td></tr>';
+      mobBox.innerHTML = '<div class="text-center py-4 text-muted">กำลังโหลดข้อมูลรายงาน...</div>';
 
       try {
         const res = await callGas({ action: 'getReports' });
         if (!res.success) {
           tbody.innerHTML = `<tr><td colspan="9" class="text-center py-4 text-danger">${escapeHtml(res.message || 'โหลดข้อมูลไม่สำเร็จ')}</td></tr>`;
+          mobBox.innerHTML = `<div class="text-center py-4 text-danger">${escapeHtml(res.message || 'โหลดข้อมูลไม่สำเร็จ')}</div>`;
           return;
         }
 
@@ -991,9 +1114,10 @@
         allReports.sort((a, b) => new Date(b.updated_at || b.created_at || 0) - new Date(a.updated_at || a.created_at || 0));
 
         populateFilterYearOptions();
-        renderReportsTable();
+        renderReportsView();
       } catch (err) {
         tbody.innerHTML = '<tr><td colspan="9" class="text-center py-4 text-danger">เกิดข้อผิดพลาดในการเชื่อมต่อฐานข้อมูล</td></tr>';
+        mobBox.innerHTML = '<div class="text-center py-4 text-danger">เกิดข้อผิดพลาดในการเชื่อมต่อฐานข้อมูล</div>';
       }
     }
 
@@ -1012,48 +1136,93 @@
       return 'badge-type badge-wisdom';
     }
 
-    function renderReportsTable() {
-      const tbody = document.getElementById('reportsTableBody');
+    function getFilteredReports() {
       const kw = (document.getElementById('searchKeyword').value || '').trim().toLowerCase();
       const yr = document.getElementById('filterYear').value;
       const stType = document.getElementById('filterSiteType').value;
 
-      const filtered = allReports.filter(item => {
+      return allReports.filter(item => {
         const matchYear = !yr || String(item.academic_year || '').trim() === yr;
         const matchType = !stType || String(item.site_type || '').trim() === stType;
         const blob = `${item.activity_name} ${item.site_name} ${item.subject_group} ${item.admin_group} ${item.reporter_name}`.toLowerCase();
         const matchKw = !kw || blob.includes(kw);
         return matchYear && matchType && matchKw;
       });
+    }
+
+    function renderReportsView() {
+      const filtered = getFilteredReports();
+      const tbody = document.getElementById('reportsTableBody');
+      const mobBox = document.getElementById('mobileReportsCards');
 
       if (filtered.length === 0) {
         tbody.innerHTML = '<tr><td colspan="9" class="text-center py-4 text-muted">ไม่พบข้อมูลรายงาน</td></tr>';
+        mobBox.innerHTML = '<div class="text-center py-4 text-muted">ไม่พบข้อมูลรายงาน</div>';
         return;
       }
 
       tbody.innerHTML = filtered.map((r, idx) => `
         <tr>
-          <td class="text-center fw-semibold">${idx + 1}</td>
-          <td class="fw-medium">${escapeHtml(r.activity_name)}</td>
+          <td class="text-center fw-bold">${idx + 1}</td>
+          <td class="fw-semibold">${escapeHtml(r.activity_name)}</td>
           <td>${escapeHtml(r.site_name)}</td>
           <td>${escapeHtml(formatThaiDate(r.study_date))}</td>
           <td>${escapeHtml(r.admin_group)}</td>
           <td>${escapeHtml(r.subject_group)}</td>
           <td><span class="${getTypeBadgeClass(r.site_type)}">${escapeHtml(r.site_type)}</span></td>
           <td class="text-center">
-            <button type="button" class="btn btn-sm btn-outline-primary rounded-2" onclick="openSavedReportPreview('${escapeJs(r.report_id)}')">
+            <button type="button" class="btn btn-sm btn-outline-success rounded-2 fw-semibold" onclick="openSavedReportPreview('${escapeJs(r.report_id)}')">
               ดูรายงาน
             </button>
           </td>
           <td class="text-center text-nowrap">
-            <button type="button" class="btn btn-sm btn-warning rounded-2 me-1" onclick="openFormForEdit('${escapeJs(r.report_id)}')">
+            <button type="button" class="btn btn-sm btn-warning rounded-2 fw-semibold me-1" onclick="openFormForEdit('${escapeJs(r.report_id)}')">
               แก้ไข
             </button>
-            <button type="button" class="btn btn-sm btn-outline-danger rounded-2" onclick="openDeleteModal('${escapeJs(r.report_id)}', '${escapeJs(r.activity_name)}')">
+            <button type="button" class="btn btn-sm btn-outline-danger rounded-2 fw-semibold" onclick="openDeleteModal('${escapeJs(r.report_id)}', '${escapeJs(r.activity_name)}')">
               ลบ
             </button>
           </td>
         </tr>
+      `).join('');
+
+      mobBox.innerHTML = filtered.map((r, idx) => `
+        <div class="mobile-report-card">
+          <div class="d-flex align-items-start justify-content-between gap-2 mb-2">
+            <div>
+              <span class="badge bg-success-subtle text-success-emphasis mb-1">#${idx + 1}</span>
+              <div class="fw-bold" style="font-size:1.05rem; color:#064e3b;">${escapeHtml(r.activity_name)}</div>
+            </div>
+            <span class="${getTypeBadgeClass(r.site_type)}">${escapeHtml(r.site_type)}</span>
+          </div>
+          <div class="mobile-meta-row">
+            <span class="text-muted">แหล่งเรียนรู้</span>
+            <span class="fw-semibold text-end">${escapeHtml(r.site_name)}</span>
+          </div>
+          <div class="mobile-meta-row">
+            <span class="text-muted">วันที่ศึกษา</span>
+            <span class="text-end">${escapeHtml(formatThaiDate(r.study_date))}</span>
+          </div>
+          <div class="mobile-meta-row">
+            <span class="text-muted">กลุ่มบริหาร</span>
+            <span class="text-end">${escapeHtml(r.admin_group)}</span>
+          </div>
+          <div class="mobile-meta-row">
+            <span class="text-muted">กลุ่มสาระ</span>
+            <span class="text-end">${escapeHtml(r.subject_group)}</span>
+          </div>
+          <div class="d-flex gap-2 mt-3 pt-2 border-top">
+            <button type="button" class="btn btn-forest btn-sm flex-fill rounded-3 py-2" onclick="openSavedReportPreview('${escapeJs(r.report_id)}')">
+              ดูรายงาน
+            </button>
+            <button type="button" class="btn btn-warning btn-sm rounded-3 px-3 py-2 fw-semibold" onclick="openFormForEdit('${escapeJs(r.report_id)}')">
+              แก้ไข
+            </button>
+            <button type="button" class="btn btn-outline-danger btn-sm rounded-3 px-3 py-2 fw-semibold" onclick="openDeleteModal('${escapeJs(r.report_id)}', '${escapeJs(r.activity_name)}')">
+              ลบ
+            </button>
+          </div>
+        </div>
       `).join('');
     }
 
@@ -1143,19 +1312,13 @@
       reader.readAsDataURL(file);
     }
 
-    // =======================================================================
-    // SMOOTH SIGNATURE PAD (ลื่นและคมขึ้นด้วย quadraticCurveTo + DPR)
-    // =======================================================================
-    let resizeSignatureCanvas = () => {};
-
     function initSignaturePad() {
       const canvas = document.getElementById('sigCanvas');
       const ctx = canvas.getContext('2d');
       const cssHeight = 175;
 
       resizeSignatureCanvas = function () {
-        const rect = canvas.getBoundingClientRect();
-        const width = Math.max(rect.width || canvas.parentElement.clientWidth || 300, 100);
+        const width = Math.max(canvas.parentElement ? canvas.parentElement.clientWidth : canvas.clientWidth, 120);
         const dpr = window.devicePixelRatio || 1;
         const prevData = hasDrawnSig ? canvas.toDataURL('image/png') : null;
 
@@ -1164,16 +1327,14 @@
         canvas.style.height = cssHeight + 'px';
 
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        ctx.lineWidth = 2.6;
+        ctx.lineWidth = 2.7;
         ctx.lineCap = 'round';
         ctx.lineJoin = 'round';
-        ctx.strokeStyle = '#0f172a';
+        ctx.strokeStyle = '#0f291e';
 
         if (prevData) {
           const img = new Image();
-          img.onload = () => {
-            ctx.drawImage(img, 0, 0, width, cssHeight);
-          };
+          img.onload = () => ctx.drawImage(img, 0, 0, width, cssHeight);
           img.src = prevData;
         }
       };
@@ -1199,8 +1360,8 @@
         midSigPoint = pt;
 
         ctx.beginPath();
-        ctx.arc(pt.x, pt.y, 1.3, 0, Math.PI * 2);
-        ctx.fillStyle = '#0f172a';
+        ctx.arc(pt.x, pt.y, 1.35, 0, Math.PI * 2);
+        ctx.fillStyle = '#0f291e';
         ctx.fill();
       }
 
@@ -1257,9 +1418,6 @@
       midSigPoint = null;
     }
 
-    // =======================================================================
-    // PREVIEW (A4, ครบทุกข้อ, ไม่มีตัวเลขหน้าหัวข้อ) -> PRINT -> DOWNLOAD
-    // =======================================================================
     function openReportPreviewFromForm() {
       const formAlert = document.getElementById('formAlert');
       formAlert.style.display = 'none';
@@ -1293,18 +1451,18 @@
       }
 
       const missing = [];
-      if (!activityName) missing.push('1. ชื่อกิจกรรม');
-      if (!siteName) missing.push('2. ชื่อแหล่งเรียนรู้');
-      if (!studyDate) missing.push('3. วันที่ในการศึกษา');
-      if (!semester || !academicYear) missing.push('4. ภาคเรียนที่ / ปีการศึกษา');
-      if (!adminGroup) missing.push('5. กลุ่มบริหารงาน');
-      if (!subjectGroup) missing.push('6. กลุ่มสาระการเรียนรู้');
-      if (!siteType) missing.push('7. ประเภทแหล่งเรียนรู้');
-      if (Number.isNaN(studentCount) || studentCount < 0) missing.push('8. จำนวนนักเรียน');
-      if (Number.isNaN(teacherCount) || teacherCount < 0) missing.push('9. จำนวนครู');
-      if (!finalImg1Src || !finalImg2Src) missing.push('10. แนบภาพประกอบ จำนวน 2 รูป');
-      if (!reporterName) missing.push('11. ชื่อผู้รายงาน');
-      if (!finalSigSrc) missing.push('12. ลายมือชื่อผู้รายงาน');
+      if (!activityName) missing.push('ชื่อกิจกรรม');
+      if (!siteName) missing.push('ชื่อแหล่งเรียนรู้');
+      if (!studyDate) missing.push('วันที่ในการศึกษา');
+      if (!semester || !academicYear) missing.push('ภาคเรียนที่ / ปีการศึกษา');
+      if (!adminGroup) missing.push('กลุ่มบริหารงาน');
+      if (!subjectGroup) missing.push('กลุ่มสาระการเรียนรู้');
+      if (!siteType) missing.push('ประเภทแหล่งเรียนรู้');
+      if (Number.isNaN(studentCount) || studentCount < 0) missing.push('จำนวนนักเรียน');
+      if (Number.isNaN(teacherCount) || teacherCount < 0) missing.push('จำนวนครู');
+      if (!finalImg1Src || !finalImg2Src) missing.push('แนบภาพประกอบ จำนวน 2 รูป');
+      if (!reporterName) missing.push('ชื่อผู้รายงาน');
+      if (!finalSigSrc) missing.push('ลายมือชื่อผู้รายงาน');
 
       if (missing.length > 0) {
         formAlert.textContent = 'กรุณากรอกข้อมูลให้ครบถ้วน: ' + missing.join(', ');
@@ -1392,8 +1550,9 @@
       document.getElementById('pvAdminGroup').textContent = d.admin_group || '-';
       document.getElementById('pvSubjectGroup').textContent = d.subject_group || '-';
       document.getElementById('pvSiteType').textContent = d.site_type || '-';
-      document.getElementById('pvPeopleCounts').textContent =
-        `นักเรียน ${stu.toLocaleString()} คน / ครู ${tch.toLocaleString()} คน (รวม ${(stu + tch).toLocaleString()} คน)`;
+      document.getElementById('pvStudentCount').textContent = `${stu.toLocaleString()} คน`;
+      document.getElementById('pvTeacherCount').textContent = `${tch.toLocaleString()} คน`;
+      document.getElementById('pvTotalPeople').textContent = `${(stu + tch).toLocaleString()} คน`;
       document.getElementById('pvImg1').src = d.img1_display || '';
       document.getElementById('pvImg2').src = d.img2_display || '';
       document.getElementById('pvSignature').src = d.sig_display || '';
@@ -1541,7 +1700,7 @@
         return `
           <tr>
             <td class="text-center">${i + 1}</td>
-            <td class="fw-medium">${escapeHtml(row.site_name)}</td>
+            <td class="fw-semibold">${escapeHtml(row.site_name)}</td>
             <td class="text-end">${people.toLocaleString()}</td>
             <td class="text-end">${count.toLocaleString()}</td>
           </tr>
@@ -1549,7 +1708,7 @@
       }).join('');
 
       const totalHtml = `
-        <tr class="table-secondary fw-bold">
+        <tr class="table-success fw-bold">
           <td colspan="2" class="text-end">รวมทั้งหมด</td>
           <td class="text-end">${sumPeople.toLocaleString()}</td>
           <td class="text-end">${sumCount.toLocaleString()}</td>
