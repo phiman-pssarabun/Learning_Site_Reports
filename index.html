@@ -307,7 +307,7 @@
       background-color: #f8fafc;
     }
 
-    /* ---------------- OFFICIAL A4 REPORT ---------------- */
+    /* ---------------- OFFICIAL A4 REPORT (หัวข้อ 18px, เนื้อหา 16px, รูป 2 คอลัมน์, ลายเซ็นชิดพอดี) ---------------- */
     #previewModal .modal-dialog { max-width: 860px; }
 
     .a4-sheet,
@@ -328,22 +328,22 @@
       min-height: 297mm;
       margin: 0 auto;
       padding: 14mm 18mm;
-      line-height: 1.55;
-      font-size: 16px;
+      line-height: 1.5;
+      font-size: 16px !important;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
+      justify-content: flex-start;
     }
 
     .a4-header {
       text-align: center;
-      padding-bottom: 6px;
-      margin-bottom: 8px;
+      padding-bottom: 4px;
+      margin-bottom: 6px;
     }
 
     .a4-logo {
-      width: 68px;
-      height: 68px;
+      width: 66px;
+      height: 66px;
       object-fit: contain;
       display: block;
       margin: 0 auto 6px;
@@ -364,28 +364,28 @@
     .a4-section-heading {
       font-size: 18px !important;
       font-weight: 700 !important;
-      margin-top: 12px;
-      margin-bottom: 8px;
+      margin-top: 10px;
+      margin-bottom: 6px;
     }
 
     .a4-info-list {
       display: flex;
       flex-direction: column;
-      gap: 5px;
-      font-size: 16px;
+      gap: 4px;
+      font-size: 16px !important;
     }
 
     .a4-info-row {
-      font-size: 16px;
-      line-height: 1.55;
+      font-size: 16px !important;
+      line-height: 1.5;
     }
 
     .a4-photos-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 14px;
-      margin-top: 8px;
-      margin-bottom: 12px;
+      margin-top: 6px;
+      margin-bottom: 8px;
     }
 
     .a4-photo-card {
@@ -395,19 +395,13 @@
       background-color: #ffffff;
       text-align: center;
       display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .a4-photo-label {
-      font-size: 16px !important;
-      font-weight: 700 !important;
-      margin-bottom: 6px;
+      align-items: center;
+      justify-content: center;
     }
 
     .a4-photo-img {
       width: 100%;
-      height: 185px;
+      height: 180px;
       object-fit: contain;
       display: block;
       margin: 0 auto;
@@ -416,29 +410,29 @@
     .a4-footer-sign {
       display: flex;
       justify-content: flex-end;
-      margin-top: 10px;
-      padding-top: 4px;
+      margin-top: 12px;
+      padding-top: 2px;
     }
 
     .a4-sign-box {
       width: 280px;
       text-align: center;
-      font-size: 16px;
+      font-size: 16px !important;
       line-height: 1.45;
     }
 
     .a4-sign-line {
-      font-size: 16px;
+      font-size: 16px !important;
       font-weight: 600;
       margin: 2px 0;
     }
 
     .a4-sig-img {
-      height: 54px;
+      height: 52px;
       max-width: 210px;
       object-fit: contain;
       display: block;
-      margin: 4px auto;
+      margin: 2px auto 4px;
     }
 
     .inline-status {
@@ -895,7 +889,7 @@
     </nav>
   </section>
 
-  <!-- 3. โมเดลดูรายงาน (A4, รูป 2 คอลัมน์, เว้นวรรค + : หลังหัวข้อ, ลงชื่อ 4 บรรทัด, บันทึกรายงานสร้าง PDF ทันที) -->
+  <!-- 3. โมเดลดูรายงาน (A4, รูป 2 คอลัมน์ไม่มีคำกำกับ, หัวข้อ 18, เนื้อหา 16, ลายเซ็นชิดพอดี + ชื่อผู้ใช้) -->
   <div class="modal fade" id="previewModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-scrollable">
       <div class="modal-content rounded-4">
@@ -907,43 +901,38 @@
         <div class="modal-body bg-light py-3">
           <div id="previewSaveStatus" class="alert alert-info d-none small mb-3"></div>
           <div id="printableArea" class="a4-sheet">
-            <div>
-              <div class="a4-header">
-                <img id="previewSchoolLogo" src="" alt="โลโก้โรงเรียนพิมานพิทยาสรรค์" class="a4-logo" />
-                <div class="a4-title">รายงานแหล่งเรียนรู้และภูมิปัญญาท้องถิ่น</div>
-                <div class="a4-subtitle">กลุ่มบริหารวิชาการ</div>
-              </div>
+            <div class="a4-header">
+              <img id="previewSchoolLogo" src="" alt="โลโก้โรงเรียนพิมานพิทยาสรรค์" class="a4-logo" />
+              <div class="a4-title">รายงานแหล่งเรียนรู้และภูมิปัญญาท้องถิ่น</div>
+              <div class="a4-subtitle">กลุ่มบริหารวิชาการ</div>
+            </div>
 
-              <div class="a4-section-heading">ข้อมูลรายงาน</div>
-              <div class="a4-info-list">
-                <div class="a4-info-row"><strong>ชื่อกิจกรรม :</strong> <span id="pvActivityName"></span></div>
-                <div class="a4-info-row"><strong>ชื่อแหล่งเรียนรู้ :</strong> <span id="pvSiteName"></span></div>
-                <div class="a4-info-row"><strong>วันที่ในการศึกษา :</strong> <span id="pvStudyDate"></span></div>
-                <div class="a4-info-row"><strong>ภาคเรียนที่ / ปีการศึกษา :</strong> <span id="pvTermYear"></span></div>
-                <div class="a4-info-row"><strong>กลุ่มบริหารงาน :</strong> <span id="pvAdminGroup"></span></div>
-                <div class="a4-info-row"><strong>กลุ่มสาระการเรียนรู้ :</strong> <span id="pvSubjectGroup"></span></div>
-                <div class="a4-info-row"><strong>ประเภทแหล่งเรียนรู้ :</strong> <span id="pvSiteType"></span></div>
-                <div class="a4-info-row"><strong>จำนวนนักเรียน :</strong> <span id="pvStudentCount"></span></div>
-                <div class="a4-info-row"><strong>จำนวนครู :</strong> <span id="pvTeacherCount"></span></div>
-                <div class="a4-info-row"><strong>จำนวนผู้เข้าร่วมรวม :</strong> <span id="pvTotalPeople"></span></div>
-              </div>
+            <div class="a4-section-heading">ข้อมูลรายงาน</div>
+            <div class="a4-info-list">
+              <div class="a4-info-row"><strong>ชื่อกิจกรรม :</strong> <span id="pvActivityName"></span></div>
+              <div class="a4-info-row"><strong>ชื่อแหล่งเรียนรู้ :</strong> <span id="pvSiteName"></span></div>
+              <div class="a4-info-row"><strong>วันที่ในการศึกษา :</strong> <span id="pvStudyDate"></span></div>
+              <div class="a4-info-row"><strong>ภาคเรียนที่ / ปีการศึกษา :</strong> <span id="pvTermYear"></span></div>
+              <div class="a4-info-row"><strong>กลุ่มบริหารงาน :</strong> <span id="pvAdminGroup"></span></div>
+              <div class="a4-info-row"><strong>กลุ่มสาระการเรียนรู้ :</strong> <span id="pvSubjectGroup"></span></div>
+              <div class="a4-info-row"><strong>ประเภทแหล่งเรียนรู้ :</strong> <span id="pvSiteType"></span></div>
+              <div class="a4-info-row"><strong>จำนวนนักเรียน :</strong> <span id="pvStudentCount"></span></div>
+              <div class="a4-info-row"><strong>จำนวนครู :</strong> <span id="pvTeacherCount"></span></div>
+              <div class="a4-info-row"><strong>จำนวนผู้เข้าร่วมรวม :</strong> <span id="pvTotalPeople"></span></div>
+            </div>
 
-              <div class="a4-section-heading">ภาพประกอบ</div>
-              <div class="a4-photos-grid">
-                <div class="a4-photo-card">
-                  <div class="a4-photo-label">ภาพประกอบที่ 1</div>
-                  <img id="pvImg1" src="" alt="ภาพประกอบ 1" class="a4-photo-img" />
-                </div>
-                <div class="a4-photo-card">
-                  <div class="a4-photo-label">ภาพประกอบที่ 2</div>
-                  <img id="pvImg2" src="" alt="ภาพประกอบ 2" class="a4-photo-img" />
-                </div>
+            <div class="a4-section-heading">ภาพประกอบ</div>
+            <div class="a4-photos-grid">
+              <div class="a4-photo-card">
+                <img id="pvImg1" src="" alt="ภาพประกอบ 1" class="a4-photo-img" />
+              </div>
+              <div class="a4-photo-card">
+                <img id="pvImg2" src="" alt="ภาพประกอบ 2" class="a4-photo-img" />
               </div>
             </div>
 
             <div class="a4-footer-sign">
               <div class="a4-sign-box">
-                <div class="a4-sign-line">ลงชื่อ</div>
                 <img id="pvSignature" src="" alt="ลายมือชื่อผู้รายงาน" class="a4-sig-img" />
                 <div class="a4-sign-line">(<span id="pvReporterName"></span>)</div>
                 <div class="a4-sign-line">ผู้รายงาน</div>
@@ -995,7 +984,7 @@
       GAS_WEB_APP_URL: 'https://script.google.com/macros/s/AKfycbx0GL6rokZf1yZgaLyvYtxLmHBlJ85bR6YuV00sqMrKLNg6Psnbd6nyGvGklgA8b8K-/exec',
       LOGO_URL: 'https://raw.githubusercontent.com/joodami/school-assets/main/logo.png',
       LOGIN_BG_URL: 'https://raw.githubusercontent.com/phiman-pssarabun/Learning_Site_Reports/main/PC/BG.jpg',
-      SESSION_KEY: 'piman_learning_site_session_v8'
+      SESSION_KEY: 'piman_learning_site_session_v9'
     };
 
     let currentUser = null;
@@ -1022,6 +1011,19 @@
       const digits = String(p || '').replace(/\D/g, '');
       if (!digits) return '';
       return digits.startsWith('0') ? digits : '0' + digits;
+    }
+
+    function syncSummaryButtonsVisibility() {
+      const adminMode = isAdmin();
+      const navSummary = document.getElementById('navSummaryBtn');
+      const mobSummary = document.getElementById('mobNavSummaryBtn');
+      if (!adminMode) {
+        navSummary.remove();
+        mobSummary.remove();
+      } else {
+        navSummary.classList.remove('d-none');
+        mobSummary.classList.remove('d-none');
+      }
     }
 
     (function initApp() {
@@ -1056,10 +1058,9 @@
       document.getElementById('appScreen').style.display = 'block';
       document.getElementById('currentUserBadge').textContent = `${currentUser.name || currentUser.phone} (${currentUser.phone})`;
 
-      const adminMode = isAdmin();
-      document.getElementById('navSummaryBtn').classList.toggle('d-none', !adminMode);
-      document.getElementById('mobNavSummaryBtn').classList.toggle('d-none', !adminMode);
+      syncSummaryButtonsVisibility();
 
+      const adminMode = isAdmin();
       const pill = document.getElementById('rolePillBadge');
       if (adminMode) {
         pill.textContent = 'ผู้ดูแลระบบ (เห็นทั้งหมด)';
@@ -1162,14 +1163,21 @@
         viewName === 'list' ? 'btn btn-light nav-pill-btn' : 'btn btn-outline-light nav-pill-btn';
       document.getElementById('navListBtn').style.color = viewName === 'list' ? '#0369a1' : '';
 
-      document.getElementById('navSummaryBtn').className =
-        viewName === 'summary' ? 'btn btn-light nav-pill-btn' : 'btn btn-outline-light nav-pill-btn';
-      document.getElementById('navSummaryBtn').style.color = viewName === 'summary' ? '#0369a1' : '';
+      const navSummary = document.getElementById('navSummaryBtn');
+      if (navSummary) {
+        navSummary.className =
+          viewName === 'summary' ? 'btn btn-light nav-pill-btn' : 'btn btn-outline-light nav-pill-btn';
+        navSummary.style.color = viewName === 'summary' ? '#0369a1' : '';
+      }
 
       document.getElementById('mobNavListBtn').className =
         viewName === 'list' ? 'btn btn-sky' : 'btn btn-outline-sky';
-      document.getElementById('mobNavSummaryBtn').className =
-        viewName === 'summary' ? 'btn btn-sky' : 'btn btn-outline-sky';
+
+      const mobSummary = document.getElementById('mobNavSummaryBtn');
+      if (mobSummary) {
+        mobSummary.className =
+          viewName === 'summary' ? 'btn btn-sky' : 'btn btn-outline-sky';
+      }
 
       if (viewName === 'form') {
         setTimeout(() => resizeSignatureCanvas(), 60);
@@ -1383,7 +1391,7 @@
       document.getElementById('fSiteType').value = target.site_type || '';
       document.getElementById('fStudentCount').value = Number(target.student_count || 0);
       document.getElementById('fTeacherCount').value = Number(target.teacher_count || 0);
-      document.getElementById('fReporterName').value = target.reporter_name || '';
+      document.getElementById('fReporterName').value = target.reporter_name || (currentUser && currentUser.name) || '';
 
       img1Base64 = '';
       img2Base64 = '';
@@ -1545,7 +1553,8 @@
       const siteType = document.getElementById('fSiteType').value.trim();
       const studentCount = Number(document.getElementById('fStudentCount').value);
       const teacherCount = Number(document.getElementById('fTeacherCount').value);
-      const reporterName = document.getElementById('fReporterName').value.trim();
+      const reporterName = (currentUser && currentUser.name) ? currentUser.name.trim() : document.getElementById('fReporterName').value.trim();
+      document.getElementById('fReporterName').value = reporterName;
 
       const existingImg1 = document.getElementById('existingImg1Url').value.trim();
       const existingImg2 = document.getElementById('existingImg2Url').value.trim();
@@ -1650,7 +1659,7 @@
         teacher_count: r.teacher_count,
         img1_display: toDirectImageUrl(r.img1_url),
         img2_display: toDirectImageUrl(r.img2_url),
-        reporter_name: r.reporter_name,
+        reporter_name: (currentUser && !isAdmin() && currentUser.name) ? currentUser.name : (r.reporter_name || (currentUser && currentUser.name) || '-'),
         sig_display: toDirectImageUrl(r.signature_url)
       });
 
@@ -1768,6 +1777,7 @@
 
     function populateSummaryYearOptions() {
       const select = document.getElementById('summaryYearSelect');
+      if (!select) return;
       const currentVal = select.value;
       const years = [...new Set(allReports.map(r => String(r.academic_year || '').trim()).filter(Boolean))].sort().reverse();
       select.innerHTML = '<option value="ALL">ทุกปีการศึกษา</option>' +
