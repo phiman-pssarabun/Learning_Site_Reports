@@ -258,6 +258,7 @@
 
     .badge-internal { background-color: #e0f2fe; color: #0369a1; }
     .badge-external { background-color: #dbeafe; color: #1d4ed8; }
+    .badge-wisdom { background-color: #dcfce7; color: #15803d; }
 
     .mobile-cards-list { display: none; }
 
@@ -337,7 +338,7 @@
       font-weight: 500;
     }
 
-    /* ---------------- OFFICIAL A4 REPORT (เพิ่มขอบซ้ายสำหรับเข้าเล่ม + ลดขนาดฟอนต์ลงเล็กน้อย) ---------------- */
+    /* ---------------- OFFICIAL A4 REPORT ---------------- */
     #previewModal .modal-dialog { max-width: 860px; }
 
     .a4-sheet,
@@ -459,11 +460,12 @@
     }
 
     .a4-sig-img {
-      height: 48px;
-      max-width: 200px;
+      height: 54px;
+      max-width: 210px;
       object-fit: contain;
       display: block;
       margin: 2px auto 4px;
+      filter: contrast(1.45);
     }
 
     .inline-status {
@@ -539,7 +541,6 @@
         height: 140px;
       }
 
-      /* พรีวิวรายงานบนมือถือให้อ่านง่าย สวยงาม พอดีจอ */
       #previewModal .modal-dialog {
         margin: 8px;
       }
@@ -583,8 +584,8 @@
       }
 
       .a4-sig-img {
-        height: 40px;
-        max-width: 150px;
+        height: 44px;
+        max-width: 160px;
       }
     }
   </style>
@@ -683,7 +684,7 @@
 
         <div class="row g-2 mb-3">
           <div class="col-md-5">
-            <input type="text" id="searchKeyword" class="form-control" placeholder="ค้นหาชื่อกิจกรรม ชื่อแหล่งเรียนรู้ หรือกลุ่มสาระ..." oninput="renderReportsView()" />
+            <input type="text" id="searchKeyword" class="form-control" placeholder="ค้นหาชื่อกิจกรรม ชื่อแหล่งเรียนรู้/ภูมิปัญญาท้องถิ่น หรือกลุ่มสาระ..." oninput="renderReportsView()" />
           </div>
           <div class="col-md-3">
             <select id="filterYear" class="form-select" onchange="renderReportsView()">
@@ -695,6 +696,7 @@
               <option value="">ทุกประเภทแหล่งเรียนรู้</option>
               <option value="แหล่งเรียนรู้ภายใน">แหล่งเรียนรู้ภายใน</option>
               <option value="แหล่งเรียนรู้ภายนอก">แหล่งเรียนรู้ภายนอก</option>
+              <option value="ภูมิปัญญาท้องถิ่น">ภูมิปัญญาท้องถิ่น</option>
             </select>
           </div>
         </div>
@@ -748,8 +750,8 @@
           <input type="hidden" id="existingReportFileUrl" value="" />
 
           <div class="row g-3">
-            <!-- ชื่อกิจกรรม -->
-            <div class="col-md-6">
+            <!-- ชื่อกิจกรรม (แสดงเฉพาะเมื่อไม่ใช่ภูมิปัญญาท้องถิ่น) -->
+            <div class="col-md-6" id="wrapActivityName">
               <label for="fActivityName" class="form-label fw-semibold">ชื่อกิจกรรม <span class="text-danger">*</span></label>
               <input type="text" id="fActivityName" class="form-control" required />
             </div>
@@ -761,13 +763,14 @@
                 <option value="">-- เลือกประเภทแหล่งเรียนรู้ --</option>
                 <option value="แหล่งเรียนรู้ภายใน">แหล่งเรียนรู้ภายใน</option>
                 <option value="แหล่งเรียนรู้ภายนอก">แหล่งเรียนรู้ภายนอก</option>
+                <option value="ภูมิปัญญาท้องถิ่น">ภูมิปัญญาท้องถิ่น</option>
               </select>
             </div>
 
-            <!-- ชื่อแหล่งเรียนรู้ -->
-            <div class="col-md-6">
+            <!-- ชื่อแหล่งเรียนรู้ (โหมดแหล่งเรียนรู้ภายใน / ภายนอก) -->
+            <div class="col-md-6" id="wrapSiteNameSelect">
               <label for="fSiteName" class="form-label fw-semibold">ชื่อแหล่งเรียนรู้ <span class="text-danger">*</span></label>
-              <select id="fSiteName" class="form-select" onchange="handleSiteNameChange()" required>
+              <select id="fSiteName" class="form-select" onchange="handleSiteNameChange()">
                 <option value="">-- เลือกประเภทแหล่งเรียนรู้ก่อน --</option>
               </select>
               <input
@@ -778,8 +781,26 @@
               />
             </div>
 
-            <!-- วันที่ในการศึกษา (แหล่งเรียนรู้และภูมิปัญญาท้องถิ่น) -->
-            <div class="col-md-6">
+            <!-- ชื่อภูมิปัญญาท้องถิ่น (โหมดภูมิปัญญาท้องถิ่น) -->
+            <div class="col-md-6 d-none" id="wrapWisdomName">
+              <label for="fWisdomName" class="form-label fw-semibold">ชื่อภูมิปัญญาท้องถิ่น <span class="text-danger">*</span></label>
+              <input type="text" id="fWisdomName" class="form-control" placeholder="ระบุชื่อภูมิปัญญาท้องถิ่น" />
+            </div>
+
+            <!-- สาขา (โหมดภูมิปัญญาท้องถิ่น) -->
+            <div class="col-md-6 d-none" id="wrapWisdomBranch">
+              <label for="fWisdomBranch" class="form-label fw-semibold">สาขา <span class="text-danger">*</span></label>
+              <input type="text" id="fWisdomBranch" class="form-control" placeholder="ระบุสาขาภูมิปัญญาท้องถิ่น" />
+            </div>
+
+            <!-- ชั่วโมงสอน (โหมดภูมิปัญญาท้องถิ่น) -->
+            <div class="col-md-6 d-none" id="wrapTeachingHours">
+              <label for="fTeachingHours" class="form-label fw-semibold">ชั่วโมงสอน <span class="text-danger">*</span></label>
+              <input type="number" id="fTeachingHours" class="form-control" min="0" step="0.5" value="0" placeholder="ระบุจำนวนชั่วโมงสอน" />
+            </div>
+
+            <!-- วันที่ในการศึกษา (แสดงเฉพาะเมื่อไม่ใช่ภูมิปัญญาท้องถิ่น) -->
+            <div class="col-md-6" id="wrapStudyDate">
               <label for="fStudyDate" class="form-label fw-semibold">วันที่ในการศึกษา (แหล่งเรียนรู้และภูมิปัญญาท้องถิ่น) <span class="text-danger">*</span></label>
               <input type="date" id="fStudyDate" class="form-control" required />
             </div>
@@ -843,8 +864,8 @@
               <input type="number" id="fStudentCount" class="form-control" min="0" value="0" required />
             </div>
 
-            <!-- จำนวนครู -->
-            <div class="col-md-6">
+            <!-- จำนวนครู (แสดงเฉพาะเมื่อไม่ใช่ภูมิปัญญาท้องถิ่น) -->
+            <div class="col-md-6" id="wrapTeacherCount">
               <label for="fTeacherCount" class="form-label fw-semibold">จำนวนครู <span class="text-danger">*</span></label>
               <input type="number" id="fTeacherCount" class="form-control" min="0" value="0" required />
             </div>
@@ -1015,18 +1036,7 @@
             </div>
 
             <div class="a4-section-heading">ข้อมูลรายงาน</div>
-            <div class="a4-info-list">
-              <div class="a4-info-row"><strong>ชื่อกิจกรรม :</strong> <span id="pvActivityName"></span></div>
-              <div class="a4-info-row"><strong>ประเภทแหล่งเรียนรู้ :</strong> <span id="pvSiteType"></span></div>
-              <div class="a4-info-row"><strong>ชื่อแหล่งเรียนรู้ :</strong> <span id="pvSiteName"></span></div>
-              <div class="a4-info-row"><strong>วันที่ในการศึกษา (แหล่งเรียนรู้และภูมิปัญญาท้องถิ่น) :</strong> <span id="pvStudyDate"></span></div>
-              <div class="a4-info-row"><strong>ภาคเรียนที่ / ปีการศึกษา :</strong> <span id="pvTermYear"></span></div>
-              <div class="a4-info-row"><strong>กลุ่มบริหาร :</strong> <span id="pvAdminGroup"></span></div>
-              <div class="a4-info-row"><strong>กลุ่มสาระ :</strong> <span id="pvSubjectGroup"></span></div>
-              <div class="a4-info-row"><strong>จำนวนนักเรียน :</strong> <span id="pvStudentCount"></span></div>
-              <div class="a4-info-row"><strong>จำนวนครู :</strong> <span id="pvTeacherCount"></span></div>
-              <div class="a4-info-row"><strong>จำนวนผู้เข้าร่วมรวม :</strong> <span id="pvTotalPeople"></span></div>
-            </div>
+            <div id="pvInfoList" class="a4-info-list"></div>
 
             <div class="a4-section-heading">ภาพประกอบ</div>
             <div class="a4-photos-grid">
@@ -1091,7 +1101,7 @@
       GAS_WEB_APP_URL: 'https://script.google.com/macros/s/AKfycbx0GL6rokZf1yZgaLyvYtxLmHBlJ85bR6YuV00sqMrKLNg6Psnbd6nyGvGklgA8b8K-/exec',
       LOGO_URL: 'https://raw.githubusercontent.com/joodami/school-assets/main/logo.png',
       LOGIN_BG_URL: 'https://raw.githubusercontent.com/phiman-pssarabun/Learning_Site_Reports/main/PC/BG.jpg',
-      SESSION_KEY: 'piman_learning_site_session_v13'
+      SESSION_KEY: 'piman_learning_site_session_v14'
     };
 
     const SITE_OPTIONS = {
@@ -1153,6 +1163,10 @@
       return currentUser && String(currentUser.role || '').toLowerCase() === 'admin';
     }
 
+    function isWisdomType(type) {
+      return String(type || '').trim() === 'ภูมิปัญญาท้องถิ่น';
+    }
+
     function normalizePhoneClient(p) {
       const digits = String(p || '').replace(/\D/g, '');
       if (!digits) return '';
@@ -1175,8 +1189,32 @@
       }
     }
 
+    function toggleFormFieldsBySiteType(siteType) {
+      const wisdomMode = isWisdomType(siteType);
+
+      document.getElementById('wrapActivityName').classList.toggle('d-none', wisdomMode);
+      document.getElementById('wrapSiteNameSelect').classList.toggle('d-none', wisdomMode);
+      document.getElementById('wrapStudyDate').classList.toggle('d-none', wisdomMode);
+      document.getElementById('wrapTeacherCount').classList.toggle('d-none', wisdomMode);
+
+      document.getElementById('wrapWisdomName').classList.toggle('d-none', !wisdomMode);
+      document.getElementById('wrapWisdomBranch').classList.toggle('d-none', !wisdomMode);
+      document.getElementById('wrapTeachingHours').classList.toggle('d-none', !wisdomMode);
+
+      if (wisdomMode) {
+        document.getElementById('fSiteNameOther').value = '';
+        document.getElementById('fSiteNameOther').classList.add('d-none');
+      } else {
+        document.getElementById('fWisdomName').value = '';
+        document.getElementById('fWisdomBranch').value = '';
+        document.getElementById('fTeachingHours').value = '0';
+      }
+    }
+
     function handleSiteTypeChange(selectedSiteValue = '', customOtherValue = '') {
       const siteType = document.getElementById('fSiteType').value;
+      toggleFormFieldsBySiteType(siteType);
+
       const siteSelect = document.getElementById('fSiteName');
       const otherInput = document.getElementById('fSiteNameOther');
 
@@ -1446,7 +1484,22 @@
 
     function getTypeBadgeClass(type) {
       if (type === 'แหล่งเรียนรู้ภายใน') return 'badge-type badge-internal';
+      if (type === 'ภูมิปัญญาท้องถิ่น') return 'badge-type badge-wisdom';
       return 'badge-type badge-external';
+    }
+
+    function getDisplayActivityCol(r) {
+      if (isWisdomType(r.site_type)) {
+        return r.activity_name || r.wisdom_branch || 'สอนภูมิปัญญาท้องถิ่น';
+      }
+      return r.activity_name || '-';
+    }
+
+    function getDisplaySiteCol(r) {
+      if (isWisdomType(r.site_type)) {
+        return r.wisdom_name || r.site_name || '-';
+      }
+      return r.site_name || '-';
     }
 
     function getFilteredReports() {
@@ -1457,7 +1510,7 @@
       return allReports.filter(item => {
         const matchYear = !yr || String(item.academic_year || '').trim() === yr;
         const matchType = !stType || String(item.site_type || '').trim() === stType;
-        const blob = `${item.activity_name} ${item.site_name} ${item.subject_group} ${item.admin_group} ${item.reporter_name}`.toLowerCase();
+        const blob = `${item.activity_name} ${item.site_name} ${item.wisdom_name} ${item.wisdom_branch} ${item.subject_group} ${item.admin_group} ${item.reporter_name}`.toLowerCase();
         const matchKw = !kw || blob.includes(kw);
         return matchYear && matchType && matchKw;
       });
@@ -1492,8 +1545,8 @@
       tbody.innerHTML = filtered.map((r, idx) => `
         <tr>
           <td class="text-center fw-bold">${idx + 1}</td>
-          <td class="text-start fw-semibold">${escapeHtml(r.activity_name)}</td>
-          <td class="text-start">${escapeHtml(r.site_name)}</td>
+          <td class="text-start fw-semibold">${escapeHtml(getDisplayActivityCol(r))}</td>
+          <td class="text-start">${escapeHtml(getDisplaySiteCol(r))}</td>
           <td class="text-center">${escapeHtml(formatThaiDate(r.study_date))}</td>
           <td class="text-center">${escapeHtml(r.subject_group)}</td>
           <td class="text-center"><span class="${getTypeBadgeClass(r.site_type)}">${escapeHtml(r.site_type)}</span></td>
@@ -1502,7 +1555,7 @@
             <button type="button" class="btn btn-sm btn-warning rounded-2 fw-semibold me-1" onclick="openFormForEdit('${escapeJs(r.report_id)}')">
               แก้ไข
             </button>
-            <button type="button" class="btn btn-sm btn-outline-danger rounded-2 fw-semibold" onclick="openDeleteModal('${escapeJs(r.report_id)}', '${escapeJs(r.activity_name)}')">
+            <button type="button" class="btn btn-sm btn-outline-danger rounded-2 fw-semibold" onclick="openDeleteModal('${escapeJs(r.report_id)}', '${escapeJs(getDisplayActivityCol(r))}')">
               ลบ
             </button>
           </td>
@@ -1514,13 +1567,13 @@
           <div class="d-flex align-items-start justify-content-between gap-2 mb-2">
             <div>
               <span class="badge mb-1" style="background:#e0f2fe; color:#0369a1;">ลำดับที่ ${idx + 1}</span>
-              <div class="fw-bold" style="font-size:1rem; color:#0c4a6e; line-height:1.35;">${escapeHtml(r.activity_name)}</div>
+              <div class="fw-bold" style="font-size:1rem; color:#0c4a6e; line-height:1.35;">${escapeHtml(getDisplayActivityCol(r))}</div>
             </div>
             <span class="${getTypeBadgeClass(r.site_type)}">${escapeHtml(r.site_type)}</span>
           </div>
           <div class="mobile-meta-row">
-            <span class="text-muted text-nowrap">แหล่งเรียนรู้</span>
-            <span class="fw-semibold text-end">${escapeHtml(r.site_name)}</span>
+            <span class="text-muted text-nowrap">${isWisdomType(r.site_type) ? 'ภูมิปัญญาท้องถิ่น' : 'แหล่งเรียนรู้'}</span>
+            <span class="fw-semibold text-end">${escapeHtml(getDisplaySiteCol(r))}</span>
           </div>
           <div class="mobile-meta-row">
             <span class="text-muted text-nowrap">วันที่ศึกษา</span>
@@ -1541,7 +1594,7 @@
             <button type="button" class="btn btn-warning btn-sm rounded-3 px-3 py-2 fw-semibold" onclick="openFormForEdit('${escapeJs(r.report_id)}')">
               แก้ไข
             </button>
-            <button type="button" class="btn btn-outline-danger btn-sm rounded-3 px-3 py-2 fw-semibold" onclick="openDeleteModal('${escapeJs(r.report_id)}', '${escapeJs(r.activity_name)}')">
+            <button type="button" class="btn btn-outline-danger btn-sm rounded-3 px-3 py-2 fw-semibold" onclick="openDeleteModal('${escapeJs(r.report_id)}', '${escapeJs(getDisplayActivityCol(r))}')">
               ลบ
             </button>
           </div>
@@ -1583,7 +1636,7 @@
         return;
       }
 
-      document.getElementById('formHeading').textContent = `แก้ไขรายงาน: ${target.activity_name || reportId}`;
+      document.getElementById('formHeading').textContent = `แก้ไขรายงาน: ${getDisplayActivityCol(target)}`;
       document.getElementById('formAlert').style.display = 'none';
 
       document.getElementById('editReportId').value = target.report_id;
@@ -1591,7 +1644,15 @@
       document.getElementById('fSiteType').value = target.site_type || '';
       handleSiteTypeChange(target.site_type || '', target.site_name || '');
 
-      document.getElementById('fStudyDate').value = formatInputDate(target.study_date);
+      if (isWisdomType(target.site_type)) {
+        document.getElementById('fWisdomName').value = target.wisdom_name || target.site_name || '';
+        document.getElementById('fWisdomBranch').value = target.wisdom_branch || '';
+        document.getElementById('fTeachingHours').value = Number(target.teaching_hours || 0);
+      } else {
+        document.getElementById('fStudyDate').value = formatInputDate(target.study_date);
+        document.getElementById('fTeacherCount').value = Number(target.teacher_count || 0);
+      }
+
       document.getElementById('fSemester').value = target.semester || '';
       document.getElementById('fAcademicYear').value = target.academic_year || '';
       document.getElementById('fAdminGroup').value = target.admin_group || '';
@@ -1613,7 +1674,6 @@
       }
 
       document.getElementById('fStudentCount').value = Number(target.student_count || 0);
-      document.getElementById('fTeacherCount').value = Number(target.teacher_count || 0);
       document.getElementById('fReporterName').value = target.reporter_name || (currentUser && currentUser.name) || '';
 
       img1Base64 = '';
@@ -1660,7 +1720,7 @@
 
       resizeSignatureCanvas = function () {
         const width = Math.max(canvas.parentElement ? canvas.parentElement.clientWidth : canvas.clientWidth, 120);
-        const dpr = window.devicePixelRatio || 1;
+        const dpr = Math.max(window.devicePixelRatio || 1, 2);
         const prevData = hasDrawnSig ? canvas.toDataURL('image/png') : null;
 
         canvas.width = Math.round(width * dpr);
@@ -1668,7 +1728,7 @@
         canvas.style.height = cssHeight + 'px';
 
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        ctx.lineWidth = 2.7;
+        ctx.lineWidth = 4.2;
         ctx.lineCap = 'round';
         ctx.lineJoin = 'round';
         ctx.strokeStyle = '#000000';
@@ -1701,7 +1761,7 @@
         midSigPoint = pt;
 
         ctx.beginPath();
-        ctx.arc(pt.x, pt.y, 1.35, 0, Math.PI * 2);
+        ctx.arc(pt.x, pt.y, 2.1, 0, Math.PI * 2);
         ctx.fillStyle = '#000000';
         ctx.fill();
       }
@@ -1748,7 +1808,7 @@
     function clearSignaturePad() {
       const canvas = document.getElementById('sigCanvas');
       const ctx = canvas.getContext('2d');
-      const dpr = window.devicePixelRatio || 1;
+      const dpr = Math.max(window.devicePixelRatio || 1, 2);
       ctx.save();
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -1781,16 +1841,22 @@
       document.getElementById('previewSaveStatus').classList.add('d-none');
 
       const editId = document.getElementById('editReportId').value.trim();
-      const activityName = document.getElementById('fActivityName').value.trim();
       const siteType = document.getElementById('fSiteType').value.trim();
-      const siteName = getResolvedSiteName();
-      const studyDate = document.getElementById('fStudyDate').value.trim();
+      const wisdomMode = isWisdomType(siteType);
+
+      const activityName = wisdomMode ? '' : document.getElementById('fActivityName').value.trim();
+      const siteName = wisdomMode ? '' : getResolvedSiteName();
+      const wisdomName = wisdomMode ? document.getElementById('fWisdomName').value.trim() : '';
+      const wisdomBranch = wisdomMode ? document.getElementById('fWisdomBranch').value.trim() : '';
+      const teachingHours = wisdomMode ? Number(document.getElementById('fTeachingHours').value) : 0;
+      const studyDate = wisdomMode ? '' : document.getElementById('fStudyDate').value.trim();
+
       const semester = document.getElementById('fSemester').value.trim();
       const academicYear = document.getElementById('fAcademicYear').value.trim();
       const adminGroup = document.getElementById('fAdminGroup').value.trim();
       const subjectGroup = getResolvedSubjectGroup();
       const studentCount = Number(document.getElementById('fStudentCount').value);
-      const teacherCount = Number(document.getElementById('fTeacherCount').value);
+      const teacherCount = wisdomMode ? 0 : Number(document.getElementById('fTeacherCount').value);
       const reporterName = (currentUser && currentUser.name) ? currentUser.name.trim() : document.getElementById('fReporterName').value.trim();
       document.getElementById('fReporterName').value = reporterName;
 
@@ -1810,16 +1876,24 @@
       }
 
       const missing = [];
-      if (!activityName) missing.push('ชื่อกิจกรรม');
-      if (!siteType) missing.push('ประเภทแหล่งเรียนรู้');
-      if (!siteName) missing.push('ชื่อแหล่งเรียนรู้');
-      if (!studyDate) missing.push('วันที่ในการศึกษา');
+      if (!siteType) {
+        missing.push('ประเภทแหล่งเรียนรู้');
+      } else if (wisdomMode) {
+        if (!wisdomName) missing.push('ชื่อภูมิปัญญาท้องถิ่น');
+        if (!wisdomBranch) missing.push('สาขา');
+        if (Number.isNaN(teachingHours) || teachingHours < 0) missing.push('ชั่วโมงสอน');
+      } else {
+        if (!activityName) missing.push('ชื่อกิจกรรม');
+        if (!siteName) missing.push('ชื่อแหล่งเรียนรู้');
+        if (!studyDate) missing.push('วันที่ในการศึกษา');
+        if (Number.isNaN(teacherCount) || teacherCount < 0) missing.push('จำนวนครู');
+      }
+
       if (!semester) missing.push('ภาคเรียนที่');
       if (!academicYear) missing.push('ปีการศึกษา');
       if (!adminGroup) missing.push('กลุ่มบริหาร');
       if (!subjectGroup) missing.push('กลุ่มสาระ');
       if (Number.isNaN(studentCount) || studentCount < 0) missing.push('จำนวนนักเรียน');
-      if (Number.isNaN(teacherCount) || teacherCount < 0) missing.push('จำนวนครู');
       if (!finalImg1Src || !finalImg2Src) missing.push('แนบภาพประกอบ 2 รูป');
       if (!reporterName) missing.push('ชื่อผู้รายงาน');
       if (!finalSigSrc) missing.push('ลายมือชื่อผู้รายงาน');
@@ -1835,8 +1909,11 @@
         action: editId ? 'updateReport' : 'createReport',
         actor_phone: currentUser ? currentUser.phone : '',
         report_id: editId || undefined,
-        activity_name: activityName,
-        site_name: siteName,
+        activity_name: wisdomMode ? `ภูมิปัญญาท้องถิ่น: ${wisdomName} (${wisdomBranch})` : activityName,
+        site_name: wisdomMode ? wisdomName : siteName,
+        wisdom_name: wisdomMode ? wisdomName : '',
+        wisdom_branch: wisdomMode ? wisdomBranch : '',
+        teaching_hours: wisdomMode ? teachingHours : 0,
         study_date: studyDate,
         semester: semester,
         academic_year: academicYear,
@@ -1859,14 +1936,17 @@
       document.getElementById('btnSaveReportDirect').classList.remove('d-none');
 
       renderOfficialPreview({
+        site_type: siteType,
         activity_name: activityName,
         site_name: siteName,
+        wisdom_name: wisdomName,
+        wisdom_branch: wisdomBranch,
+        teaching_hours: teachingHours,
         study_date: studyDate,
         semester,
         academic_year: academicYear,
         admin_group: adminGroup,
         subject_group: subjectGroup,
-        site_type: siteType,
         student_count: studentCount,
         teacher_count: teacherCount,
         img1_display: finalImg1Src,
@@ -1886,14 +1966,17 @@
       document.getElementById('btnSaveReportDirect').classList.add('d-none');
 
       renderOfficialPreview({
+        site_type: r.site_type,
         activity_name: r.activity_name,
         site_name: r.site_name,
+        wisdom_name: r.wisdom_name || r.site_name,
+        wisdom_branch: r.wisdom_branch || '-',
+        teaching_hours: r.teaching_hours || 0,
         study_date: r.study_date,
         semester: r.semester,
         academic_year: r.academic_year,
         admin_group: r.admin_group,
         subject_group: r.subject_group,
-        site_type: r.site_type,
         student_count: r.student_count,
         teacher_count: r.teacher_count,
         img1_display: toDirectImageUrl(r.img1_url),
@@ -1908,16 +1991,36 @@
     function renderOfficialPreview(d) {
       const stu = Number(d.student_count || 0);
       const tch = Number(d.teacher_count || 0);
-      document.getElementById('pvActivityName').textContent = d.activity_name || '-';
-      document.getElementById('pvSiteType').textContent = d.site_type || '-';
-      document.getElementById('pvSiteName').textContent = d.site_name || '-';
-      document.getElementById('pvStudyDate').textContent = formatThaiDate(d.study_date);
-      document.getElementById('pvTermYear').textContent = `${d.semester || '-'} ปีการศึกษา ${d.academic_year || '-'}`;
-      document.getElementById('pvAdminGroup').textContent = d.admin_group || '-';
-      document.getElementById('pvSubjectGroup').textContent = d.subject_group || '-';
-      document.getElementById('pvStudentCount').textContent = `${stu.toLocaleString()} คน`;
-      document.getElementById('pvTeacherCount').textContent = `${tch.toLocaleString()} คน`;
-      document.getElementById('pvTotalPeople').textContent = `${(stu + tch).toLocaleString()} คน`;
+      const hrs = Number(d.teaching_hours || 0);
+      const listEl = document.getElementById('pvInfoList');
+
+      if (isWisdomType(d.site_type)) {
+        listEl.innerHTML = `
+          <div class="a4-info-row"><strong>ประเภทแหล่งเรียนรู้ :</strong> ${escapeHtml(d.site_type || '-')}</div>
+          <div class="a4-info-row"><strong>ชื่อภูมิปัญญาท้องถิ่น :</strong> ${escapeHtml(d.wisdom_name || d.site_name || '-')}</div>
+          <div class="a4-info-row"><strong>สาขา :</strong> ${escapeHtml(d.wisdom_branch || '-')}</div>
+          <div class="a4-info-row"><strong>ชั่วโมงสอน :</strong> ${hrs.toLocaleString()} ชั่วโมง</div>
+          <div class="a4-info-row"><strong>ภาคเรียนที่ :</strong> ${escapeHtml(d.semester || '-')}</div>
+          <div class="a4-info-row"><strong>ปีการศึกษา :</strong> ${escapeHtml(d.academic_year || '-')}</div>
+          <div class="a4-info-row"><strong>กลุ่มบริหาร :</strong> ${escapeHtml(d.admin_group || '-')}</div>
+          <div class="a4-info-row"><strong>กลุ่มสาระ :</strong> ${escapeHtml(d.subject_group || '-')}</div>
+          <div class="a4-info-row"><strong>จำนวนนักเรียน :</strong> ${stu.toLocaleString()} คน</div>
+        `;
+      } else {
+        listEl.innerHTML = `
+          <div class="a4-info-row"><strong>ชื่อกิจกรรม :</strong> ${escapeHtml(d.activity_name || '-')}</div>
+          <div class="a4-info-row"><strong>ประเภทแหล่งเรียนรู้ :</strong> ${escapeHtml(d.site_type || '-')}</div>
+          <div class="a4-info-row"><strong>ชื่อแหล่งเรียนรู้ :</strong> ${escapeHtml(d.site_name || '-')}</div>
+          <div class="a4-info-row"><strong>วันที่ในการศึกษา (แหล่งเรียนรู้และภูมิปัญญาท้องถิ่น) :</strong> ${escapeHtml(formatThaiDate(d.study_date))}</div>
+          <div class="a4-info-row"><strong>ภาคเรียนที่ / ปีการศึกษา :</strong> ${escapeHtml(d.semester || '-')} ปีการศึกษา ${escapeHtml(d.academic_year || '-')}</div>
+          <div class="a4-info-row"><strong>กลุ่มบริหาร :</strong> ${escapeHtml(d.admin_group || '-')}</div>
+          <div class="a4-info-row"><strong>กลุ่มสาระ :</strong> ${escapeHtml(d.subject_group || '-')}</div>
+          <div class="a4-info-row"><strong>จำนวนนักเรียน :</strong> ${stu.toLocaleString()} คน</div>
+          <div class="a4-info-row"><strong>จำนวนครู :</strong> ${tch.toLocaleString()} คน</div>
+          <div class="a4-info-row"><strong>จำนวนผู้เข้าร่วมรวม :</strong> ${(stu + tch).toLocaleString()} คน</div>
+        `;
+      }
+
       document.getElementById('pvImg1').src = d.img1_display || '';
       document.getElementById('pvImg2').src = d.img2_display || '';
       document.getElementById('pvSignature').src = d.sig_display || '';
@@ -1926,14 +2029,13 @@
 
     function buildPdfWorker() {
       const element = document.getElementById('printableArea');
-      const fileBaseName = draftPayload && draftPayload.activity_name
-        ? `รายงาน_${draftPayload.activity_name.replace(/[^\u0E00-\u0E7Fa-zA-Z0-9_-]/g, '_')}`
-        : 'รายงานแหล่งเรียนรู้และภูมิปัญญาท้องถิ่น_A4';
+      const rawName = (draftPayload && (draftPayload.wisdom_name || draftPayload.activity_name)) || 'รายงานแหล่งเรียนรู้และภูมิปัญญาท้องถิ่น_A4';
+      const fileBaseName = `รายงาน_${String(rawName).replace(/[^\u0E00-\u0E7Fa-zA-Z0-9_-]/g, '_')}`;
 
       return html2pdf().set({
         margin: 5,
         filename: `${fileBaseName}.pdf`,
-        image: { type: 'jpeg', quality: 0.96 },
+        image: { type: 'jpeg', quality: 0.98 },
         html2canvas: { scale: 2, useCORS: true, allowTaint: true, scrollY: 0 },
         jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
       }).from(element);
