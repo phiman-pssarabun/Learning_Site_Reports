@@ -872,8 +872,8 @@
               />
             </div>
 
-            <!-- จำนวนนักเรียน -->
-            <div class="col-md-6">
+            <!-- จำนวนนักเรียน (ซ่อนเมื่อเลือกภูมิปัญญาท้องถิ่น) -->
+            <div class="col-md-6" id="wrapStudentCount">
               <label for="fStudentCount" class="form-label fw-semibold">จำนวนนักเรียน <span class="text-danger">*</span></label>
               <input type="number" id="fStudentCount" class="form-control" min="0" value="0" required />
             </div>
@@ -1133,7 +1133,7 @@
       GAS_WEB_APP_URL: 'https://script.google.com/macros/s/AKfycbx0GL6rokZf1yZgaLyvYtxLmHBlJ85bR6YuV00sqMrKLNg6Psnbd6nyGvGklgA8b8K-/exec',
       LOGO_URL: 'https://raw.githubusercontent.com/joodami/school-assets/main/logo.png',
       LOGIN_BG_URL: 'https://raw.githubusercontent.com/phiman-pssarabun/Learning_Site_Reports/main/PC/BG.jpg',
-      SESSION_KEY: 'piman_learning_site_session_v16'
+      SESSION_KEY: 'piman_learning_site_session_v17'
     };
 
     const SITE_OPTIONS = {
@@ -1229,6 +1229,7 @@
       document.getElementById('wrapActivityName').classList.toggle('d-none', wisdomMode);
       document.getElementById('wrapSiteNameSelect').classList.toggle('d-none', wisdomMode);
       document.getElementById('wrapStudyDate').classList.toggle('d-none', wisdomMode);
+      document.getElementById('wrapStudentCount').classList.toggle('d-none', wisdomMode);
       document.getElementById('wrapTeacherCount').classList.toggle('d-none', wisdomMode);
 
       document.getElementById('wrapWisdomName').classList.toggle('d-none', !wisdomMode);
@@ -1238,6 +1239,8 @@
       if (wisdomMode) {
         document.getElementById('fSiteNameOther').value = '';
         document.getElementById('fSiteNameOther').classList.add('d-none');
+        document.getElementById('fStudentCount').value = '0';
+        document.getElementById('fTeacherCount').value = '0';
       } else {
         document.getElementById('fWisdomName').value = '';
         document.getElementById('fWisdomBranch').value = '';
@@ -1686,6 +1689,7 @@
         document.getElementById('fTeachingHours').value = Number(target.teaching_hours || 0);
       } else {
         document.getElementById('fStudyDate').value = formatInputDate(target.study_date);
+        document.getElementById('fStudentCount').value = Number(target.student_count || 0);
         document.getElementById('fTeacherCount').value = Number(target.teacher_count || 0);
       }
 
@@ -1709,7 +1713,6 @@
         subjOtherInput.classList.add('d-none');
       }
 
-      document.getElementById('fStudentCount').value = Number(target.student_count || 0);
       document.getElementById('fReporterName').value = target.reporter_name || (currentUser && currentUser.name) || '';
 
       img1Base64 = '';
@@ -1891,7 +1894,7 @@
       const academicYear = document.getElementById('fAcademicYear').value.trim();
       const adminGroup = document.getElementById('fAdminGroup').value.trim();
       const subjectGroup = getResolvedSubjectGroup();
-      const studentCount = Number(document.getElementById('fStudentCount').value);
+      const studentCount = wisdomMode ? 0 : Number(document.getElementById('fStudentCount').value);
       const teacherCount = wisdomMode ? 0 : Number(document.getElementById('fTeacherCount').value);
       const reporterName = (currentUser && currentUser.name) ? currentUser.name.trim() : document.getElementById('fReporterName').value.trim();
       document.getElementById('fReporterName').value = reporterName;
@@ -1922,6 +1925,7 @@
         if (!activityName) missing.push('ชื่อกิจกรรม');
         if (!siteName) missing.push('ชื่อแหล่งเรียนรู้');
         if (!studyDate) missing.push('วันที่ในการศึกษา');
+        if (Number.isNaN(studentCount) || studentCount < 0) missing.push('จำนวนนักเรียน');
         if (Number.isNaN(teacherCount) || teacherCount < 0) missing.push('จำนวนครู');
       }
 
@@ -1929,7 +1933,6 @@
       if (!academicYear) missing.push('ปีการศึกษา');
       if (!adminGroup) missing.push('กลุ่มบริหาร');
       if (!subjectGroup) missing.push('กลุ่มสาระ');
-      if (Number.isNaN(studentCount) || studentCount < 0) missing.push('จำนวนนักเรียน');
       if (!finalImg1Src || !finalImg2Src) missing.push('แนบภาพประกอบ 2 รูป');
       if (!reporterName) missing.push('ชื่อผู้รายงาน');
       if (!finalSigSrc) missing.push('ลายมือชื่อผู้รายงาน');
@@ -2040,7 +2043,6 @@
           <div class="a4-info-row"><strong>ปีการศึกษา :</strong> ${escapeHtml(d.academic_year || '-')}</div>
           <div class="a4-info-row"><strong>กลุ่มบริหาร :</strong> ${escapeHtml(d.admin_group || '-')}</div>
           <div class="a4-info-row"><strong>กลุ่มสาระ :</strong> ${escapeHtml(d.subject_group || '-')}</div>
-          <div class="a4-info-row"><strong>จำนวนนักเรียน :</strong> ${stu.toLocaleString()} คน</div>
         `;
       } else {
         listEl.innerHTML = `
