@@ -297,26 +297,26 @@
       background-color: #ffffff;
     }
 
+    /* กรอบตัวอย่างภาพตอนกรอกข้อมูล ให้สวยงามเหมือนกรอบในหน้าพรีวิว PDF */
     .photo-preview-frame {
       width: 100%;
-      height: 190px;
-      border-radius: 14px;
-      border: 1.5px solid var(--sky-border);
-      background-color: #f8fcff;
+      height: 196px;
+      border: 1px solid #000000;
+      border-radius: 6px;
+      background-color: #ffffff;
       padding: 8px;
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.06);
     }
 
     .preview-thumb {
       width: 100%;
       height: 100%;
-      object-fit: cover;
-      border-radius: 10px;
+      object-fit: contain;
       display: block;
+      margin: 0 auto;
     }
 
     .photo-preview-frame.is-empty .preview-thumb {
@@ -329,17 +329,18 @@
 
     .photo-preview-frame.is-empty::before {
       content: 'ยังไม่ได้เลือกรูปภาพ';
-      color: var(--ink-muted);
-      font-size: 0.95rem;
+      color: #526878;
+      font-size: 16px;
       font-weight: 500;
     }
 
-    /* ---------------- OFFICIAL A4 REPORT (หัวข้อ 18px, เนื้อหา 16px, รูป 2 คอลัมน์, ลายเซ็นชิดพอดี) ---------------- */
+    /* ---------------- OFFICIAL A4 REPORT (ขนาดฟอนต์ทั้งหมด 16px) ---------------- */
     #previewModal .modal-dialog { max-width: 860px; }
 
     .a4-sheet,
     .a4-sheet * {
       font-family: 'Sarabun', sans-serif !important;
+      font-size: 16px !important;
       color: #000000 !important;
       border-top: none !important;
       border-left: none !important;
@@ -377,19 +378,19 @@
     }
 
     .a4-title {
-      font-size: 18px !important;
+      font-size: 16px !important;
       font-weight: 700 !important;
       margin: 0;
     }
 
     .a4-subtitle {
-      font-size: 18px !important;
+      font-size: 16px !important;
       font-weight: 700 !important;
       margin-top: 2px;
     }
 
     .a4-section-heading {
-      font-size: 18px !important;
+      font-size: 16px !important;
       font-weight: 700 !important;
       margin-top: 10px;
       margin-bottom: 6px;
@@ -503,7 +504,7 @@
       }
 
       .photo-preview-frame {
-        height: 165px;
+        height: 145px;
       }
 
       .a4-sheet {
@@ -664,7 +665,7 @@
       <div id="viewForm" class="surface-card d-none">
         <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 pb-3 mb-4 border-bottom">
           <div>
-            <h2 class="h5 fw-bold mb-1" id="formHeading" style="color:#0c4a6e;">เพิ่มรายงานแหล่งเรียนรู้</h2>
+            <h2 class="h5 fw-bold mb-1" id="formHeading" style="color:#0c4a6e;">เพิ่มรายงานแหล่งเรียนรู้และภูมิปัญญาท้องถิ่น</h2>
             <p class="text-muted small mb-0">กรอกข้อมูลให้ครบถ้วน แล้วกด "ดูรายงาน"</p>
           </div>
           <button type="button" class="btn btn-outline-sky rounded-3" onclick="switchView('list')">
@@ -682,13 +683,13 @@
           <input type="hidden" id="existingReportFileUrl" value="" />
 
           <div class="row g-3">
-            <!-- 1. ชื่อกิจกรรม -->
+            <!-- ชื่อกิจกรรม -->
             <div class="col-md-6">
               <label for="fActivityName" class="form-label fw-semibold">ชื่อกิจกรรม <span class="text-danger">*</span></label>
               <input type="text" id="fActivityName" class="form-control" required />
             </div>
 
-            <!-- 2. ประเภทแหล่งเรียนรู้ -->
+            <!-- ประเภทแหล่งเรียนรู้ -->
             <div class="col-md-6">
               <label for="fSiteType" class="form-label fw-semibold">ประเภทแหล่งเรียนรู้ <span class="text-danger">*</span></label>
               <select id="fSiteType" class="form-select" onchange="handleSiteTypeChange()" required>
@@ -698,7 +699,7 @@
               </select>
             </div>
 
-            <!-- 3. ชื่อแหล่งเรียนรู้ -->
+            <!-- ชื่อแหล่งเรียนรู้ -->
             <div class="col-md-6">
               <label for="fSiteName" class="form-label fw-semibold">ชื่อแหล่งเรียนรู้ <span class="text-danger">*</span></label>
               <select id="fSiteName" class="form-select" onchange="handleSiteNameChange()" required>
@@ -712,13 +713,13 @@
               />
             </div>
 
-            <!-- 4. วันที่ในการศึกษา (แหล่งเรียนรู้และภูมิปัญญาท้องถิ่น) -->
+            <!-- วันที่ในการศึกษา (แหล่งเรียนรู้และภูมิปัญญาท้องถิ่น) -->
             <div class="col-md-6">
               <label for="fStudyDate" class="form-label fw-semibold">วันที่ในการศึกษา (แหล่งเรียนรู้และภูมิปัญญาท้องถิ่น) <span class="text-danger">*</span></label>
               <input type="date" id="fStudyDate" class="form-control" required />
             </div>
 
-            <!-- 5. ภาคเรียนที่ -->
+            <!-- ภาคเรียนที่ -->
             <div class="col-md-6">
               <label for="fSemester" class="form-label fw-semibold">ภาคเรียนที่ <span class="text-danger">*</span></label>
               <select id="fSemester" class="form-select" required>
@@ -729,13 +730,13 @@
               </select>
             </div>
 
-            <!-- 6. ปีการศึกษา -->
+            <!-- ปีการศึกษา -->
             <div class="col-md-6">
               <label for="fAcademicYear" class="form-label fw-semibold">ปีการศึกษา <span class="text-danger">*</span></label>
               <input type="text" id="fAcademicYear" class="form-control" maxlength="4" required />
             </div>
 
-            <!-- 7. กลุ่มบริหาร -->
+            <!-- กลุ่มบริหาร -->
             <div class="col-md-6">
               <label for="fAdminGroup" class="form-label fw-semibold">กลุ่มบริหาร <span class="text-danger">*</span></label>
               <select id="fAdminGroup" class="form-select" required>
@@ -748,7 +749,7 @@
               </select>
             </div>
 
-            <!-- 8. กลุ่มสาระ -->
+            <!-- กลุ่มสาระ -->
             <div class="col-md-6">
               <label for="fSubjectGroup" class="form-label fw-semibold">กลุ่มสาระ <span class="text-danger">*</span></label>
               <select id="fSubjectGroup" class="form-select" onchange="handleSubjectGroupChange()" required>
@@ -772,19 +773,19 @@
               />
             </div>
 
-            <!-- 9. จำนวนนักเรียน -->
+            <!-- จำนวนนักเรียน -->
             <div class="col-md-6">
               <label for="fStudentCount" class="form-label fw-semibold">จำนวนนักเรียน <span class="text-danger">*</span></label>
               <input type="number" id="fStudentCount" class="form-control" min="0" value="0" required />
             </div>
 
-            <!-- 10. จำนวนครู -->
+            <!-- จำนวนครู -->
             <div class="col-md-6">
               <label for="fTeacherCount" class="form-label fw-semibold">จำนวนครู <span class="text-danger">*</span></label>
               <input type="number" id="fTeacherCount" class="form-control" min="0" value="0" required />
             </div>
 
-            <!-- 11. แนบภาพประกอบ 2 รูป -->
+            <!-- แนบภาพประกอบ 2 รูป -->
             <div class="col-md-6">
               <label for="fImg1" class="form-label fw-semibold">แนบภาพประกอบ รูปที่ 1 <span class="text-danger">*</span></label>
               <input type="file" id="fImg1" class="form-control mb-2" accept="image/*" onchange="handleImageUpload(1, this)" />
@@ -801,13 +802,13 @@
               </div>
             </div>
 
-            <!-- 12. ชื่อผู้รายงาน -->
+            <!-- ชื่อผู้รายงาน -->
             <div class="col-md-6">
               <label for="fReporterName" class="form-label fw-semibold">ชื่อผู้รายงาน <span class="text-danger">*</span></label>
               <input type="text" id="fReporterName" class="form-control" required />
             </div>
 
-            <!-- 13. ลายมือชื่อผู้รายงาน -->
+            <!-- ลายมือชื่อผู้รายงาน -->
             <div class="col-md-6">
               <div class="d-flex align-items-center justify-content-between mb-1">
                 <label class="form-label fw-semibold mb-0">ลายมือชื่อผู้รายงาน <span class="text-danger">*</span></label>
@@ -931,7 +932,7 @@
     </nav>
   </section>
 
-  <!-- 3. โมเดลดูรายงาน (A4, รูป 2 คอลัมน์ไม่มีคำกำกับ, หัวข้อ 18, เนื้อหา 16, ลายเซ็นชิดพอดี + ชื่อผู้ใช้) -->
+  <!-- 3. โมเดลดูรายงาน (A4, หัวข้อรายงานแหล่งเรียนรู้และภูมิปัญญาท้องถิ่น, ฟอนต์ทั้งหมด 16px) -->
   <div class="modal fade" id="previewModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-scrollable">
       <div class="modal-content rounded-4">
@@ -945,7 +946,7 @@
           <div id="printableArea" class="a4-sheet">
             <div class="a4-header">
               <img id="previewSchoolLogo" src="" alt="โลโก้โรงเรียนพิมานพิทยาสรรค์" class="a4-logo" />
-              <div class="a4-title">รายงานแหล่งเรียนรู้</div>
+              <div class="a4-title">รายงานแหล่งเรียนรู้และภูมิปัญญาท้องถิ่น</div>
               <div class="a4-subtitle">กลุ่มบริหารวิชาการ</div>
             </div>
 
@@ -1026,7 +1027,7 @@
       GAS_WEB_APP_URL: 'https://script.google.com/macros/s/AKfycbx0GL6rokZf1yZgaLyvYtxLmHBlJ85bR6YuV00sqMrKLNg6Psnbd6nyGvGklgA8b8K-/exec',
       LOGO_URL: 'https://raw.githubusercontent.com/joodami/school-assets/main/logo.png',
       LOGIN_BG_URL: 'https://raw.githubusercontent.com/phiman-pssarabun/Learning_Site_Reports/main/PC/BG.jpg',
-      SESSION_KEY: 'piman_learning_site_session_v10'
+      SESSION_KEY: 'piman_learning_site_session_v11'
     };
 
     const SITE_OPTIONS = {
@@ -1492,7 +1493,7 @@
     }
 
     function openFormForCreate() {
-      document.getElementById('formHeading').textContent = 'เพิ่มรายงานแหล่งเรียนรู้';
+      document.getElementById('formHeading').textContent = 'เพิ่มรายงานแหล่งเรียนรู้และภูมิปัญญาท้องถิ่น';
       document.getElementById('reportForm').reset();
       document.getElementById('editReportId').value = '';
       document.getElementById('existingImg1Url').value = '';
@@ -1870,7 +1871,7 @@
       const element = document.getElementById('printableArea');
       const fileBaseName = draftPayload && draftPayload.activity_name
         ? `รายงาน_${draftPayload.activity_name.replace(/[^\u0E00-\u0E7Fa-zA-Z0-9_-]/g, '_')}`
-        : 'รายงานแหล่งเรียนรู้_A4';
+        : 'รายงานแหล่งเรียนรู้และภูมิปัญญาท้องถิ่น_A4';
 
       return html2pdf().set({
         margin: 5,
