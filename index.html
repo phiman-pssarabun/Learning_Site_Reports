@@ -380,7 +380,6 @@
       line-height: 1.55;
     }
 
-    /* ภาพประกอบ 2 คอลัมน์ คงกรอบรูปไว้ */
     .a4-photos-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -523,6 +522,7 @@
               class="form-control form-control-lg"
               inputmode="numeric"
               maxlength="15"
+              autocomplete="off"
               required
             />
           </div>
@@ -577,7 +577,7 @@
               <h2 class="h5 fw-bold mb-0" id="listHeading" style="color:#0c4a6e;">รายการรายงานของฉัน</h2>
               <span class="badge rounded-pill" id="rolePillBadge">ผู้ใช้งาน</span>
             </div>
-            <p class="text-muted small mb-0" id="listDesc">แสดงเฉพาะรายงานที่คุณเป็นผู้บันทึก สามารถเพิ่ม ดู พิมพ์ ดาวน์โหลด แก้ไข หรือลบรายงานของตนเองได้</p>
+            <p class="text-muted small mb-0" id="listDesc">แสดงเฉพาะรายงานที่คุณเป็นผู้บันทึก สามารถเพิ่ม ดู แก้ไข หรือลบรายงานของตนเองได้</p>
           </div>
           <div class="d-flex flex-wrap gap-2">
             <button type="button" class="btn btn-outline-sky rounded-3 px-3" onclick="loadReports()">
@@ -895,7 +895,7 @@
     </nav>
   </section>
 
-  <!-- 3. โมเดลดูรายงาน (A4, รูป 2 คอลัมน์, เว้นวรรค + : หลังหัวข้อ, ลงชื่อ 4 บรรทัด) -->
+  <!-- 3. โมเดลดูรายงาน (A4, รูป 2 คอลัมน์, เว้นวรรค + : หลังหัวข้อ, ลงชื่อ 4 บรรทัด, บันทึกรายงานสร้าง PDF ทันที) -->
   <div class="modal fade" id="previewModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-scrollable">
       <div class="modal-content rounded-4">
@@ -905,6 +905,7 @@
         </div>
 
         <div class="modal-body bg-light py-3">
+          <div id="previewSaveStatus" class="alert alert-info d-none small mb-3"></div>
           <div id="printableArea" class="a4-sheet">
             <div>
               <div class="a4-header">
@@ -956,38 +957,11 @@
             กลับไปแก้ไขข้อมูล
           </button>
           <div class="d-flex flex-wrap gap-2">
-            <button type="button" class="btn btn-outline-sky rounded-3" onclick="printSameAsDownload()">
-              พิมพ์รายงาน
-            </button>
-            <button type="button" class="btn btn-sky rounded-3" data-bs-toggle="modal" data-bs-target="#downloadModal">
-              ดาวน์โหลดรายงาน
+            <button type="button" id="btnSaveReportDirect" class="btn btn-sky rounded-3 px-4" onclick="saveReportAndCreatePdf()">
+              <span id="saveDirectBtnText">บันทึกรายงาน</span>
+              <span id="saveDirectSpinner" class="spinner-border spinner-border-sm ms-2 d-none"></span>
             </button>
           </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- 4. โมเดลดาวน์โหลดรายงาน & บันทึกลงระบบ -->
-  <div class="modal fade" id="downloadModal" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-      <div class="modal-content rounded-4">
-        <div class="modal-header">
-          <h5 class="modal-title fw-bold" style="color:#0c4a6e;">ดาวน์โหลดและบันทึกรายงาน</h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="ปิด"></button>
-        </div>
-        <div class="modal-body">
-          <p class="small text-muted mb-3">
-            ระบบจะสร้างไฟล์ PDF ขนาด A4 ให้ดาวน์โหลด และบันทึกข้อมูลลงชีตพร้อมเก็บไฟล์ลงโฟลเดอร์ Google Drive
-          </p>
-          <div id="downloadStatus" class="alert alert-info d-none small"></div>
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-outline-secondary rounded-3" data-bs-dismiss="modal">ปิด</button>
-          <button type="button" id="btnConfirmDownloadAndSave" class="btn btn-sky rounded-3" onclick="downloadPdfAndSaveReport()">
-            <span id="dlBtnText">ดาวน์โหลด PDF และบันทึกรายงาน</span>
-            <span id="dlSpinner" class="spinner-border spinner-border-sm ms-2 d-none"></span>
-          </button>
         </div>
       </div>
     </div>
@@ -1021,7 +995,7 @@
       GAS_WEB_APP_URL: 'https://script.google.com/macros/s/AKfycbx0GL6rokZf1yZgaLyvYtxLmHBlJ85bR6YuV00sqMrKLNg6Psnbd6nyGvGklgA8b8K-/exec',
       LOGO_URL: 'https://raw.githubusercontent.com/joodami/school-assets/main/logo.png',
       LOGIN_BG_URL: 'https://raw.githubusercontent.com/phiman-pssarabun/Learning_Site_Reports/main/PC/BG.jpg',
-      SESSION_KEY: 'piman_learning_site_session_v7'
+      SESSION_KEY: 'piman_learning_site_session_v8'
     };
 
     let currentUser = null;
@@ -1038,7 +1012,6 @@
     let resizeSignatureCanvas = () => {};
 
     const previewModal = new bootstrap.Modal(document.getElementById('previewModal'));
-    const downloadModal = new bootstrap.Modal(document.getElementById('downloadModal'));
     const deleteModal = new bootstrap.Modal(document.getElementById('deleteModal'));
 
     function isAdmin() {
@@ -1068,6 +1041,8 @@
 
     function showLoginScreen() {
       currentUser = null;
+      document.getElementById('loginPhone').value = '';
+      document.getElementById('loginAlert').style.display = 'none';
       document.getElementById('loginScreen').style.display = 'flex';
       document.getElementById('appScreen').style.display = 'none';
     }
@@ -1091,7 +1066,7 @@
         pill.className = 'badge rounded-pill text-white px-3 py-2';
         pill.style.backgroundColor = '#0369a1';
         document.getElementById('listHeading').textContent = 'รายการรายงานทั้งหมดในระบบ';
-        document.getElementById('listDesc').textContent = 'ผู้ดูแลระบบสามารถดู แก้ไข ลบ เพิ่มรายงาน พิมพ์ ดาวน์โหลด และสรุปสถิติภาพรวมได้';
+        document.getElementById('listDesc').textContent = 'ผู้ดูแลระบบสามารถดู แก้ไข ลบ เพิ่มรายงาน และสรุปสถิติภาพรวมได้';
         document.getElementById('roleScopeSubtitle').textContent = 'ผู้ดูแลระบบ • กลุ่มบริหารวิชาการ โรงเรียนพิมานพิทยาสรรค์';
       } else {
         pill.textContent = 'หน้าผู้ใช้ส่วนตัว';
@@ -1099,7 +1074,7 @@
         pill.style.backgroundColor = '#e0f2fe';
         pill.style.color = '#0369a1';
         document.getElementById('listHeading').textContent = 'รายการรายงานของฉัน';
-        document.getElementById('listDesc').textContent = 'แสดงเฉพาะรายงานของคุณ สามารถเพิ่ม ดู พิมพ์ ดาวน์โหลด แก้ไข หรือลบรายงานของตนเองได้';
+        document.getElementById('listDesc').textContent = 'แสดงเฉพาะรายงานของคุณ สามารถเพิ่ม ดู แก้ไข หรือลบรายงานของตนเองได้';
         document.getElementById('roleScopeSubtitle').textContent = 'พื้นที่ส่วนตัวผู้ใช้งาน • กลุ่มบริหารวิชาการ โรงเรียนพิมานพิทยาสรรค์';
       }
 
@@ -1110,6 +1085,7 @@
     function logoutUser() {
       sessionStorage.removeItem(CONFIG.SESSION_KEY);
       allReports = [];
+      draftPayload = null;
       showLoginScreen();
     }
 
@@ -1140,6 +1116,7 @@
         const res = await callGas({ action: 'login', phone });
         if (res.success && res.user) {
           sessionStorage.setItem(CONFIG.SESSION_KEY, JSON.stringify(res.user));
+          document.getElementById('loginPhone').value = '';
           showAuthenticatedApp(res.user);
         } else {
           alertEl.textContent = res.message || 'ไม่พบหมายเลขโทรศัพท์นี้ในระบบ';
@@ -1270,6 +1247,21 @@
       });
     }
 
+    function renderReportFileCell(r) {
+      if (r.report_file_url) {
+        return `
+          <a href="${escapeHtml(r.report_file_url)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-sky rounded-2">
+            เปิดไฟล์ PDF
+          </a>
+        `;
+      }
+      return `
+        <button type="button" class="btn btn-sm btn-outline-sky rounded-2" onclick="openSavedReportPreview('${escapeJs(r.report_id)}')">
+          ดูรายงาน
+        </button>
+      `;
+    }
+
     function renderReportsView() {
       const filtered = getFilteredReports();
       const tbody = document.getElementById('reportsTableBody');
@@ -1290,11 +1282,7 @@
           <td>${escapeHtml(r.admin_group)}</td>
           <td>${escapeHtml(r.subject_group)}</td>
           <td><span class="${getTypeBadgeClass(r.site_type)}">${escapeHtml(r.site_type)}</span></td>
-          <td class="text-center">
-            <button type="button" class="btn btn-sm btn-outline-sky rounded-2" onclick="openSavedReportPreview('${escapeJs(r.report_id)}')">
-              ดูรายงาน
-            </button>
-          </td>
+          <td class="text-center">${renderReportFileCell(r)}</td>
           <td class="text-center text-nowrap">
             <button type="button" class="btn btn-sm btn-warning rounded-2 fw-semibold me-1" onclick="openFormForEdit('${escapeJs(r.report_id)}')">
               แก้ไข
@@ -1330,6 +1318,10 @@
           <div class="mobile-meta-row">
             <span class="text-muted">กลุ่มสาระ</span>
             <span class="text-end">${escapeHtml(r.subject_group)}</span>
+          </div>
+          <div class="mobile-meta-row">
+            <span class="text-muted">ไฟล์รายงาน</span>
+            <span class="text-end">${r.report_file_url ? `<a href="${escapeHtml(r.report_file_url)}" target="_blank" rel="noopener noreferrer" class="fw-semibold" style="color:#0369a1;">เปิดไฟล์ PDF</a>` : '<span class="text-muted">รอสร้างไฟล์</span>'}</span>
           </div>
           <div class="d-flex gap-2 mt-3 pt-2 border-top">
             <button type="button" class="btn btn-sky btn-sm flex-fill rounded-3 py-2" onclick="openSavedReportPreview('${escapeJs(r.report_id)}')">
@@ -1540,6 +1532,7 @@
     function openReportPreviewFromForm() {
       const formAlert = document.getElementById('formAlert');
       formAlert.style.display = 'none';
+      document.getElementById('previewSaveStatus').classList.add('d-none');
 
       const editId = document.getElementById('editReportId').value.trim();
       const activityName = document.getElementById('fActivityName').value.trim();
@@ -1615,6 +1608,8 @@
         report_file_url: existingFile
       };
 
+      document.getElementById('btnSaveReportDirect').classList.remove('d-none');
+
       renderOfficialPreview({
         activity_name: activityName,
         site_name: siteName,
@@ -1639,6 +1634,8 @@
       const r = allReports.find(item => String(item.report_id) === String(reportId));
       if (!r) return;
       draftPayload = null;
+      document.getElementById('previewSaveStatus').classList.add('d-none');
+      document.getElementById('btnSaveReportDirect').classList.add('d-none');
 
       renderOfficialPreview({
         activity_name: r.activity_name,
@@ -1694,61 +1691,45 @@
       }).from(element);
     }
 
-    async function printSameAsDownload() {
-      try {
-        const pdfBlobUrl = await buildPdfWorker().output('bloburl');
-        window.open(pdfBlobUrl, '_blank');
-      } catch (err) {
-        showBanner('ไม่สามารถเปิดหน้าต่าง PDF สำหรับพิมพ์ได้', 'danger');
-      }
-    }
+    async function saveReportAndCreatePdf() {
+      if (!draftPayload) return;
 
-    async function downloadPdfAndSaveReport() {
-      const statusEl = document.getElementById('downloadStatus');
-      const btn = document.getElementById('btnConfirmDownloadAndSave');
-      const spinner = document.getElementById('dlSpinner');
-      const btnText = document.getElementById('dlBtnText');
+      const statusEl = document.getElementById('previewSaveStatus');
+      const btn = document.getElementById('btnSaveReportDirect');
+      const spinner = document.getElementById('saveDirectSpinner');
+      const btnText = document.getElementById('saveDirectBtnText');
 
-      statusEl.className = 'alert alert-info small';
-      statusEl.textContent = 'กำลังสร้างไฟล์ PDF ขนาด A4 และดำเนินการ...';
+      statusEl.className = 'alert alert-info small mb-3';
+      statusEl.textContent = 'กำลังสร้างไฟล์ PDF ขนาด A4 และบันทึกรายงานลงระบบ...';
       statusEl.classList.remove('d-none');
       btn.disabled = true;
       spinner.classList.remove('d-none');
-      btnText.textContent = 'กำลังดำเนินการ...';
+      btnText.textContent = 'กำลังบันทึก...';
 
       try {
-        const worker = buildPdfWorker();
-        await worker.save();
+        const pdfDataUri = await buildPdfWorker().outputPdf('datauristring');
+        const res = await callGas({
+          ...draftPayload,
+          actor_phone: currentUser ? currentUser.phone : draftPayload.actor_phone,
+          report_pdf_base64: pdfDataUri
+        });
 
-        if (draftPayload) {
-          const pdfDataUri = await worker.outputPdf('datauristring');
-          const res = await callGas({
-            ...draftPayload,
-            actor_phone: currentUser ? currentUser.phone : draftPayload.actor_phone,
-            report_pdf_base64: pdfDataUri
-          });
-
-          if (!res.success) {
-            throw new Error(res.message || 'บันทึกข้อมูลลงระบบไม่สำเร็จ');
-          }
-
-          draftPayload = null;
-          downloadModal.hide();
-          previewModal.hide();
-          showBanner(res.message || 'ดาวน์โหลดไฟล์ PDF และบันทึกรายงานเรียบร้อยแล้ว', 'success');
-          switchView('list');
-          await loadReports();
-        } else {
-          downloadModal.hide();
-          showBanner('ดาวน์โหลดไฟล์ PDF เรียบร้อยแล้ว', 'success');
+        if (!res.success) {
+          throw new Error(res.message || 'บันทึกข้อมูลลงระบบไม่สำเร็จ');
         }
+
+        draftPayload = null;
+        previewModal.hide();
+        showBanner(res.message || 'บันทึกรายงานและสร้างไฟล์ PDF เรียบร้อยแล้ว', 'success');
+        switchView('list');
+        await loadReports();
       } catch (err) {
-        statusEl.className = 'alert alert-danger small';
-        statusEl.textContent = err.message || 'เกิดข้อผิดพลาดระหว่างดาวน์โหลดหรือบันทึก';
+        statusEl.className = 'alert alert-danger small mb-3';
+        statusEl.textContent = err.message || 'เกิดข้อผิดพลาดระหว่างบันทึกรายงาน';
       } finally {
         btn.disabled = false;
         spinner.classList.add('d-none');
-        btnText.textContent = 'ดาวน์โหลด PDF และบันทึกรายงาน';
+        btnText.textContent = 'บันทึกรายงาน';
       }
     }
 
