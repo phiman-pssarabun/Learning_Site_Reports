@@ -997,7 +997,7 @@
           </div>
         </div>
 
-        <div>
+        <div class="mb-4">
           <h3 class="h6 fw-bold mb-2" style="color:#0369a1;">2. ตารางสรุปแหล่งเรียนรู้ภายนอก</h3>
           <div class="table-wrap">
             <table class="table table-bordered table-hover report-table mb-0">
@@ -1011,6 +1011,24 @@
               </thead>
               <tbody id="summaryExternalBody">
                 <tr><td colspan="4" class="text-center text-muted py-3">กำลังประมวลผล...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="h6 fw-bold mb-2" style="color:#0369a1;">3. ตารางสรุปภูมิปัญญาท้องถิ่น</h3>
+          <div class="table-wrap">
+            <table class="table table-bordered table-hover report-table mb-0">
+              <thead>
+                <tr>
+                  <th>ข้อมูลภูมิปัญญาท้องถิ่น</th>
+                  <th>สาขา</th>
+                  <th style="width:160px;">จำนวนครั้งที่ใช้</th>
+                </tr>
+              </thead>
+              <tbody id="summaryWisdomBody">
+                <tr><td colspan="3" class="text-center text-muted py-3">กำลังประมวลผล...</td></tr>
               </tbody>
             </table>
           </div>
@@ -1115,7 +1133,7 @@
       GAS_WEB_APP_URL: 'https://script.google.com/macros/s/AKfycbx0GL6rokZf1yZgaLyvYtxLmHBlJ85bR6YuV00sqMrKLNg6Psnbd6nyGvGklgA8b8K-/exec',
       LOGO_URL: 'https://raw.githubusercontent.com/joodami/school-assets/main/logo.png',
       LOGIN_BG_URL: 'https://raw.githubusercontent.com/phiman-pssarabun/Learning_Site_Reports/main/PC/BG.jpg',
-      SESSION_KEY: 'piman_learning_site_session_v15'
+      SESSION_KEY: 'piman_learning_site_session_v16'
     };
 
     const SITE_OPTIONS = {
@@ -2153,11 +2171,36 @@
       }
     }
 
+    function buildWisdomSummaryFallback(academicYear) {
+      const rows = allReports.filter(r => {
+        const matchYear = !academicYear || academicYear === 'ALL' || String(r.academic_year || '').trim() === String(academicYear).trim();
+        return matchYear && isWisdomType(r.site_type);
+      });
+
+      const grouped = new Map();
+      rows.forEach(r => {
+        const wisdomName = String(r.wisdom_name || r.site_name || '-').trim() || '-';
+        const branch = String(r.wisdom_branch || '-').trim() || '-';
+        const hours = Number(r.teaching_hours || 0);
+        const key = `${wisdomName}__${branch}`;
+        const cur = grouped.get(key) || {
+          wisdom_name: wisdomName,
+          branch: branch,
+          usage_count: 0
+        };
+        cur.usage_count += hours;
+        grouped.set(key, cur);
+      });
+
+      return Array.from(grouped.values());
+    }
+
     async function loadSummaryData() {
       if (!isAdmin()) return;
       const academicYear = document.getElementById('summaryYearSelect').value;
       document.getElementById('summaryInternalBody').innerHTML = '<tr><td colspan="4" class="text-center text-muted py-3">กำลังโหลด...</td></tr>';
       document.getElementById('summaryExternalBody').innerHTML = '<tr><td colspan="4" class="text-center text-muted py-3">กำลังโหลด...</td></tr>';
+      document.getElementById('summaryWisdomBody').innerHTML = '<tr><td colspan="3" class="text-center text-muted py-3">กำลังโหลด...</td></tr>';
 
       try {
         const res = await callGas({
@@ -2177,10 +2220,17 @@
 
         renderSummaryTable('summaryInternalBody', res.summary.internal || []);
         renderSummaryTable('summaryExternalBody', res.summary.external || []);
+
+        const wisdomRows = Array.isArray(res.summary.wisdom) && res.summary.wisdom.length > 0
+          ? res.summary.wisdom
+          : buildWisdomSummaryFallback(academicYear);
+        renderWisdomSummaryTable('summaryWisdomBody', wisdomRows);
       } catch (err) {
-        const msg = `<tr><td colspan="4" class="text-center text-danger py-3">${escapeHtml(err.message)}</td></tr>`;
-        document.getElementById('summaryInternalBody').innerHTML = msg;
-        document.getElementById('summaryExternalBody').innerHTML = msg;
+        const msg4 = `<tr><td colspan="4" class="text-center text-danger py-3">${escapeHtml(err.message)}</td></tr>`;
+        const msg3 = `<tr><td colspan="3" class="text-center text-danger py-3">${escapeHtml(err.message)}</td></tr>`;
+        document.getElementById('summaryInternalBody').innerHTML = msg4;
+        document.getElementById('summaryExternalBody').innerHTML = msg4;
+        document.getElementById('summaryWisdomBody').innerHTML = msg3;
       }
     }
 
@@ -2214,6 +2264,40 @@
           <td colspan="2" class="text-center">รวมทั้งหมด</td>
           <td class="text-center">${sumPeople.toLocaleString()}</td>
           <td class="text-center">${sumCount.toLocaleString()}</td>
+        </tr>
+      `;
+
+      tbody.innerHTML = bodyHtml + totalHtml;
+    }
+
+    function renderWisdomSummaryTable(tbodyId, rows) {
+      const tbody = document.getElementById(tbodyId);
+      if (!rows.length) {
+        tbody.innerHTML = '<tr><td colspan="3" class="text-center text-muted py-3">ไม่มีข้อมูลในช่วงปีการศึกษาที่เลือก</td></tr>';
+        return;
+      }
+
+      let sumHours = 0;
+
+      const bodyHtml = rows.map((row) => {
+        const wisdomTitle = row.wisdom_name || row.site_name || '-';
+        const branchName = row.branch || row.wisdom_branch || '-';
+        const hours = Number(row.usage_count ?? row.teaching_hours ?? 0);
+        sumHours += hours;
+
+        return `
+          <tr>
+            <td class="text-start fw-semibold">${escapeHtml(wisdomTitle)}</td>
+            <td class="text-center">${escapeHtml(branchName)}</td>
+            <td class="text-center">${hours.toLocaleString()}</td>
+          </tr>
+        `;
+      }).join('');
+
+      const totalHtml = `
+        <tr class="table-info fw-bold">
+          <td colspan="2" class="text-center">รวมทั้งหมด</td>
+          <td class="text-center">${sumHours.toLocaleString()}</td>
         </tr>
       `;
 
