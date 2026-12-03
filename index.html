@@ -487,6 +487,61 @@
       margin-bottom: 14px;
     }
 
+    @media print {
+      body {
+        background-color: #ffffff !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+
+      .topbar,
+      .mobile-bottom-nav,
+      .no-print,
+      #loginScreen,
+      #viewList,
+      #viewForm,
+      #globalBanner,
+      .modal {
+        display: none !important;
+      }
+
+      #appScreen,
+      #viewSummary {
+        display: block !important;
+      }
+
+      .main-container {
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      .surface-card {
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        border-radius: 0 !important;
+      }
+
+      .table-wrap {
+        overflow: visible !important;
+        border: none !important;
+      }
+
+      table.report-table th {
+        background-color: #e0f2fe !important;
+        color: #0c4a6e !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      tr.table-info td {
+        background-color: #f0f9ff !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+
     @media (max-width: 767.98px) {
       body {
         padding-bottom: 78px;
@@ -943,11 +998,14 @@
             <p class="text-muted small mb-0">สำหรับผู้ดูแลระบบ แยกตามปีการศึกษาและประเภทแหล่งเรียนรู้</p>
           </div>
 
-          <div class="d-flex align-items-center gap-2">
+          <div class="d-flex flex-wrap align-items-center gap-2 no-print">
             <label for="summaryYearSelect" class="form-label mb-0 fw-semibold text-nowrap">ปีการศึกษา:</label>
             <select id="summaryYearSelect" class="form-select" style="width:170px;" onchange="loadSummaryData()">
               <option value="ALL">ทุกปีการศึกษา</option>
             </select>
+            <button type="button" class="btn btn-sky rounded-3 px-3 py-2" onclick="printSummaryReport()">
+              พิมพ์หน้าสรุปรายงาน
+            </button>
           </div>
         </div>
 
@@ -1133,7 +1191,7 @@
       GAS_WEB_APP_URL: 'https://script.google.com/macros/s/AKfycbx0GL6rokZf1yZgaLyvYtxLmHBlJ85bR6YuV00sqMrKLNg6Psnbd6nyGvGklgA8b8K-/exec',
       LOGO_URL: 'https://raw.githubusercontent.com/joodami/school-assets/main/logo.png',
       LOGIN_BG_URL: 'https://raw.githubusercontent.com/phiman-pssarabun/Learning_Site_Reports/main/PC/BG.jpg',
-      SESSION_KEY: 'piman_learning_site_session_v17'
+      SESSION_KEY: 'piman_learning_site_session_v18'
     };
 
     const SITE_OPTIONS = {
@@ -1305,6 +1363,11 @@
       const mobSummary = document.getElementById('mobNavSummaryBtn');
       if (navSummary) navSummary.classList.toggle('d-none', !adminMode);
       if (mobSummary) mobSummary.classList.toggle('d-none', !adminMode);
+    }
+
+    function printSummaryReport() {
+      if (!isAdmin()) return;
+      window.print();
     }
 
     (function initApp() {
