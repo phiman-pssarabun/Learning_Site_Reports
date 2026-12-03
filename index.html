@@ -71,7 +71,7 @@
       border-radius: 24px;
       box-shadow: 0 20px 48px rgba(12, 74, 110, 0.25);
       border: 1px solid rgba(255, 255, 255, 0.85);
-      padding: 32px 28px 28px;
+      padding: 32px 28px 26px;
       text-align: center;
     }
 
@@ -115,6 +115,14 @@
       border: 1px solid var(--sky-border);
       border-radius: 18px;
       padding: 20px;
+    }
+
+    .login-footer-note {
+      margin-top: 16px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--sky-deep);
+      text-align: center;
     }
 
     /* ---------------- SKY BUTTONS & CONTROLS ---------------- */
@@ -301,10 +309,10 @@
       background-color: #ffffff;
     }
 
-    /* กรอบตัวอย่างภาพตอนกรอกข้อมูล ให้สวยงามเหมือนกรอบในหน้าพรีวิว PDF */
+    /* กรอบตัวอย่างภาพตอนกรอกข้อมูล อยู่คู่กันเสมอ */
     .photo-preview-frame {
       width: 100%;
-      height: 186px;
+      height: 176px;
       border: 1px solid #000000;
       border-radius: 6px;
       background-color: #ffffff;
@@ -338,7 +346,7 @@
       font-weight: 500;
     }
 
-    /* ---------------- OFFICIAL A4 REPORT ---------------- */
+    /* ---------------- OFFICIAL A4 REPORT (พอดี 1 หน้า A4 ไม่ดันหน้า 2) ---------------- */
     #previewModal .modal-dialog { max-width: 860px; }
 
     .a4-sheet,
@@ -357,28 +365,30 @@
       background-color: #ffffff !important;
       width: 100%;
       max-width: 210mm;
-      min-height: 297mm;
+      height: 282mm;
+      max-height: 282mm;
       margin: 0 auto;
-      padding: 13mm 16mm 13mm 25mm;
-      line-height: 1.48;
+      padding: 10mm 16mm 10mm 25mm;
+      line-height: 1.38;
       font-size: 14.5px !important;
       display: flex;
       flex-direction: column;
       justify-content: flex-start;
+      overflow: hidden;
     }
 
     .a4-header {
       text-align: center;
-      padding-bottom: 4px;
-      margin-bottom: 6px;
+      padding-bottom: 2px;
+      margin-bottom: 4px;
     }
 
     .a4-logo {
-      width: 62px;
-      height: 62px;
+      width: 54px;
+      height: 54px;
       object-fit: contain;
       display: block;
-      margin: 0 auto 6px;
+      margin: 0 auto 4px;
     }
 
     .a4-title {
@@ -390,40 +400,40 @@
     .a4-subtitle {
       font-size: 14.5px !important;
       font-weight: 700 !important;
-      margin-top: 2px;
+      margin-top: 1px;
     }
 
     .a4-section-heading {
       font-size: 14.5px !important;
       font-weight: 700 !important;
-      margin-top: 9px;
-      margin-bottom: 5px;
+      margin-top: 6px;
+      margin-bottom: 3px;
     }
 
     .a4-info-list {
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 2px;
       font-size: 14.5px !important;
     }
 
     .a4-info-row {
       font-size: 14.5px !important;
-      line-height: 1.48;
+      line-height: 1.38;
     }
 
     .a4-photos-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-top: 6px;
-      margin-bottom: 8px;
+      gap: 10px;
+      margin-top: 4px;
+      margin-bottom: 6px;
     }
 
     .a4-photo-card {
       border: 1px solid #000000 !important;
       border-radius: 6px;
-      padding: 7px;
+      padding: 6px;
       background-color: #ffffff;
       text-align: center;
       display: flex;
@@ -433,7 +443,7 @@
 
     .a4-photo-img {
       width: 100%;
-      height: 170px;
+      height: 142px;
       object-fit: contain;
       display: block;
       margin: 0 auto;
@@ -442,7 +452,7 @@
     .a4-footer-sign {
       display: flex;
       justify-content: flex-end;
-      margin-top: 10px;
+      margin-top: 6px;
       padding-top: 2px;
     }
 
@@ -450,21 +460,22 @@
       width: 260px;
       text-align: center;
       font-size: 14.5px !important;
-      line-height: 1.42;
+      font-weight: 400 !important;
+      line-height: 1.35;
     }
 
     .a4-sign-line {
       font-size: 14.5px !important;
-      font-weight: 600;
+      font-weight: 400 !important;
       margin: 2px 0;
     }
 
     .a4-sig-img {
-      height: 54px;
-      max-width: 210px;
+      height: 46px;
+      max-width: 205px;
       object-fit: contain;
       display: block;
-      margin: 2px auto 4px;
+      margin: 2px auto 3px;
       filter: contrast(1.45);
     }
 
@@ -493,7 +504,7 @@
       }
 
       .login-card {
-        padding: 22px 16px 20px;
+        padding: 22px 16px 18px;
         border-radius: 20px;
         max-width: 100%;
       }
@@ -538,7 +549,7 @@
       }
 
       .photo-preview-frame {
-        height: 140px;
+        height: 132px;
       }
 
       #previewModal .modal-dialog {
@@ -556,9 +567,11 @@
 
       .a4-sheet {
         padding: 10mm 8mm 10mm 12mm;
-        min-height: auto;
+        height: auto;
+        max-height: none;
         line-height: 1.42;
         border-radius: 10px;
+        overflow: visible;
       }
 
       .a4-logo {
@@ -584,7 +597,7 @@
       }
 
       .a4-sig-img {
-        height: 44px;
+        height: 42px;
         max-width: 160px;
       }
     }
@@ -624,6 +637,7 @@
             <span id="loginSpinner" class="spinner-border spinner-border-sm ms-2 d-none"></span>
           </button>
         </form>
+        <div class="login-footer-note">งานพัฒนาและส่งเสริมแหล่งเรียนรู้</div>
       </div>
     </div>
   </section>
@@ -750,12 +764,6 @@
           <input type="hidden" id="existingReportFileUrl" value="" />
 
           <div class="row g-3">
-            <!-- ชื่อกิจกรรม (แสดงเฉพาะเมื่อไม่ใช่ภูมิปัญญาท้องถิ่น) -->
-            <div class="col-md-6" id="wrapActivityName">
-              <label for="fActivityName" class="form-label fw-semibold">ชื่อกิจกรรม <span class="text-danger">*</span></label>
-              <input type="text" id="fActivityName" class="form-control" required />
-            </div>
-
             <!-- ประเภทแหล่งเรียนรู้ -->
             <div class="col-md-6">
               <label for="fSiteType" class="form-label fw-semibold">ประเภทแหล่งเรียนรู้ <span class="text-danger">*</span></label>
@@ -767,7 +775,13 @@
               </select>
             </div>
 
-            <!-- ชื่อแหล่งเรียนรู้ (โหมดแหล่งเรียนรู้ภายใน / ภายนอก) -->
+            <!-- โหมดแหล่งเรียนรู้ภายใน / ภายนอก: ชื่อกิจกรรม -->
+            <div class="col-md-6" id="wrapActivityName">
+              <label for="fActivityName" class="form-label fw-semibold">ชื่อกิจกรรม <span class="text-danger">*</span></label>
+              <input type="text" id="fActivityName" class="form-control" required />
+            </div>
+
+            <!-- โหมดแหล่งเรียนรู้ภายใน / ภายนอก: ชื่อแหล่งเรียนรู้ -->
             <div class="col-md-6" id="wrapSiteNameSelect">
               <label for="fSiteName" class="form-label fw-semibold">ชื่อแหล่งเรียนรู้ <span class="text-danger">*</span></label>
               <select id="fSiteName" class="form-select" onchange="handleSiteNameChange()">
@@ -781,28 +795,28 @@
               />
             </div>
 
-            <!-- ชื่อภูมิปัญญาท้องถิ่น (โหมดภูมิปัญญาท้องถิ่น) -->
+            <!-- โหมดแหล่งเรียนรู้ภายใน / ภายนอก: วันที่ในการศึกษา -->
+            <div class="col-md-6" id="wrapStudyDate">
+              <label for="fStudyDate" class="form-label fw-semibold">วันที่ในการศึกษา (แหล่งเรียนรู้และภูมิปัญญาท้องถิ่น) <span class="text-danger">*</span></label>
+              <input type="date" id="fStudyDate" class="form-control" required />
+            </div>
+
+            <!-- โหมดภูมิปัญญาท้องถิ่น: ชื่อภูมิปัญญาท้องถิ่น -->
             <div class="col-md-6 d-none" id="wrapWisdomName">
               <label for="fWisdomName" class="form-label fw-semibold">ชื่อภูมิปัญญาท้องถิ่น <span class="text-danger">*</span></label>
               <input type="text" id="fWisdomName" class="form-control" placeholder="ระบุชื่อภูมิปัญญาท้องถิ่น" />
             </div>
 
-            <!-- สาขา (โหมดภูมิปัญญาท้องถิ่น) -->
+            <!-- โหมดภูมิปัญญาท้องถิ่น: สาขา -->
             <div class="col-md-6 d-none" id="wrapWisdomBranch">
               <label for="fWisdomBranch" class="form-label fw-semibold">สาขา <span class="text-danger">*</span></label>
               <input type="text" id="fWisdomBranch" class="form-control" placeholder="ระบุสาขาภูมิปัญญาท้องถิ่น" />
             </div>
 
-            <!-- ชั่วโมงสอน (โหมดภูมิปัญญาท้องถิ่น) -->
+            <!-- โหมดภูมิปัญญาท้องถิ่น: ชั่วโมงสอน -->
             <div class="col-md-6 d-none" id="wrapTeachingHours">
               <label for="fTeachingHours" class="form-label fw-semibold">ชั่วโมงสอน <span class="text-danger">*</span></label>
               <input type="number" id="fTeachingHours" class="form-control" min="0" step="0.5" value="0" placeholder="ระบุจำนวนชั่วโมงสอน" />
-            </div>
-
-            <!-- วันที่ในการศึกษา (แสดงเฉพาะเมื่อไม่ใช่ภูมิปัญญาท้องถิ่น) -->
-            <div class="col-md-6" id="wrapStudyDate">
-              <label for="fStudyDate" class="form-label fw-semibold">วันที่ในการศึกษา (แหล่งเรียนรู้และภูมิปัญญาท้องถิ่น) <span class="text-danger">*</span></label>
-              <input type="date" id="fStudyDate" class="form-control" required />
             </div>
 
             <!-- ภาคเรียนที่ -->
@@ -870,8 +884,8 @@
               <input type="number" id="fTeacherCount" class="form-control" min="0" value="0" required />
             </div>
 
-            <!-- แนบภาพประกอบ 2 รูป -->
-            <div class="col-md-6">
+            <!-- แนบภาพประกอบ 2 รูป อยู่คู่กันเสมอ -->
+            <div class="col-6">
               <label for="fImg1" class="form-label fw-semibold">แนบภาพประกอบ รูปที่ 1 <span class="text-danger">*</span></label>
               <input type="file" id="fImg1" class="form-control mb-2" accept="image/*" onchange="handleImageUpload(1, this)" />
               <div id="frameImg1" class="photo-preview-frame is-empty">
@@ -879,7 +893,7 @@
               </div>
             </div>
 
-            <div class="col-md-6">
+            <div class="col-6">
               <label for="fImg2" class="form-label fw-semibold">แนบภาพประกอบ รูปที่ 2 <span class="text-danger">*</span></label>
               <input type="file" id="fImg2" class="form-control mb-2" accept="image/*" onchange="handleImageUpload(2, this)" />
               <div id="frameImg2" class="photo-preview-frame is-empty">
@@ -1101,7 +1115,7 @@
       GAS_WEB_APP_URL: 'https://script.google.com/macros/s/AKfycbx0GL6rokZf1yZgaLyvYtxLmHBlJ85bR6YuV00sqMrKLNg6Psnbd6nyGvGklgA8b8K-/exec',
       LOGO_URL: 'https://raw.githubusercontent.com/joodami/school-assets/main/logo.png',
       LOGIN_BG_URL: 'https://raw.githubusercontent.com/phiman-pssarabun/Learning_Site_Reports/main/PC/BG.jpg',
-      SESSION_KEY: 'piman_learning_site_session_v14'
+      SESSION_KEY: 'piman_learning_site_session_v15'
     };
 
     const SITE_OPTIONS = {
@@ -1160,7 +1174,9 @@
     const deleteModal = new bootstrap.Modal(document.getElementById('deleteModal'));
 
     function isAdmin() {
-      return currentUser && String(currentUser.role || '').toLowerCase() === 'admin';
+      if (!currentUser) return false;
+      const roleStr = String(currentUser.role || currentUser.user_role || currentUser.type || '').trim().toLowerCase();
+      return ['admin', 'administrator', 'แอดมิน', 'ผู้ดูแลระบบ'].includes(roleStr);
     }
 
     function isWisdomType(type) {
@@ -1438,6 +1454,8 @@
 
     async function loadReports() {
       if (!currentUser) return;
+      syncSummaryButtonsVisibility();
+
       const tbody = document.getElementById('reportsTableBody');
       const mobBox = document.getElementById('mobileReportsCards');
       tbody.innerHTML = '<tr><td colspan="8" class="text-center py-4 text-muted">กำลังโหลดข้อมูลรายงาน...</td></tr>';
@@ -2033,11 +2051,18 @@
       const fileBaseName = `รายงาน_${String(rawName).replace(/[^\u0E00-\u0E7Fa-zA-Z0-9_-]/g, '_')}`;
 
       return html2pdf().set({
-        margin: 5,
+        margin: [4, 4, 4, 4],
         filename: `${fileBaseName}.pdf`,
         image: { type: 'jpeg', quality: 0.98 },
-        html2canvas: { scale: 2, useCORS: true, allowTaint: true, scrollY: 0 },
-        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+        html2canvas: {
+          scale: 2,
+          useCORS: true,
+          allowTaint: true,
+          scrollY: 0,
+          windowHeight: element.scrollHeight
+        },
+        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+        pagebreak: { mode: ['avoid-all'] }
       }).from(element);
     }
 
