@@ -32,7 +32,7 @@
       background-color: var(--sky-bg);
       color: var(--ink-main);
       margin: 0;
-      font-size: 16px;
+      font-size: 15px;
       min-height: 100vh;
     }
 
@@ -65,7 +65,7 @@
       z-index: 2;
       width: 100%;
       max-width: 520px;
-      background: rgba(255, 255, 255, 0.90);
+      background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-radius: 24px;
@@ -76,8 +76,8 @@
     }
 
     .login-logo-img {
-      width: 92px;
-      height: 92px;
+      width: 90px;
+      height: 90px;
       object-fit: contain;
       display: block;
       margin: 0 auto 12px;
@@ -88,14 +88,14 @@
       background-color: var(--sky-tint);
       color: var(--sky-deep);
       font-weight: 700;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       padding: 4px 14px;
       border-radius: 999px;
       margin-bottom: 8px;
     }
 
     .login-title {
-      font-size: 1.3rem;
+      font-size: 1.25rem;
       font-weight: 700;
       color: var(--sky-navy);
       line-height: 1.35;
@@ -164,8 +164,8 @@
     }
 
     .topbar-logo {
-      width: 44px;
-      height: 44px;
+      width: 42px;
+      height: 42px;
       object-fit: contain;
       display: block;
       background-color: #ffffff;
@@ -177,7 +177,7 @@
       border-radius: 10px;
       font-weight: 600;
       padding: 7px 14px;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
     }
 
     .main-container {
@@ -202,7 +202,7 @@
     }
 
     .stat-value {
-      font-size: 1.5rem;
+      font-size: 1.45rem;
       font-weight: 700;
       color: var(--sky-deep);
       line-height: 1.2;
@@ -213,7 +213,7 @@
       border-radius: 10px;
       border: 1.5px solid #cbd5e1;
       padding: 10px 14px;
-      font-size: 1rem;
+      font-size: 0.96rem;
       color: var(--ink-main);
       background-color: #ffffff;
     }
@@ -234,20 +234,21 @@
       background-color: var(--sky-deep);
       color: #ffffff;
       font-weight: 600;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       white-space: nowrap;
       vertical-align: middle;
+      text-align: center;
       padding: 12px 11px;
     }
 
     table.report-table td {
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       vertical-align: middle;
       padding: 11px;
     }
 
     .badge-type {
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 600;
       padding: 5px 11px;
       border-radius: 999px;
@@ -264,17 +265,19 @@
       background-color: #ffffff;
       border: 1px solid var(--sky-border);
       border-left: 4px solid var(--sky-mid);
-      border-radius: 14px;
-      padding: 15px;
+      border-radius: 16px;
+      padding: 14px 15px;
       margin-bottom: 12px;
+      box-shadow: 0 4px 12px rgba(3, 105, 161, 0.05);
     }
 
     .mobile-meta-row {
       display: flex;
       justify-content: space-between;
-      gap: 8px;
-      font-size: 0.94rem;
-      padding: 4px 0;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.9rem;
+      padding: 5px 0;
       border-bottom: 1px dashed #e2e8f0;
     }
 
@@ -290,7 +293,7 @@
 
     #sigCanvas {
       width: 100%;
-      height: 175px;
+      height: 170px;
       display: block;
       touch-action: none;
       cursor: crosshair;
@@ -300,7 +303,7 @@
     /* กรอบตัวอย่างภาพตอนกรอกข้อมูล ให้สวยงามเหมือนกรอบในหน้าพรีวิว PDF */
     .photo-preview-frame {
       width: 100%;
-      height: 196px;
+      height: 186px;
       border: 1px solid #000000;
       border-radius: 6px;
       background-color: #ffffff;
@@ -330,17 +333,17 @@
     .photo-preview-frame.is-empty::before {
       content: 'ยังไม่ได้เลือกรูปภาพ';
       color: #526878;
-      font-size: 16px;
+      font-size: 14.5px;
       font-weight: 500;
     }
 
-    /* ---------------- OFFICIAL A4 REPORT (ขนาดฟอนต์ทั้งหมด 16px) ---------------- */
+    /* ---------------- OFFICIAL A4 REPORT (เพิ่มขอบซ้ายสำหรับเข้าเล่ม + ลดขนาดฟอนต์ลงเล็กน้อย) ---------------- */
     #previewModal .modal-dialog { max-width: 860px; }
 
     .a4-sheet,
     .a4-sheet * {
       font-family: 'Sarabun', sans-serif !important;
-      font-size: 16px !important;
+      font-size: 14.5px !important;
       color: #000000 !important;
       border-top: none !important;
       border-left: none !important;
@@ -355,9 +358,9 @@
       max-width: 210mm;
       min-height: 297mm;
       margin: 0 auto;
-      padding: 14mm 18mm;
-      line-height: 1.5;
-      font-size: 16px !important;
+      padding: 13mm 16mm 13mm 25mm;
+      line-height: 1.48;
+      font-size: 14.5px !important;
       display: flex;
       flex-direction: column;
       justify-content: flex-start;
@@ -370,48 +373,48 @@
     }
 
     .a4-logo {
-      width: 66px;
-      height: 66px;
+      width: 62px;
+      height: 62px;
       object-fit: contain;
       display: block;
       margin: 0 auto 6px;
     }
 
     .a4-title {
-      font-size: 16px !important;
+      font-size: 14.5px !important;
       font-weight: 700 !important;
       margin: 0;
     }
 
     .a4-subtitle {
-      font-size: 16px !important;
+      font-size: 14.5px !important;
       font-weight: 700 !important;
       margin-top: 2px;
     }
 
     .a4-section-heading {
-      font-size: 16px !important;
+      font-size: 14.5px !important;
       font-weight: 700 !important;
-      margin-top: 10px;
-      margin-bottom: 6px;
+      margin-top: 9px;
+      margin-bottom: 5px;
     }
 
     .a4-info-list {
       display: flex;
       flex-direction: column;
-      gap: 4px;
-      font-size: 16px !important;
+      gap: 3px;
+      font-size: 14.5px !important;
     }
 
     .a4-info-row {
-      font-size: 16px !important;
-      line-height: 1.5;
+      font-size: 14.5px !important;
+      line-height: 1.48;
     }
 
     .a4-photos-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 14px;
+      gap: 12px;
       margin-top: 6px;
       margin-bottom: 8px;
     }
@@ -419,7 +422,7 @@
     .a4-photo-card {
       border: 1px solid #000000 !important;
       border-radius: 6px;
-      padding: 8px;
+      padding: 7px;
       background-color: #ffffff;
       text-align: center;
       display: flex;
@@ -429,7 +432,7 @@
 
     .a4-photo-img {
       width: 100%;
-      height: 180px;
+      height: 170px;
       object-fit: contain;
       display: block;
       margin: 0 auto;
@@ -438,26 +441,26 @@
     .a4-footer-sign {
       display: flex;
       justify-content: flex-end;
-      margin-top: 12px;
+      margin-top: 10px;
       padding-top: 2px;
     }
 
     .a4-sign-box {
-      width: 280px;
+      width: 260px;
       text-align: center;
-      font-size: 16px !important;
-      line-height: 1.45;
+      font-size: 14.5px !important;
+      line-height: 1.42;
     }
 
     .a4-sign-line {
-      font-size: 16px !important;
+      font-size: 14.5px !important;
       font-weight: 600;
       margin: 2px 0;
     }
 
     .a4-sig-img {
-      height: 52px;
-      max-width: 210px;
+      height: 48px;
+      max-width: 200px;
       object-fit: contain;
       display: block;
       margin: 2px auto 4px;
@@ -467,19 +470,48 @@
       display: none;
       border-radius: 12px;
       padding: 10px 14px;
-      font-size: 0.96rem;
+      font-size: 0.94rem;
       margin-bottom: 14px;
     }
 
     @media (max-width: 767.98px) {
-      body { padding-bottom: 78px; }
-      .main-container { margin: 14px auto 24px; padding: 0 12px; }
-      .surface-card { padding: 16px; border-radius: 16px; }
-      .login-card { padding: 24px 18px 22px; border-radius: 20px; max-width: 100%; }
-      .login-title { font-size: 1.12rem; }
+      body {
+        padding-bottom: 78px;
+        font-size: 14.5px;
+      }
+
+      .main-container {
+        margin: 12px auto 22px;
+        padding: 0 10px;
+      }
+
+      .surface-card {
+        padding: 14px;
+        border-radius: 16px;
+      }
+
+      .login-card {
+        padding: 22px 16px 20px;
+        border-radius: 20px;
+        max-width: 100%;
+      }
+
+      .login-title {
+        font-size: 1.08rem;
+      }
+
       .desktop-only-nav { display: none !important; }
       .desktop-table-wrap { display: none !important; }
       .mobile-cards-list { display: block; }
+
+      .mobile-report-card {
+        padding: 13px;
+        border-radius: 14px;
+      }
+
+      .mobile-meta-row {
+        font-size: 0.88rem;
+      }
 
       .mobile-bottom-nav {
         display: flex;
@@ -499,17 +531,38 @@
         flex: 1;
         border-radius: 10px;
         font-weight: 600;
-        font-size: 0.95rem;
-        padding: 9px 6px;
+        font-size: 0.88rem;
+        padding: 8px 6px;
       }
 
       .photo-preview-frame {
-        height: 145px;
+        height: 140px;
+      }
+
+      /* พรีวิวรายงานบนมือถือให้อ่านง่าย สวยงาม พอดีจอ */
+      #previewModal .modal-dialog {
+        margin: 8px;
+      }
+
+      #previewModal .modal-body {
+        padding: 10px !important;
+      }
+
+      .a4-sheet,
+      .a4-sheet * {
+        font-size: 13px !important;
       }
 
       .a4-sheet {
-        padding: 12mm;
+        padding: 10mm 8mm 10mm 12mm;
         min-height: auto;
+        line-height: 1.42;
+        border-radius: 10px;
+      }
+
+      .a4-logo {
+        width: 48px;
+        height: 48px;
       }
 
       .a4-photos-grid {
@@ -517,8 +570,21 @@
         gap: 8px;
       }
 
+      .a4-photo-card {
+        padding: 5px;
+      }
+
       .a4-photo-img {
-        height: 135px;
+        height: 112px;
+      }
+
+      .a4-sign-box {
+        width: 195px;
+      }
+
+      .a4-sig-img {
+        height: 40px;
+        max-width: 150px;
       }
     }
   </style>
@@ -568,7 +634,7 @@
         <div class="d-flex align-items-center gap-2 gap-md-3">
           <img id="topLogo" src="" alt="โลโก้โรงเรียนพิมานพิทยาสรรค์" class="topbar-logo" />
           <div>
-            <div class="fw-bold" style="font-size:1.05rem; line-height:1.25;">ระบบรายงานแหล่งเรียนรู้และภูมิปัญญาท้องถิ่น</div>
+            <div class="fw-bold" style="font-size:1rem; line-height:1.25;">ระบบรายงานแหล่งเรียนรู้และภูมิปัญญาท้องถิ่น</div>
             <div class="small opacity-90" id="roleScopeSubtitle">กลุ่มบริหารวิชาการ • โรงเรียนพิมานพิทยาสรรค์</div>
           </div>
         </div>
@@ -580,7 +646,7 @@
           <button type="button" class="btn btn-outline-light nav-pill-btn d-none" id="navSummaryBtn" onclick="switchView('summary')">
             สรุปรายงานข้อมูล
           </button>
-          <span class="badge bg-light text-dark px-3 py-2 rounded-3" id="currentUserBadge" style="font-size:0.9rem;">ผู้ใช้งาน</span>
+          <span class="badge bg-light text-dark px-3 py-2 rounded-3" id="currentUserBadge" style="font-size:0.88rem;">ผู้ใช้งาน</span>
           <button type="button" class="btn btn-danger btn-sm rounded-3 px-3 py-2 fw-semibold" onclick="logoutUser()">
             ออกจากระบบ
           </button>
@@ -617,7 +683,7 @@
 
         <div class="row g-2 mb-3">
           <div class="col-md-5">
-            <input type="text" id="searchKeyword" class="form-control" oninput="renderReportsView()" />
+            <input type="text" id="searchKeyword" class="form-control" placeholder="ค้นหาชื่อกิจกรรม ชื่อแหล่งเรียนรู้ หรือกลุ่มสาระ..." oninput="renderReportsView()" />
           </div>
           <div class="col-md-3">
             <select id="filterYear" class="form-select" onchange="renderReportsView()">
@@ -637,20 +703,19 @@
           <table class="table table-hover report-table mb-0">
             <thead>
               <tr>
-                <th style="width:65px;" class="text-center">ลำดับ</th>
+                <th style="width:65px;">ลำดับ</th>
                 <th>ชื่อกิจกรรม</th>
                 <th>ชื่อแหล่งเรียนรู้</th>
                 <th>วันที่ในการศึกษา</th>
-                <th>กลุ่มบริหาร</th>
                 <th>กลุ่มสาระ</th>
                 <th>ประเภทแหล่งเรียนรู้</th>
-                <th class="text-center">ไฟล์รายงาน</th>
-                <th class="text-center" style="width:145px;">จัดการ</th>
+                <th>ไฟล์รายงาน</th>
+                <th style="width:145px;">จัดการ</th>
               </tr>
             </thead>
             <tbody id="reportsTableBody">
               <tr>
-                <td colspan="9" class="text-center py-4 text-muted">กำลังโหลดข้อมูลรายงาน...</td>
+                <td colspan="8" class="text-center py-4 text-muted">กำลังโหลดข้อมูลรายงาน...</td>
               </tr>
             </tbody>
           </table>
@@ -726,7 +791,6 @@
                 <option value="">-- เลือกภาคเรียน --</option>
                 <option value="ภาคเรียนที่ 1">ภาคเรียนที่ 1</option>
                 <option value="ภาคเรียนที่ 2">ภาคเรียนที่ 2</option>
-                <option value="ภาคฤดูร้อน">ภาคฤดูร้อน</option>
               </select>
             </div>
 
@@ -885,10 +949,10 @@
             <table class="table table-bordered table-hover report-table mb-0">
               <thead>
                 <tr>
-                  <th style="width:70px;" class="text-center">ลำดับ</th>
+                  <th style="width:70px;">ลำดับ</th>
                   <th>ข้อมูลแหล่งเรียนรู้</th>
-                  <th style="width:160px;" class="text-end">จำนวนคน</th>
-                  <th style="width:160px;" class="text-end">จำนวนครั้งที่ใช้</th>
+                  <th style="width:160px;">จำนวนคน</th>
+                  <th style="width:160px;">จำนวนครั้งที่ใช้</th>
                 </tr>
               </thead>
               <tbody id="summaryInternalBody">
@@ -904,10 +968,10 @@
             <table class="table table-bordered table-hover report-table mb-0">
               <thead>
                 <tr>
-                  <th style="width:70px;" class="text-center">ลำดับ</th>
+                  <th style="width:70px;">ลำดับ</th>
                   <th>ข้อมูลแหล่งเรียนรู้</th>
-                  <th style="width:160px;" class="text-end">จำนวนคน</th>
-                  <th style="width:160px;" class="text-end">จำนวนครั้งที่ใช้</th>
+                  <th style="width:160px;">จำนวนคน</th>
+                  <th style="width:160px;">จำนวนครั้งที่ใช้</th>
                 </tr>
               </thead>
               <tbody id="summaryExternalBody">
@@ -932,7 +996,7 @@
     </nav>
   </section>
 
-  <!-- 3. โมเดลดูรายงาน (A4, หัวข้อรายงานแหล่งเรียนรู้และภูมิปัญญาท้องถิ่น, ฟอนต์ทั้งหมด 16px) -->
+  <!-- 3. โมเดลดูรายงาน -->
   <div class="modal fade" id="previewModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-scrollable">
       <div class="modal-content rounded-4">
@@ -1027,7 +1091,7 @@
       GAS_WEB_APP_URL: 'https://script.google.com/macros/s/AKfycbx0GL6rokZf1yZgaLyvYtxLmHBlJ85bR6YuV00sqMrKLNg6Psnbd6nyGvGklgA8b8K-/exec',
       LOGO_URL: 'https://raw.githubusercontent.com/joodami/school-assets/main/logo.png',
       LOGIN_BG_URL: 'https://raw.githubusercontent.com/phiman-pssarabun/Learning_Site_Reports/main/PC/BG.jpg',
-      SESSION_KEY: 'piman_learning_site_session_v11'
+      SESSION_KEY: 'piman_learning_site_session_v13'
     };
 
     const SITE_OPTIONS = {
@@ -1164,13 +1228,8 @@
       const adminMode = isAdmin();
       const navSummary = document.getElementById('navSummaryBtn');
       const mobSummary = document.getElementById('mobNavSummaryBtn');
-      if (!adminMode) {
-        if (navSummary) navSummary.remove();
-        if (mobSummary) mobSummary.remove();
-      } else {
-        if (navSummary) navSummary.classList.remove('d-none');
-        if (mobSummary) mobSummary.classList.remove('d-none');
-      }
+      if (navSummary) navSummary.classList.toggle('d-none', !adminMode);
+      if (mobSummary) mobSummary.classList.toggle('d-none', !adminMode);
     }
 
     (function initApp() {
@@ -1190,6 +1249,7 @@
 
     function showLoginScreen() {
       currentUser = null;
+      syncSummaryButtonsVisibility();
       document.getElementById('loginPhone').value = '';
       document.getElementById('loginAlert').style.display = 'none';
       document.getElementById('loginScreen').style.display = 'flex';
@@ -1302,6 +1362,8 @@
         viewName = 'list';
       }
 
+      syncSummaryButtonsVisibility();
+
       document.getElementById('viewList').classList.toggle('d-none', viewName !== 'list');
       document.getElementById('viewForm').classList.toggle('d-none', viewName !== 'form');
       document.getElementById('viewSummary').classList.toggle('d-none', viewName !== 'summary');
@@ -1340,7 +1402,7 @@
       if (!currentUser) return;
       const tbody = document.getElementById('reportsTableBody');
       const mobBox = document.getElementById('mobileReportsCards');
-      tbody.innerHTML = '<tr><td colspan="9" class="text-center py-4 text-muted">กำลังโหลดข้อมูลรายงาน...</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="8" class="text-center py-4 text-muted">กำลังโหลดข้อมูลรายงาน...</td></tr>';
       mobBox.innerHTML = '<div class="text-center py-4 text-muted">กำลังโหลดข้อมูลรายงาน...</div>';
 
       try {
@@ -1351,7 +1413,7 @@
         });
 
         if (!res.success) {
-          tbody.innerHTML = `<tr><td colspan="9" class="text-center py-4 text-danger">${escapeHtml(res.message || 'โหลดข้อมูลไม่สำเร็จ')}</td></tr>`;
+          tbody.innerHTML = `<tr><td colspan="8" class="text-center py-4 text-danger">${escapeHtml(res.message || 'โหลดข้อมูลไม่สำเร็จ')}</td></tr>`;
           mobBox.innerHTML = `<div class="text-center py-4 text-danger">${escapeHtml(res.message || 'โหลดข้อมูลไม่สำเร็จ')}</div>`;
           return;
         }
@@ -1368,7 +1430,7 @@
         populateFilterYearOptions();
         renderReportsView();
       } catch (err) {
-        tbody.innerHTML = '<tr><td colspan="9" class="text-center py-4 text-danger">เกิดข้อผิดพลาดในการเชื่อมต่อฐานข้อมูล</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="8" class="text-center py-4 text-danger">เกิดข้อผิดพลาดในการเชื่อมต่อฐานข้อมูล</td></tr>';
         mobBox.innerHTML = '<div class="text-center py-4 text-danger">เกิดข้อผิดพลาดในการเชื่อมต่อฐานข้อมูล</div>';
       }
     }
@@ -1422,7 +1484,7 @@
       const mobBox = document.getElementById('mobileReportsCards');
 
       if (filtered.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="9" class="text-center py-4 text-muted">ไม่พบข้อมูลรายงาน</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="8" class="text-center py-4 text-muted">ไม่พบข้อมูลรายงาน</td></tr>';
         mobBox.innerHTML = '<div class="text-center py-4 text-muted">ไม่พบข้อมูลรายงาน</div>';
         return;
       }
@@ -1430,12 +1492,11 @@
       tbody.innerHTML = filtered.map((r, idx) => `
         <tr>
           <td class="text-center fw-bold">${idx + 1}</td>
-          <td class="fw-semibold">${escapeHtml(r.activity_name)}</td>
-          <td>${escapeHtml(r.site_name)}</td>
-          <td>${escapeHtml(formatThaiDate(r.study_date))}</td>
-          <td>${escapeHtml(r.admin_group)}</td>
-          <td>${escapeHtml(r.subject_group)}</td>
-          <td><span class="${getTypeBadgeClass(r.site_type)}">${escapeHtml(r.site_type)}</span></td>
+          <td class="text-start fw-semibold">${escapeHtml(r.activity_name)}</td>
+          <td class="text-start">${escapeHtml(r.site_name)}</td>
+          <td class="text-center">${escapeHtml(formatThaiDate(r.study_date))}</td>
+          <td class="text-center">${escapeHtml(r.subject_group)}</td>
+          <td class="text-center"><span class="${getTypeBadgeClass(r.site_type)}">${escapeHtml(r.site_type)}</span></td>
           <td class="text-center">${renderReportFileCell(r)}</td>
           <td class="text-center text-nowrap">
             <button type="button" class="btn btn-sm btn-warning rounded-2 fw-semibold me-1" onclick="openFormForEdit('${escapeJs(r.report_id)}')">
@@ -1452,29 +1513,25 @@
         <div class="mobile-report-card">
           <div class="d-flex align-items-start justify-content-between gap-2 mb-2">
             <div>
-              <span class="badge mb-1" style="background:#e0f2fe; color:#0369a1;">#${idx + 1}</span>
-              <div class="fw-bold" style="font-size:1.05rem; color:#0c4a6e;">${escapeHtml(r.activity_name)}</div>
+              <span class="badge mb-1" style="background:#e0f2fe; color:#0369a1;">ลำดับที่ ${idx + 1}</span>
+              <div class="fw-bold" style="font-size:1rem; color:#0c4a6e; line-height:1.35;">${escapeHtml(r.activity_name)}</div>
             </div>
             <span class="${getTypeBadgeClass(r.site_type)}">${escapeHtml(r.site_type)}</span>
           </div>
           <div class="mobile-meta-row">
-            <span class="text-muted">แหล่งเรียนรู้</span>
+            <span class="text-muted text-nowrap">แหล่งเรียนรู้</span>
             <span class="fw-semibold text-end">${escapeHtml(r.site_name)}</span>
           </div>
           <div class="mobile-meta-row">
-            <span class="text-muted">วันที่ศึกษา</span>
+            <span class="text-muted text-nowrap">วันที่ศึกษา</span>
             <span class="text-end">${escapeHtml(formatThaiDate(r.study_date))}</span>
           </div>
           <div class="mobile-meta-row">
-            <span class="text-muted">กลุ่มบริหาร</span>
-            <span class="text-end">${escapeHtml(r.admin_group)}</span>
-          </div>
-          <div class="mobile-meta-row">
-            <span class="text-muted">กลุ่มสาระ</span>
+            <span class="text-muted text-nowrap">กลุ่มสาระ</span>
             <span class="text-end">${escapeHtml(r.subject_group)}</span>
           </div>
           <div class="mobile-meta-row">
-            <span class="text-muted">ไฟล์รายงาน</span>
+            <span class="text-muted text-nowrap">ไฟล์รายงาน</span>
             <span class="text-end">${r.report_file_url ? `<a href="${escapeHtml(r.report_file_url)}" target="_blank" rel="noopener noreferrer" class="fw-semibold" style="color:#0369a1;">เปิดไฟล์ PDF</a>` : '<span class="text-muted">รอสร้างไฟล์</span>'}</span>
           </div>
           <div class="d-flex gap-2 mt-3 pt-2 border-top">
@@ -1599,7 +1656,7 @@
     function initSignaturePad() {
       const canvas = document.getElementById('sigCanvas');
       const ctx = canvas.getContext('2d');
-      const cssHeight = 175;
+      const cssHeight = 170;
 
       resizeSignatureCanvas = function () {
         const width = Math.max(canvas.parentElement ? canvas.parentElement.clientWidth : canvas.clientWidth, 120);
@@ -2018,18 +2075,18 @@
         return `
           <tr>
             <td class="text-center">${i + 1}</td>
-            <td class="fw-semibold">${escapeHtml(row.site_name)}</td>
-            <td class="text-end">${people.toLocaleString()}</td>
-            <td class="text-end">${count.toLocaleString()}</td>
+            <td class="text-start fw-semibold">${escapeHtml(row.site_name)}</td>
+            <td class="text-center">${people.toLocaleString()}</td>
+            <td class="text-center">${count.toLocaleString()}</td>
           </tr>
         `;
       }).join('');
 
       const totalHtml = `
         <tr class="table-info fw-bold">
-          <td colspan="2" class="text-end">รวมทั้งหมด</td>
-          <td class="text-end">${sumPeople.toLocaleString()}</td>
-          <td class="text-end">${sumCount.toLocaleString()}</td>
+          <td colspan="2" class="text-center">รวมทั้งหมด</td>
+          <td class="text-center">${sumPeople.toLocaleString()}</td>
+          <td class="text-center">${sumCount.toLocaleString()}</td>
         </tr>
       `;
 
@@ -2057,7 +2114,7 @@
       if (!val) return '-';
       const d = new Date(val);
       if (Number.isNaN(d.getTime())) return String(val);
-      return d.toLocaleDateString('th-TH', { year: 'numeric', month: 'short', day: 'numeric' });
+      return d.toLocaleDateString('th-TH', { year: 'numeric', month: 'long', day: 'numeric' });
     }
 
     function escapeHtml(str) {
