@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/html2pdf.js@0.10.1/dist/html2pdf.bundle.min.js"></script>
   <style>
     :root {
@@ -25,6 +26,10 @@
     * {
       box-sizing: border-box;
       font-family: 'Sarabun', sans-serif !important;
+    }
+
+    .bi {
+      font-family: 'bootstrap-icons' !important;
     }
 
     body {
@@ -64,14 +69,14 @@
       position: relative;
       z-index: 2;
       width: 100%;
-      max-width: 520px;
+      max-width: 560px;
       background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-radius: 24px;
       box-shadow: 0 20px 48px rgba(12, 74, 110, 0.25);
       border: 1px solid rgba(255, 255, 255, 0.85);
-      padding: 32px 28px 26px;
+      padding: 32px 24px 26px;
       text-align: center;
     }
 
@@ -95,11 +100,12 @@
     }
 
     .login-title {
-      font-size: 1.25rem;
+      font-size: 1.18rem;
       font-weight: 700;
       color: var(--sky-navy);
       line-height: 1.35;
       margin-bottom: 4px;
+      white-space: nowrap;
     }
 
     .login-school {
@@ -179,6 +185,20 @@
       background-color: #ffffff;
       border-radius: 50%;
       padding: 3px;
+      flex-shrink: 0;
+    }
+
+    .topbar-title-main {
+      font-size: 1rem;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+
+    .topbar-title-sub {
+      font-size: 0.82rem;
+      line-height: 1.25;
+      white-space: nowrap;
+      opacity: 0.92;
     }
 
     .nav-pill-btn {
@@ -280,6 +300,24 @@
       box-shadow: 0 3px 10px rgba(3, 105, 161, 0.04);
     }
 
+    .mobile-summary-card {
+      background-color: #f8fcff;
+      border: 1px solid var(--sky-border);
+      border-radius: 12px;
+      padding: 11px 13px;
+      margin-bottom: 8px;
+    }
+
+    .mobile-summary-total {
+      background-color: #e0f2fe;
+      border: 1px solid #7dd3fc;
+      border-radius: 12px;
+      padding: 11px 13px;
+      margin-top: 8px;
+      font-weight: 700;
+      color: #0c4a6e;
+    }
+
     .mobile-meta-row {
       display: flex;
       justify-content: space-between;
@@ -349,6 +387,11 @@
     /* ---------------- OFFICIAL A4 REPORT ---------------- */
     #previewModal .modal-dialog { max-width: 860px; }
 
+    #previewModal .modal-title {
+      font-size: 1.08rem;
+      white-space: nowrap;
+    }
+
     .a4-sheet,
     .a4-sheet * {
       font-family: 'Sarabun', sans-serif !important;
@@ -359,13 +402,13 @@
 
     .a4-sheet {
       background-color: #ffffff !important;
-      width: 100%;
+      width: 210mm;
       max-width: 210mm;
       height: 282mm;
       max-height: 282mm;
       margin: 0 auto;
-      padding: 22mm 16mm 13mm 25mm;
-      line-height: 1.42;
+      padding: 20mm 16mm 13mm 25mm;
+      line-height: 1.4;
       font-size: 14.5px !important;
       display: flex;
       flex-direction: column;
@@ -376,7 +419,7 @@
     .a4-header {
       text-align: center;
       padding-bottom: 2px;
-      margin-bottom: 9px;
+      margin-bottom: 8px;
     }
 
     .a4-logo {
@@ -391,34 +434,34 @@
       font-size: 14.5px !important;
       font-weight: 700 !important;
       margin: 0;
-      line-height: 1.36;
+      line-height: 1.35;
     }
 
     .a4-subtitle {
       font-size: 14.5px !important;
       font-weight: 700 !important;
       margin-top: 2px;
-      line-height: 1.36;
+      line-height: 1.35;
     }
 
     .a4-section-heading {
       font-size: 14.5px !important;
       font-weight: 700 !important;
-      margin-top: 7px;
+      margin-top: 6px;
       margin-bottom: 4px;
-      line-height: 1.36;
+      line-height: 1.35;
     }
 
     .a4-info-list {
       display: flex;
       flex-direction: column;
-      gap: 2.5px;
+      gap: 2px;
       font-size: 14.5px !important;
     }
 
     .a4-info-row {
       font-size: 14.5px !important;
-      line-height: 1.42;
+      line-height: 1.4;
     }
 
     .a4-photos-grid {
@@ -426,14 +469,14 @@
       grid-template-columns: 1fr 1fr;
       gap: 12px;
       margin-top: 4px;
-      margin-bottom: 7px;
+      margin-bottom: 6px;
     }
 
     .a4-photo-card {
       border: 1px solid #cbd5e1 !important;
       border-radius: 8px;
       padding: 5px;
-      height: 176px;
+      height: 202px;
       background-color: #ffffff;
       overflow: hidden;
     }
@@ -449,7 +492,7 @@
     .a4-footer-sign {
       display: flex;
       justify-content: flex-end;
-      margin-top: 5px;
+      margin-top: 4px;
       padding-top: 0;
     }
 
@@ -475,6 +518,38 @@
       display: block;
       margin: 0 auto -4px;
       filter: contrast(1.45);
+    }
+
+    /* โหมดสร้างไฟล์ PDF ให้ยึดสัดส่วน A4 เหมือนเดสก์ท็อปเสมอ */
+    .a4-sheet.pdf-export-mode,
+    .a4-sheet.pdf-export-mode * {
+      font-size: 14.5px !important;
+    }
+
+    .a4-sheet.pdf-export-mode {
+      width: 210mm !important;
+      max-width: 210mm !important;
+      height: 282mm !important;
+      max-height: 282mm !important;
+      padding: 20mm 16mm 13mm 25mm !important;
+      line-height: 1.4 !important;
+      overflow: hidden !important;
+    }
+
+    .a4-sheet.pdf-export-mode .a4-logo {
+      width: 64px !important;
+      height: 64px !important;
+    }
+
+    .a4-sheet.pdf-export-mode .a4-photo-card {
+      height: 202px !important;
+      padding: 5px !important;
+    }
+
+    .a4-sheet.pdf-export-mode .a4-sig-img {
+      height: 56px !important;
+      max-width: 230px !important;
+      margin: 0 auto -4px !important;
     }
 
     .inline-status {
@@ -542,7 +617,7 @@
 
     @media (max-width: 767.98px) {
       body {
-        padding-bottom: 72px;
+        padding-bottom: 78px;
         font-size: 13.5px;
       }
 
@@ -553,6 +628,14 @@
       .topbar-logo {
         width: 34px;
         height: 34px;
+      }
+
+      .topbar-title-main {
+        font-size: 0.85rem;
+      }
+
+      .topbar-title-sub {
+        font-size: 0.72rem;
       }
 
       .main-container {
@@ -590,7 +673,7 @@
       }
 
       .login-card {
-        padding: 20px 14px 16px;
+        padding: 20px 12px 16px;
         border-radius: 18px;
         max-width: 100%;
       }
@@ -601,11 +684,11 @@
       }
 
       .login-title {
-        font-size: 1rem;
+        font-size: 0.92rem;
       }
 
       .login-school {
-        font-size: 0.88rem;
+        font-size: 0.86rem;
         margin-bottom: 14px;
       }
 
@@ -615,6 +698,7 @@
       }
 
       .desktop-only-nav { display: none !important; }
+      .mobile-only-action { display: none !important; }
       .desktop-table-wrap { display: none !important; }
       .mobile-cards-list { display: block; }
 
@@ -652,24 +736,35 @@
 
       .mobile-bottom-nav {
         display: flex;
+        align-items: center;
         position: fixed;
         bottom: 0;
         left: 0;
         right: 0;
         background-color: #ffffff;
         border-top: 1px solid var(--sky-border);
-        box-shadow: 0 -4px 14px rgba(3, 105, 161, 0.1);
+        box-shadow: 0 -4px 16px rgba(3, 105, 161, 0.12);
         z-index: 1030;
-        padding: 7px 10px;
+        padding: 6px 8px;
         gap: 6px;
       }
 
       .mobile-bottom-nav button {
         flex: 1;
-        border-radius: 9px;
+        border-radius: 11px;
         font-weight: 600;
-        font-size: 0.8rem;
-        padding: 7px 4px;
+        font-size: 0.72rem;
+        padding: 6px 2px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+        line-height: 1.15;
+      }
+
+      .mobile-bottom-nav button i {
+        font-size: 1.05rem;
       }
 
       .photo-preview-frame {
@@ -689,17 +784,23 @@
         margin: 8px;
       }
 
-      #previewModal .modal-body {
-        padding: 10px !important;
+      #previewModal .modal-title {
+        font-size: 0.92rem;
       }
 
-      .a4-sheet,
-      .a4-sheet * {
+      #previewModal .modal-body {
+        padding: 10px !important;
+        overflow-x: auto;
+      }
+
+      .a4-sheet:not(.pdf-export-mode),
+      .a4-sheet:not(.pdf-export-mode) * {
         font-size: 12.5px !important;
       }
 
-      .a4-sheet {
-        padding: 17mm 8mm 10mm 10mm;
+      .a4-sheet:not(.pdf-export-mode) {
+        width: 100%;
+        padding: 16mm 8mm 10mm 10mm;
         height: auto;
         max-height: none;
         line-height: 1.44;
@@ -707,38 +808,38 @@
         overflow: visible;
       }
 
-      .a4-header {
+      .a4-sheet:not(.pdf-export-mode) .a4-header {
         margin-bottom: 8px;
       }
 
-      .a4-logo {
+      .a4-sheet:not(.pdf-export-mode) .a4-logo {
         width: 52px !important;
         height: 52px !important;
       }
 
-      .a4-photos-grid {
+      .a4-sheet:not(.pdf-export-mode) .a4-photos-grid {
         grid-template-columns: 1fr 1fr;
         gap: 8px;
         margin-top: 6px;
         margin-bottom: 8px;
       }
 
-      .a4-photo-card {
+      .a4-sheet:not(.pdf-export-mode) .a4-photo-card {
         padding: 4px;
-        height: 132px;
+        height: 146px;
       }
 
-      .a4-photo-img {
+      .a4-sheet:not(.pdf-export-mode) .a4-photo-img {
         width: 100%;
         height: 100%;
         object-fit: cover;
       }
 
-      .a4-sign-box {
+      .a4-sheet:not(.pdf-export-mode) .a4-sign-box {
         width: 185px;
       }
 
-      .a4-sig-img {
+      .a4-sheet:not(.pdf-export-mode) .a4-sig-img {
         height: 46px !important;
         max-width: 170px !important;
         margin: 0 auto -3px;
@@ -789,11 +890,11 @@
   <section id="appScreen">
     <header class="topbar">
       <div class="container-fluid px-1 px-md-4 d-flex align-items-center justify-content-between gap-2">
-        <div class="d-flex align-items-center gap-2 gap-md-3">
+        <div class="d-flex align-items-center gap-2 gap-md-3 overflow-hidden">
           <img id="topLogo" src="" alt="โลโก้โรงเรียนพิมานพิทยาสรรค์" class="topbar-logo" />
-          <div>
-            <div class="fw-bold" style="font-size:1rem; line-height:1.25;">ระบบรายงานแหล่งเรียนรู้และภูมิปัญญาท้องถิ่น</div>
-            <div class="small opacity-90" id="roleScopeSubtitle">กลุ่มบริหารวิชาการ • โรงเรียนพิมานพิทยาสรรค์</div>
+          <div class="overflow-hidden">
+            <div class="fw-bold topbar-title-main">ระบบรายงานแหล่งเรียนรู้และภูมิปัญญาท้องถิ่น</div>
+            <div class="topbar-title-sub" id="roleScopeSubtitle">กลุ่มบริหารวิชาการ • โรงเรียนพิมานพิทยาสรรค์</div>
           </div>
         </div>
 
@@ -810,7 +911,7 @@
           </button>
         </div>
 
-        <button type="button" class="btn btn-outline-light btn-sm rounded-3 d-md-none px-2 py-1" onclick="logoutUser()">
+        <button type="button" class="btn btn-outline-light btn-sm rounded-3 d-md-none px-2 py-1 flex-shrink-0" onclick="logoutUser()">
           ออก
         </button>
       </div>
@@ -829,7 +930,7 @@
             </div>
             <p class="text-muted small mb-0" id="listDesc">แสดงเฉพาะรายงานที่คุณเป็นผู้บันทึก สามารถเพิ่ม ดู แก้ไข หรือลบรายงานของตนเองได้</p>
           </div>
-          <div class="d-flex flex-wrap gap-2">
+          <div class="d-flex flex-wrap gap-2 mobile-only-action">
             <button type="button" class="btn btn-outline-sky rounded-3 px-3" onclick="loadReports()">
               รีเฟรชข้อมูล
             </button>
@@ -1125,7 +1226,7 @@
 
         <div class="mb-4">
           <h3 class="h6 fw-bold mb-2" style="color:#0369a1;">1. ตารางสรุปแหล่งเรียนรู้ภายใน</h3>
-          <div class="table-wrap">
+          <div class="table-wrap desktop-table-wrap">
             <table class="table table-bordered table-hover report-table mb-0">
               <thead>
                 <tr>
@@ -1140,11 +1241,12 @@
               </tbody>
             </table>
           </div>
+          <div id="summaryInternalCards" class="mobile-cards-list"></div>
         </div>
 
         <div class="mb-4">
           <h3 class="h6 fw-bold mb-2" style="color:#0369a1;">2. ตารางสรุปแหล่งเรียนรู้ภายนอก</h3>
-          <div class="table-wrap">
+          <div class="table-wrap desktop-table-wrap">
             <table class="table table-bordered table-hover report-table mb-0">
               <thead>
                 <tr>
@@ -1159,11 +1261,12 @@
               </tbody>
             </table>
           </div>
+          <div id="summaryExternalCards" class="mobile-cards-list"></div>
         </div>
 
         <div>
           <h3 class="h6 fw-bold mb-2" style="color:#0369a1;">3. ตารางสรุปภูมิปัญญาท้องถิ่น</h3>
-          <div class="table-wrap">
+          <div class="table-wrap desktop-table-wrap">
             <table class="table table-bordered table-hover report-table mb-0">
               <thead>
                 <tr>
@@ -1178,19 +1281,27 @@
               </tbody>
             </table>
           </div>
+          <div id="summaryWisdomCards" class="mobile-cards-list"></div>
         </div>
       </div>
     </main>
 
     <nav class="mobile-bottom-nav">
       <button type="button" class="btn btn-sky" id="mobNavListBtn" onclick="switchView('list')">
-        รายการรายงาน
+        <i class="bi bi-journal-text"></i>
+        <span>รายการ</span>
       </button>
       <button type="button" class="btn btn-outline-sky d-none" id="mobNavSummaryBtn" onclick="switchView('summary')">
-        สรุปสถิติ
+        <i class="bi bi-bar-chart-line"></i>
+        <span>สรุปสถิติ</span>
+      </button>
+      <button type="button" class="btn btn-outline-sky" onclick="loadReports()">
+        <i class="bi bi-arrow-clockwise"></i>
+        <span>รีเฟรช</span>
       </button>
       <button type="button" class="btn btn-sky fw-bold" onclick="openFormForCreate()">
-        + เพิ่มรายงาน
+        <i class="bi bi-plus-circle-fill"></i>
+        <span>เพิ่มรายงาน</span>
       </button>
     </nav>
   </section>
@@ -1461,7 +1572,6 @@
       document.getElementById('loginScreen').style.backgroundImage = `url('${CONFIG.LOGIN_BG_URL}')`;
       document.getElementById('loginLogo').src = CONFIG.LOGO_URL;
       document.getElementById('topLogo').src = CONFIG.LOGO_URL;
-      document.getElementById('previewReportLogo').src = CONFIG.LOGO_URL;
       initSignaturePad();
 
       const savedUser = sessionStorage.getItem(CONFIG.SESSION_KEY);
@@ -1508,7 +1618,7 @@
         pill.style.color = '#0369a1';
         document.getElementById('listHeading').textContent = 'รายการรายงานของฉัน';
         document.getElementById('listDesc').textContent = 'แสดงเฉพาะรายงานของคุณ สามารถเพิ่ม ดู แก้ไข หรือลบรายงานของตนเองได้';
-        document.getElementById('roleScopeSubtitle').textContent = 'พื้นที่ส่วนตัวผู้ใช้งาน • กลุ่มบริหารวิชาการ โรงเรียนพิมานพิทยาสรรค์';
+        document.getElementById('roleScopeSubtitle').textContent = 'กลุ่มบริหารวิชาการ • โรงเรียนพิมานพิทยาสรรค์';
       }
 
       switchView('list');
@@ -1720,6 +1830,19 @@
       `;
     }
 
+    function renderMobileFileAction(r) {
+      if (r.report_file_url) {
+        return `
+          <a href="${escapeHtml(r.report_file_url)}" target="_blank" rel="noopener noreferrer" class="btn btn-sky btn-sm flex-fill rounded-3 py-1">
+            เปิดไฟล์ PDF
+          </a>
+        `;
+      }
+      return `
+        <span class="btn btn-outline-secondary btn-sm flex-fill rounded-3 py-1 disabled">รอสร้างไฟล์ PDF</span>
+      `;
+    }
+
     function renderReportsView() {
       const filtered = getFilteredReports();
       const tbody = document.getElementById('reportsTableBody');
@@ -1772,14 +1895,8 @@
             <span class="text-muted text-nowrap">กลุ่มสาระ</span>
             <span class="text-end">${escapeHtml(r.subject_group)}</span>
           </div>
-          <div class="mobile-meta-row">
-            <span class="text-muted text-nowrap">ไฟล์รายงาน</span>
-            <span class="text-end">${r.report_file_url ? `<a href="${escapeHtml(r.report_file_url)}" target="_blank" rel="noopener noreferrer" class="fw-semibold" style="color:#0369a1;">เปิดไฟล์ PDF</a>` : '<span class="text-muted">รอสร้างไฟล์</span>'}</span>
-          </div>
           <div class="d-flex gap-2 mt-2 pt-2 border-top">
-            <button type="button" class="btn btn-sky btn-sm flex-fill rounded-3 py-1" onclick="openSavedReportPreview('${escapeJs(r.report_id)}')">
-              ดูรายงาน
-            </button>
+            ${renderMobileFileAction(r)}
             <button type="button" class="btn btn-warning btn-sm rounded-3 px-2 py-1 fw-semibold" onclick="openFormForEdit('${escapeJs(r.report_id)}')">
               แก้ไข
             </button>
@@ -2222,6 +2339,8 @@
       const rawName = (draftPayload && (draftPayload.wisdom_name || draftPayload.activity_name)) || 'รายงานแหล่งเรียนรู้และภูมิปัญญาท้องถิ่น_A4';
       const fileBaseName = `รายงาน_${String(rawName).replace(/[^\u0E00-\u0E7Fa-zA-Z0-9_-]/g, '_')}`;
 
+      element.classList.add('pdf-export-mode');
+
       return html2pdf().set({
         margin: [0, 0, 0, 0],
         filename: `${fileBaseName}.pdf`,
@@ -2230,8 +2349,9 @@
           scale: 2,
           useCORS: true,
           allowTaint: true,
-          scrollY: 0,
-          windowHeight: element.scrollHeight
+          width: element.offsetWidth,
+          height: element.offsetHeight,
+          scrollY: 0
         },
         jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
         pagebreak: { mode: ['avoid-all'] }
@@ -2241,6 +2361,7 @@
     async function saveReportAndCreatePdf() {
       if (!draftPayload) return;
 
+      const element = document.getElementById('printableArea');
       const statusEl = document.getElementById('previewSaveStatus');
       const btn = document.getElementById('btnSaveReportDirect');
       const spinner = document.getElementById('saveDirectSpinner');
@@ -2255,6 +2376,8 @@
 
       try {
         const pdfDataUri = await buildPdfWorker().outputPdf('datauristring');
+        element.classList.remove('pdf-export-mode');
+
         const res = await callGas({
           ...draftPayload,
           actor_phone: currentUser ? currentUser.phone : draftPayload.actor_phone,
@@ -2271,6 +2394,7 @@
         switchView('list');
         await loadReports();
       } catch (err) {
+        element.classList.remove('pdf-export-mode');
         statusEl.className = 'alert alert-danger small mb-3';
         statusEl.textContent = err.message || 'เกิดข้อผิดพลาดระหว่างบันทึกรายงาน';
       } finally {
@@ -2355,6 +2479,9 @@
       document.getElementById('summaryInternalBody').innerHTML = '<tr><td colspan="4" class="text-center text-muted py-3">กำลังโหลด...</td></tr>';
       document.getElementById('summaryExternalBody').innerHTML = '<tr><td colspan="4" class="text-center text-muted py-3">กำลังโหลด...</td></tr>';
       document.getElementById('summaryWisdomBody').innerHTML = '<tr><td colspan="4" class="text-center text-muted py-3">กำลังโหลด...</td></tr>';
+      document.getElementById('summaryInternalCards').innerHTML = '<div class="text-center text-muted py-3">กำลังโหลด...</div>';
+      document.getElementById('summaryExternalCards').innerHTML = '<div class="text-center text-muted py-3">กำลังโหลด...</div>';
+      document.getElementById('summaryWisdomCards').innerHTML = '<div class="text-center text-muted py-3">กำลังโหลด...</div>';
 
       try {
         const res = await callGas({
@@ -2373,17 +2500,25 @@
         document.getElementById('statTotalPeople').textContent = Number(st.totalPeople || 0).toLocaleString();
 
         renderSummaryTable('summaryInternalBody', res.summary.internal || []);
+        renderSummaryCards('summaryInternalCards', res.summary.internal || []);
+
         renderSummaryTable('summaryExternalBody', res.summary.external || []);
+        renderSummaryCards('summaryExternalCards', res.summary.external || []);
 
         const wisdomRows = Array.isArray(res.summary.wisdom) && res.summary.wisdom.length > 0
           ? res.summary.wisdom
           : buildWisdomSummaryFallback(academicYear);
         renderWisdomSummaryTable('summaryWisdomBody', wisdomRows);
+        renderWisdomSummaryCards('summaryWisdomCards', wisdomRows);
       } catch (err) {
         const msg4 = `<tr><td colspan="4" class="text-center text-danger py-3">${escapeHtml(err.message)}</td></tr>`;
+        const msgCard = `<div class="text-center text-danger py-3">${escapeHtml(err.message)}</div>`;
         document.getElementById('summaryInternalBody').innerHTML = msg4;
         document.getElementById('summaryExternalBody').innerHTML = msg4;
         document.getElementById('summaryWisdomBody').innerHTML = msg4;
+        document.getElementById('summaryInternalCards').innerHTML = msgCard;
+        document.getElementById('summaryExternalCards').innerHTML = msgCard;
+        document.getElementById('summaryWisdomCards').innerHTML = msgCard;
       }
     }
 
@@ -2423,6 +2558,54 @@
       tbody.innerHTML = bodyHtml + totalHtml;
     }
 
+    function renderSummaryCards(boxId, rows) {
+      const box = document.getElementById(boxId);
+      if (!box) return;
+      if (!rows.length) {
+        box.innerHTML = '<div class="text-center text-muted py-3">ไม่มีข้อมูลในช่วงปีการศึกษาที่เลือก</div>';
+        return;
+      }
+
+      let sumPeople = 0;
+      let sumCount = 0;
+
+      const cardsHtml = rows.map((row, i) => {
+        const people = Number(row.total_people || 0);
+        const count = Number(row.usage_count || 0);
+        sumPeople += people;
+        sumCount += count;
+        return `
+          <div class="mobile-summary-card">
+            <div class="fw-bold mb-1" style="color:#0c4a6e;">${i + 1}. ${escapeHtml(row.site_name)}</div>
+            <div class="mobile-meta-row">
+              <span class="text-muted">จำนวนคน</span>
+              <span class="fw-semibold">${people.toLocaleString()} คน</span>
+            </div>
+            <div class="mobile-meta-row">
+              <span class="text-muted">จำนวนครั้งที่ใช้</span>
+              <span class="fw-semibold">${count.toLocaleString()} ครั้ง</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const totalCard = `
+        <div class="mobile-summary-total">
+          <div class="mb-1">รวมทั้งหมด</div>
+          <div class="mobile-meta-row">
+            <span>จำนวนคนรวม</span>
+            <span>${sumPeople.toLocaleString()} คน</span>
+          </div>
+          <div class="mobile-meta-row">
+            <span>จำนวนครั้งที่ใช้รวม</span>
+            <span>${sumCount.toLocaleString()} ครั้ง</span>
+          </div>
+        </div>
+      `;
+
+      box.innerHTML = cardsHtml + totalCard;
+    }
+
     function renderWisdomSummaryTable(tbodyId, rows) {
       const tbody = document.getElementById(tbodyId);
       if (!rows.length) {
@@ -2456,6 +2639,49 @@
       `;
 
       tbody.innerHTML = bodyHtml + totalHtml;
+    }
+
+    function renderWisdomSummaryCards(boxId, rows) {
+      const box = document.getElementById(boxId);
+      if (!box) return;
+      if (!rows.length) {
+        box.innerHTML = '<div class="text-center text-muted py-3">ไม่มีข้อมูลในช่วงปีการศึกษาที่เลือก</div>';
+        return;
+      }
+
+      let sumHours = 0;
+
+      const cardsHtml = rows.map((row, i) => {
+        const wisdomTitle = row.wisdom_name || row.site_name || '-';
+        const branchName = row.branch || row.wisdom_branch || '-';
+        const hours = Number(row.usage_count ?? row.teaching_hours ?? 0);
+        sumHours += hours;
+
+        return `
+          <div class="mobile-summary-card">
+            <div class="fw-bold mb-1" style="color:#0c4a6e;">${i + 1}. ${escapeHtml(wisdomTitle)}</div>
+            <div class="mobile-meta-row">
+              <span class="text-muted">สาขา</span>
+              <span class="fw-semibold">${escapeHtml(branchName)}</span>
+            </div>
+            <div class="mobile-meta-row">
+              <span class="text-muted">จำนวนครั้งที่ใช้</span>
+              <span class="fw-semibold">${hours.toLocaleString()}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const totalCard = `
+        <div class="mobile-summary-total">
+          <div class="mobile-meta-row">
+            <span>รวมทั้งหมด</span>
+            <span>${sumHours.toLocaleString()}</span>
+          </div>
+        </div>
+      `;
+
+      box.innerHTML = cardsHtml + totalCard;
     }
 
     function toDirectImageUrl(url) {
