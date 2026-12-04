@@ -118,7 +118,7 @@
     .topbar {
       background: linear-gradient(90deg, #0369a1 0%, #0284c7 100%);
       color: #ffffff;
-      padding: 10px 16px;
+      padding: 11px 16px;
       box-shadow: 0 4px 16px rgba(3, 105, 161, 0.2);
       position: sticky;
       top: 0;
@@ -152,7 +152,8 @@
 
     .topbar-title-main {
       font-size: 1rem;
-      line-height: 1.35;
+      line-height: 1.48;
+      padding-bottom: 1px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -161,8 +162,8 @@
     .topbar-title-sub {
       font-size: 0.78rem;
       opacity: 0.92;
-      line-height: 1.35;
-      margin-top: 5px;
+      line-height: 1.45;
+      margin-top: 8px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -171,8 +172,8 @@
     .topbar-user-mobile {
       font-size: 0.68rem;
       opacity: 0.95;
-      line-height: 1.35;
-      margin-top: 3px;
+      line-height: 1.42;
+      margin-top: 4px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -551,7 +552,7 @@
       object-fit: contain;
       display: block;
       margin: 0 auto -6px !important;
-      filter: contrast(1.65);
+      filter: contrast(1.75);
     }
 
     .a4-sheet.pdf-export-mode,
@@ -583,7 +584,7 @@
       height: 54px !important;
       max-width: 230px !important;
       margin: 0 auto -6px !important;
-      filter: contrast(1.65);
+      filter: contrast(1.75);
     }
 
     .inline-status {
@@ -612,7 +613,7 @@
       }
 
       .topbar {
-        padding: 8px 10px;
+        padding: 9px 10px;
       }
 
       .topbar-brand {
@@ -626,19 +627,20 @@
 
       .topbar-title-main {
         font-size: 0.78rem;
-        line-height: 1.32;
+        line-height: 1.45;
+        padding-bottom: 1px;
       }
 
       .topbar-title-sub {
         font-size: 0.65rem;
-        line-height: 1.32;
-        margin-top: 3px;
+        line-height: 1.42;
+        margin-top: 6px;
       }
 
       .topbar-user-mobile {
         font-size: 0.68rem;
-        line-height: 1.32;
-        margin-top: 2px;
+        line-height: 1.42;
+        margin-top: 4px;
       }
 
       .main-container {
@@ -2185,7 +2187,7 @@
       switchView('form');
     }
 
-    function compressImageFile(file, maxWidth = 960, quality = 0.78) {
+    function compressImageFile(file, maxWidth = 1280, quality = 0.85) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.onload = (ev) => {
@@ -2550,9 +2552,9 @@
       return html2pdf().set({
         margin: [0, 0, 0, 0],
         filename: `${fileBaseName}.pdf`,
-        image: { type: 'jpeg', quality: 0.92 },
+        image: { type: 'jpeg', quality: 0.95 },
         html2canvas: {
-          scale: 1.5,
+          scale: 2,
           useCORS: true,
           allowTaint: true,
           width: element.offsetWidth,
