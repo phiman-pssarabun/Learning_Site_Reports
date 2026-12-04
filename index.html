@@ -364,8 +364,8 @@
       height: 282mm;
       max-height: 282mm;
       margin: 0 auto;
-      padding: 15mm 16mm 13mm 25mm;
-      line-height: 1.44;
+      padding: 22mm 16mm 13mm 25mm;
+      line-height: 1.42;
       font-size: 14.5px !important;
       display: flex;
       flex-direction: column;
@@ -376,56 +376,64 @@
     .a4-header {
       text-align: center;
       padding-bottom: 2px;
-      margin-bottom: 10px;
+      margin-bottom: 9px;
+    }
+
+    .a4-logo {
+      width: 64px !important;
+      height: 64px !important;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto 6px;
     }
 
     .a4-title {
       font-size: 14.5px !important;
       font-weight: 700 !important;
       margin: 0;
-      line-height: 1.38;
+      line-height: 1.36;
     }
 
     .a4-subtitle {
       font-size: 14.5px !important;
       font-weight: 700 !important;
       margin-top: 2px;
-      line-height: 1.38;
+      line-height: 1.36;
     }
 
     .a4-section-heading {
       font-size: 14.5px !important;
       font-weight: 700 !important;
-      margin-top: 8px;
-      margin-bottom: 5px;
-      line-height: 1.38;
+      margin-top: 7px;
+      margin-bottom: 4px;
+      line-height: 1.36;
     }
 
     .a4-info-list {
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 2.5px;
       font-size: 14.5px !important;
     }
 
     .a4-info-row {
       font-size: 14.5px !important;
-      line-height: 1.44;
+      line-height: 1.42;
     }
 
     .a4-photos-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 12px;
-      margin-top: 5px;
-      margin-bottom: 8px;
+      margin-top: 4px;
+      margin-bottom: 7px;
     }
 
     .a4-photo-card {
       border: 1px solid #cbd5e1 !important;
       border-radius: 8px;
       padding: 5px;
-      height: 188px;
+      height: 176px;
       background-color: #ffffff;
       overflow: hidden;
     }
@@ -441,7 +449,7 @@
     .a4-footer-sign {
       display: flex;
       justify-content: flex-end;
-      margin-top: 6px;
+      margin-top: 5px;
       padding-top: 0;
     }
 
@@ -691,7 +699,7 @@
       }
 
       .a4-sheet {
-        padding: 12mm 8mm 10mm 10mm;
+        padding: 17mm 8mm 10mm 10mm;
         height: auto;
         max-height: none;
         line-height: 1.44;
@@ -703,6 +711,11 @@
         margin-bottom: 8px;
       }
 
+      .a4-logo {
+        width: 52px !important;
+        height: 52px !important;
+      }
+
       .a4-photos-grid {
         grid-template-columns: 1fr 1fr;
         gap: 8px;
@@ -712,7 +725,7 @@
 
       .a4-photo-card {
         padding: 4px;
-        height: 138px;
+        height: 132px;
       }
 
       .a4-photo-img {
@@ -1195,6 +1208,7 @@
           <div id="previewSaveStatus" class="alert alert-info d-none small mb-3"></div>
           <div id="printableArea" class="a4-sheet">
             <div class="a4-header">
+              <img id="previewReportLogo" src="" alt="โลโก้โรงเรียนพิมานพิทยาสรรค์" class="a4-logo" crossorigin="anonymous" />
               <div class="a4-title">รายงานแหล่งเรียนรู้และภูมิปัญญาท้องถิ่น</div>
               <div class="a4-subtitle">กลุ่มบริหารวิชาการ</div>
             </div>
@@ -1204,16 +1218,16 @@
             <div class="a4-section-heading">ภาพประกอบ</div>
             <div class="a4-photos-grid">
               <div class="a4-photo-card">
-                <img id="pvImg1" src="" alt="ภาพประกอบ 1" class="a4-photo-img" />
+                <img id="pvImg1" src="" alt="ภาพประกอบ 1" class="a4-photo-img" crossorigin="anonymous" />
               </div>
               <div class="a4-photo-card">
-                <img id="pvImg2" src="" alt="ภาพประกอบ 2" class="a4-photo-img" />
+                <img id="pvImg2" src="" alt="ภาพประกอบ 2" class="a4-photo-img" crossorigin="anonymous" />
               </div>
             </div>
 
             <div class="a4-footer-sign">
               <div class="a4-sign-box">
-                <img id="pvSignature" src="" alt="ลายมือชื่อผู้รายงาน" class="a4-sig-img" />
+                <img id="pvSignature" src="" alt="ลายมือชื่อผู้รายงาน" class="a4-sig-img" crossorigin="anonymous" />
                 <div class="a4-sign-line">(<span id="pvReporterName"></span>)</div>
                 <div class="a4-sign-line">ผู้รายงาน</div>
               </div>
@@ -1447,6 +1461,7 @@
       document.getElementById('loginScreen').style.backgroundImage = `url('${CONFIG.LOGIN_BG_URL}')`;
       document.getElementById('loginLogo').src = CONFIG.LOGO_URL;
       document.getElementById('topLogo').src = CONFIG.LOGO_URL;
+      document.getElementById('previewReportLogo').src = CONFIG.LOGO_URL;
       initSignaturePad();
 
       const savedUser = sessionStorage.getItem(CONFIG.SESSION_KEY);
@@ -2167,6 +2182,8 @@
       const tch = Number(d.teacher_count || 0);
       const hrs = Number(d.teaching_hours || 0);
       const listEl = document.getElementById('pvInfoList');
+
+      document.getElementById('previewReportLogo').src = CONFIG.LOGO_URL;
 
       if (isWisdomType(d.site_type)) {
         listEl.innerHTML = `
