@@ -560,59 +560,15 @@
       margin-bottom: 14px;
     }
 
-    @media print {
-      body {
-        background-color: #ffffff !important;
-        padding: 0 !important;
-        margin: 0 !important;
-      }
-
-      .topbar,
-      .mobile-bottom-nav,
-      .no-print,
-      #loginScreen,
-      #viewList,
-      #viewForm,
-      #globalBanner,
-      .modal {
-        display: none !important;
-      }
-
-      #appScreen,
-      #viewSummary {
-        display: block !important;
-      }
-
-      .main-container {
-        max-width: 100% !important;
-        margin: 0 !important;
-        padding: 0 !important;
-      }
-
-      .surface-card {
-        border: none !important;
-        box-shadow: none !important;
-        padding: 0 !important;
-        border-radius: 0 !important;
-      }
-
-      .table-wrap {
-        overflow: visible !important;
-        border: none !important;
-      }
-
-      table.report-table th {
-        background-color: #e0f2fe !important;
-        color: #0c4a6e !important;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-      }
-
-      tr.table-info td {
-        background-color: #f0f9ff !important;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-      }
+    .mobile-logout-btn {
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
+      flex-shrink: 0;
     }
 
     @media (max-width: 767.98px) {
@@ -622,20 +578,20 @@
       }
 
       .topbar {
-        padding: 9px 12px;
+        padding: 9px 10px;
       }
 
       .topbar-logo {
-        width: 34px;
-        height: 34px;
+        width: 32px;
+        height: 32px;
       }
 
       .topbar-title-main {
-        font-size: 0.85rem;
+        font-size: 0.82rem;
       }
 
       .topbar-title-sub {
-        font-size: 0.72rem;
+        font-size: 0.7rem;
       }
 
       .main-container {
@@ -911,8 +867,8 @@
           </button>
         </div>
 
-        <button type="button" class="btn btn-outline-light btn-sm rounded-3 d-md-none px-2 py-1 flex-shrink-0" onclick="logoutUser()">
-          ออก
+        <button type="button" class="btn btn-danger mobile-logout-btn d-md-none" onclick="logoutUser()" title="ออกจากระบบ" aria-label="ออกจากระบบ">
+          <i class="bi bi-box-arrow-right"></i>
         </button>
       </div>
     </header>
@@ -923,12 +879,9 @@
       <!-- 2A. หน้าของผู้ใช้ทั่วไป (เฉพาะของตัวเอง) หรือ ผู้ดูแลระบบ (ภาพรวมทั้งหมด) -->
       <div id="viewList" class="surface-card">
         <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
-          <div>
-            <div class="d-flex align-items-center gap-2 mb-1">
-              <h2 class="h5 fw-bold mb-0" id="listHeading" style="color:#0c4a6e;">รายการรายงานของฉัน</h2>
-              <span class="badge rounded-pill" id="rolePillBadge">ผู้ใช้งาน</span>
-            </div>
-            <p class="text-muted small mb-0" id="listDesc">แสดงเฉพาะรายงานที่คุณเป็นผู้บันทึก สามารถเพิ่ม ดู แก้ไข หรือลบรายงานของตนเองได้</p>
+          <div class="d-flex align-items-center gap-2">
+            <h2 class="h5 fw-bold mb-0" id="listHeading" style="color:#0c4a6e;">รายการรายงานของฉัน</h2>
+            <span class="badge rounded-pill" id="rolePillBadge">ผู้ใช้งาน</span>
           </div>
           <div class="d-flex flex-wrap gap-2 mobile-only-action">
             <button type="button" class="btn btn-outline-sky rounded-3 px-3" onclick="loadReports()">
@@ -1186,13 +1139,14 @@
             <p class="text-muted small mb-0">สำหรับผู้ดูแลระบบ แยกตามปีการศึกษาและประเภทแหล่งเรียนรู้</p>
           </div>
 
-          <div class="d-flex flex-wrap align-items-center gap-2 no-print">
+          <div class="d-flex flex-wrap align-items-center gap-2">
             <label for="summaryYearSelect" class="form-label mb-0 fw-semibold text-nowrap">ปีการศึกษา:</label>
             <select id="summaryYearSelect" class="form-select" style="width:170px;" onchange="loadSummaryData()">
               <option value="ALL">ทุกปีการศึกษา</option>
             </select>
-            <button type="button" class="btn btn-sky rounded-3 px-3 py-2" onclick="printSummaryReport()">
-              พิมพ์หน้าสรุปรายงาน
+            <button type="button" class="btn btn-sky rounded-3 px-3 py-2 d-inline-flex align-items-center gap-2" onclick="openPrintableSummaryWindow()" title="เปิดหน้าสำหรับพิมพ์หรือบันทึกเป็น PDF">
+              <i class="bi bi-printer-fill"></i>
+              <span>พิมพ์ / บันทึก PDF</span>
             </button>
           </div>
         </div>
@@ -1437,6 +1391,7 @@
     let draftPayload = null;
     let img1Base64 = '';
     let img2Base64 = '';
+    let lastSummarySnapshot = null;
 
     let isDrawingSig = false;
     let hasDrawnSig = false;
@@ -1444,7 +1399,7 @@
     let midSigPoint = null;
     let resizeSignatureCanvas = () => {};
 
-    const previewModal = new bootstrap.Modal(document.getElementById('previewModal'));
+    const previewModal = new bootstrap.Modal(document.getElementById('previewModal'), { backdrop: 'static' });
     const deleteModal = new bootstrap.Modal(document.getElementById('deleteModal'));
 
     function isAdmin() {
@@ -1563,9 +1518,123 @@
       if (mobSummary) mobSummary.classList.toggle('d-none', !adminMode);
     }
 
-    function printSummaryReport() {
+    function openPrintableSummaryWindow() {
       if (!isAdmin()) return;
-      window.print();
+      const yearLabel = document.getElementById('summaryYearSelect').value === 'ALL'
+        ? 'ทุกปีการศึกษา'
+        : `ปีการศึกษา ${document.getElementById('summaryYearSelect').value}`;
+
+      const snap = lastSummarySnapshot || {
+        stats: {
+          totalReports: document.getElementById('statTotalReports').textContent || '0',
+          totalStudents: document.getElementById('statTotalStudents').textContent || '0',
+          totalTeachers: document.getElementById('statTotalTeachers').textContent || '0',
+          totalPeople: document.getElementById('statTotalPeople').textContent || '0'
+        },
+        internal: [],
+        external: [],
+        wisdom: []
+      };
+
+      const buildSimpleRowsHtml = (rows, type) => {
+        if (!rows || !rows.length) {
+          return `<tr><td colspan="4" style="text-align:center; padding:12px; color:#64748b;">ไม่มีข้อมูลในช่วงปีการศึกษาที่เลือก</td></tr>`;
+        }
+        if (type === 'wisdom') {
+          let sumHrs = 0;
+          const trs = rows.map((row, idx) => {
+            const hrs = Number(row.usage_count ?? row.teaching_hours ?? 0);
+            sumHrs += hrs;
+            return `<tr>
+              <td style="text-align:center;">${idx + 1}</td>
+              <td>${escapeHtml(row.wisdom_name || row.site_name || '-')}</td>
+              <td style="text-align:center;">${escapeHtml(row.branch || row.wisdom_branch || '-')}</td>
+              <td style="text-align:center;">${hrs.toLocaleString()}</td>
+            </tr>`;
+          }).join('');
+          return trs + `<tr style="background:#e0f2fe; font-weight:700;">
+            <td colspan="3" style="text-align:center;">รวมทั้งหมด</td>
+            <td style="text-align:center;">${sumHrs.toLocaleString()}</td>
+          </tr>`;
+        } else {
+          let sumP = 0, sumC = 0;
+          const trs = rows.map((row, idx) => {
+            const p = Number(row.total_people || 0);
+            const c = Number(row.usage_count || 0);
+            sumP += p; sumC += c;
+            return `<tr>
+              <td style="text-align:center;">${idx + 1}</td>
+              <td>${escapeHtml(row.site_name || '-')}</td>
+              <td style="text-align:center;">${p.toLocaleString()}</td>
+              <td style="text-align:center;">${c.toLocaleString()}</td>
+            </tr>`;
+          }).join('');
+          return trs + `<tr style="background:#e0f2fe; font-weight:700;">
+            <td colspan="2" style="text-align:center;">รวมทั้งหมด</td>
+            <td style="text-align:center;">${sumP.toLocaleString()}</td>
+            <td style="text-align:center;">${sumC.toLocaleString()}</td>
+          </tr>`;
+        }
+      };
+
+      const htmlDoc = `<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>สรุปรายงานแหล่งเรียนรู้และภูมิปัญญาท้องถิ่น (${escapeHtml(yearLabel)})</title>
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Sarabun', sans-serif; margin: 0; padding: 20px; background: #f8fafc; color: #0f172a; }
+    .toolbar { max-width: 900px; margin: 0 auto 16px; display: flex; justify-content: flex-end; gap: 10px; }
+    .btn-print { background: #0284c7; color: #fff; border: none; padding: 9px 18px; border-radius: 8px; font-size: 15px; font-weight: 600; cursor: pointer; }
+    .sheet { max-width: 900px; margin: 0 auto; background: #fff; padding: 28px; border-radius: 12px; box-shadow: 0 4px 18px rgba(0,0,0,0.06); }
+    .header { text-align: center; margin-bottom: 18px; }
+    .header img { width: 60px; height: 60px; object-fit: contain; margin-bottom: 6px; }
+    h1 { font-size: 19px; margin: 0; }
+    h2 { font-size: 15px; margin: 4px 0 0; color: #0369a1; }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 20px; }
+    .stat { border: 1px solid #bae6fd; background: #f0f9ff; border-radius: 8px; padding: 10px; text-align: center; }
+    .stat-lbl { font-size: 13px; color: #475569; }
+    .stat-val { font-size: 18px; font-weight: 700; color: #0369a1; }
+    h3 { font-size: 15.5px; margin: 18px 0 8px; color: #0c4a6e; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { border: 1px solid #cbd5e1; padding: 8px 10px; }
+    th { background: #0369a1; color: #fff; }
+    @media print { .toolbar { display: none; } body { padding: 0; background: #fff; } .sheet { box-shadow: none; padding: 10px; } }
+    @media (max-width: 640px) { .stats { grid-template-columns: repeat(2, 1fr); } .sheet { padding: 14px; } }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <button class="btn-print" onclick="window.print()">พิมพ์ / บันทึกเป็น PDF</button>
+  </div>
+  <div class="sheet">
+    <div class="header">
+      <img src="${CONFIG.LOGO_URL}" alt="โลโก้" />
+      <h1>สรุปรายงานแหล่งเรียนรู้และภูมิปัญญาท้องถิ่น</h1>
+      <h2>กลุ่มบริหารวิชาการ โรงเรียนพิมานพิทยาสรรค์ • ${escapeHtml(yearLabel)}</h2>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="stat-lbl">จำนวนรายงานทั้งหมด</div><div class="stat-val">${escapeHtml(String(snap.stats.totalReports))}</div></div>
+      <div class="stat"><div class="stat-lbl">จำนวนนักเรียนรวม</div><div class="stat-val">${escapeHtml(String(snap.stats.totalStudents))}</div></div>
+      <div class="stat"><div class="stat-lbl">จำนวนครูรวม</div><div class="stat-val">${escapeHtml(String(snap.stats.totalTeachers))}</div></div>
+      <div class="stat"><div class="stat-lbl">จำนวนคนรวมทั้งหมด</div><div class="stat-val">${escapeHtml(String(snap.stats.totalPeople))}</div></div>
+    </div>
+    <h3>1. ตารางสรุปแหล่งเรียนรู้ภายใน</h3>
+    <table><thead><tr><th style="width:65px;">ลำดับ</th><th>ข้อมูลแหล่งเรียนรู้</th><th style="width:130px;">จำนวนคน</th><th style="width:130px;">จำนวนครั้งที่ใช้</th></tr></thead><tbody>${buildSimpleRowsHtml(snap.internal, 'site')}</tbody></table>
+    <h3>2. ตารางสรุปแหล่งเรียนรู้ภายนอก</h3>
+    <table><thead><tr><th style="width:65px;">ลำดับ</th><th>ข้อมูลแหล่งเรียนรู้</th><th style="width:130px;">จำนวนคน</th><th style="width:130px;">จำนวนครั้งที่ใช้</th></tr></thead><tbody>${buildSimpleRowsHtml(snap.external, 'site')}</tbody></table>
+    <h3>3. ตารางสรุปภูมิปัญญาท้องถิ่น</h3>
+    <table><thead><tr><th style="width:65px;">ลำดับ</th><th>ข้อมูลภูมิปัญญาท้องถิ่น</th><th style="width:160px;">สาขา</th><th style="width:130px;">จำนวนครั้งที่ใช้</th></tr></thead><tbody>${buildSimpleRowsHtml(snap.wisdom, 'wisdom')}</tbody></table>
+  </div>
+</body>
+</html>`;
+
+      const blob = new Blob([htmlDoc], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      window.open(url, '_blank');
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
     }
 
     (function initApp() {
@@ -1609,7 +1678,6 @@
         pill.className = 'badge rounded-pill text-white px-3 py-2';
         pill.style.backgroundColor = '#0369a1';
         document.getElementById('listHeading').textContent = 'รายการรายงานทั้งหมดในระบบ';
-        document.getElementById('listDesc').textContent = 'ผู้ดูแลระบบสามารถดู แก้ไข ลบ เพิ่มรายงาน และสรุปสถิติภาพรวมได้';
         document.getElementById('roleScopeSubtitle').textContent = 'ผู้ดูแลระบบ • กลุ่มบริหารวิชาการ โรงเรียนพิมานพิทยาสรรค์';
       } else {
         pill.textContent = 'หน้าผู้ใช้ส่วนตัว';
@@ -1617,7 +1685,6 @@
         pill.style.backgroundColor = '#e0f2fe';
         pill.style.color = '#0369a1';
         document.getElementById('listHeading').textContent = 'รายการรายงานของฉัน';
-        document.getElementById('listDesc').textContent = 'แสดงเฉพาะรายงานของคุณ สามารถเพิ่ม ดู แก้ไข หรือลบรายงานของตนเองได้';
         document.getElementById('roleScopeSubtitle').textContent = 'กลุ่มบริหารวิชาการ • โรงเรียนพิมานพิทยาสรรค์';
       }
 
@@ -2002,21 +2069,44 @@
       switchView('form');
     }
 
-    function handleImageUpload(slot, inputEl) {
+    function compressImageFile(file, maxWidth = 1200, quality = 0.85) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            let w = img.width;
+            let h = img.height;
+            if (w > maxWidth) {
+              h = Math.round((h * maxWidth) / w);
+              w = maxWidth;
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = () => resolve(ev.target.result);
+          img.src = ev.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleImageUpload(slot, inputEl) {
       const file = inputEl.files && inputEl.files[0];
       if (!file) return;
 
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        const dataUrl = ev.target.result;
-        if (slot === 1) {
-          img1Base64 = dataUrl;
-        } else {
-          img2Base64 = dataUrl;
-        }
-        setPhotoPreview(slot, dataUrl);
-      };
-      reader.readAsDataURL(file);
+      const compressedDataUrl = await compressImageFile(file);
+      if (slot === 1) {
+        img1Base64 = compressedDataUrl;
+      } else {
+        img2Base64 = compressedDataUrl;
+      }
+      setPhotoPreview(slot, compressedDataUrl);
     }
 
     function initSignaturePad() {
@@ -2344,14 +2434,15 @@
       return html2pdf().set({
         margin: [0, 0, 0, 0],
         filename: `${fileBaseName}.pdf`,
-        image: { type: 'jpeg', quality: 0.98 },
+        image: { type: 'jpeg', quality: 0.9 },
         html2canvas: {
-          scale: 2,
+          scale: 1.5,
           useCORS: true,
           allowTaint: true,
           width: element.offsetWidth,
           height: element.offsetHeight,
-          scrollY: 0
+          scrollY: 0,
+          logging: false
         },
         jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
         pagebreak: { mode: ['avoid-all'] }
@@ -2499,15 +2590,30 @@
         document.getElementById('statTotalTeachers').textContent = Number(st.totalTeachers || 0).toLocaleString();
         document.getElementById('statTotalPeople').textContent = Number(st.totalPeople || 0).toLocaleString();
 
-        renderSummaryTable('summaryInternalBody', res.summary.internal || []);
-        renderSummaryCards('summaryInternalCards', res.summary.internal || []);
-
-        renderSummaryTable('summaryExternalBody', res.summary.external || []);
-        renderSummaryCards('summaryExternalCards', res.summary.external || []);
-
+        const internalRows = res.summary.internal || [];
+        const externalRows = res.summary.external || [];
         const wisdomRows = Array.isArray(res.summary.wisdom) && res.summary.wisdom.length > 0
           ? res.summary.wisdom
           : buildWisdomSummaryFallback(academicYear);
+
+        lastSummarySnapshot = {
+          stats: {
+            totalReports: Number(st.totalReports || 0).toLocaleString(),
+            totalStudents: Number(st.totalStudents || 0).toLocaleString(),
+            totalTeachers: Number(st.totalTeachers || 0).toLocaleString(),
+            totalPeople: Number(st.totalPeople || 0).toLocaleString()
+          },
+          internal: internalRows,
+          external: externalRows,
+          wisdom: wisdomRows
+        };
+
+        renderSummaryTable('summaryInternalBody', internalRows);
+        renderSummaryCards('summaryInternalCards', internalRows);
+
+        renderSummaryTable('summaryExternalBody', externalRows);
+        renderSummaryCards('summaryExternalCards', externalRows);
+
         renderWisdomSummaryTable('summaryWisdomBody', wisdomRows);
         renderWisdomSummaryCards('summaryWisdomCards', wisdomRows);
       } catch (err) {
