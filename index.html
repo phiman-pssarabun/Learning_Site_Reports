@@ -2029,13 +2029,36 @@
     }
 
     function renderReportsView() {
+      const kw = (document.getElementById('searchKeyword').value || '').trim();
+      const yr = document.getElementById('filterYear').value;
+      const stType = document.getElementById('filterSiteType').value;
+      const hasActiveFilter = Boolean(kw || yr || stType);
+
       const filtered = getFilteredReports();
       const tbody = document.getElementById('reportsTableBody');
       const mobBox = document.getElementById('mobileReportsCards');
 
       if (filtered.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="8" class="text-center py-4 text-muted">ไม่พบข้อมูลรายงาน</td></tr>';
-        mobBox.innerHTML = '<div class="text-center py-4 text-muted">ไม่พบข้อมูลรายงาน</div>';
+        let emptyMsg = 'ยังไม่มีการเพิ่มรายงาน';
+        let emptyHint = 'กดปุ่ม "+ เพิ่มรายงานใหม่" เพื่อสร้างรายงานแรกของคุณ';
+
+        if (hasActiveFilter) {
+          emptyMsg = 'ไม่พบข้อมูลรายงานที่ตรงกับเงื่อนไขการค้นหา';
+          emptyHint = 'ลองเปลี่ยนคำค้นหา ปีการศึกษา หรือประเภทแหล่งเรียนรู้';
+        } else if (isAdmin()) {
+          emptyMsg = 'ยังไม่มีการเพิ่มรายงานในระบบ';
+          emptyHint = 'ยังไม่มีรายการรายงานที่ถูกบันทึกในระบบขณะนี้';
+        }
+
+        const emptyHtml = `
+          <div class="py-4 px-2 text-center">
+            <div class="fw-semibold mb-1" style="color:#0c4a6e;">${escapeHtml(emptyMsg)}</div>
+            <div class="small text-muted">${escapeHtml(emptyHint)}</div>
+          </div>
+        `;
+
+        tbody.innerHTML = `<tr><td colspan="8" class="text-center">${emptyHtml}</td></tr>`;
+        mobBox.innerHTML = `<div class="mobile-report-card">${emptyHtml}</div>`;
         return;
       }
 
