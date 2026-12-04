@@ -313,10 +313,10 @@
     .photo-preview-frame {
       width: 100%;
       height: 176px;
-      border: 1px solid #000000;
-      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
       background-color: #ffffff;
-      padding: 0;
+      padding: 5px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -327,6 +327,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      border-radius: 5px;
       display: block;
     }
 
@@ -353,10 +354,6 @@
       font-family: 'Sarabun', sans-serif !important;
       font-size: 14.5px !important;
       color: #000000 !important;
-      border-top: none !important;
-      border-left: none !important;
-      border-right: none !important;
-      border-bottom: none !important;
       box-shadow: none !important;
     }
 
@@ -380,14 +377,6 @@
       text-align: center;
       padding-bottom: 2px;
       margin-bottom: 10px;
-    }
-
-    .a4-logo {
-      width: 52px;
-      height: 52px;
-      object-fit: contain;
-      display: block;
-      margin: 0 auto 5px;
     }
 
     .a4-title {
@@ -433,9 +422,9 @@
     }
 
     .a4-photo-card {
-      border: 1px solid #000000 !important;
-      border-radius: 6px;
-      padding: 0;
+      border: 1px solid #cbd5e1 !important;
+      border-radius: 8px;
+      padding: 5px;
       height: 188px;
       background-color: #ffffff;
       overflow: hidden;
@@ -445,6 +434,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      border-radius: 5px;
       display: block;
     }
 
@@ -456,26 +446,26 @@
     }
 
     .a4-sign-box {
-      width: 260px;
+      width: 265px;
       text-align: center;
       font-size: 14.5px !important;
       font-weight: 400 !important;
-      line-height: 1.35;
+      line-height: 1.32;
     }
 
     .a4-sign-line {
       font-size: 14.5px !important;
       font-weight: 400 !important;
-      margin: 1px 0;
-      line-height: 1.35;
+      margin: 0;
+      line-height: 1.32;
     }
 
     .a4-sig-img {
-      height: 44px;
-      max-width: 205px;
+      height: 56px !important;
+      max-width: 230px !important;
       object-fit: contain;
       display: block;
-      margin: 0 auto 0;
+      margin: 0 auto -4px;
       filter: contrast(1.45);
     }
 
@@ -676,7 +666,7 @@
 
       .photo-preview-frame {
         height: 118px;
-        padding: 0;
+        padding: 4px;
       }
 
       .photo-preview-frame.is-empty::before {
@@ -713,11 +703,6 @@
         margin-bottom: 8px;
       }
 
-      .a4-logo {
-        width: 44px;
-        height: 44px;
-      }
-
       .a4-photos-grid {
         grid-template-columns: 1fr 1fr;
         gap: 8px;
@@ -726,7 +711,7 @@
       }
 
       .a4-photo-card {
-        padding: 0;
+        padding: 4px;
         height: 138px;
       }
 
@@ -737,12 +722,13 @@
       }
 
       .a4-sign-box {
-        width: 175px;
+        width: 185px;
       }
 
       .a4-sig-img {
-        height: 36px;
-        max-width: 145px;
+        height: 46px !important;
+        max-width: 170px !important;
+        margin: 0 auto -3px;
       }
     }
   </style>
@@ -1209,7 +1195,6 @@
           <div id="previewSaveStatus" class="alert alert-info d-none small mb-3"></div>
           <div id="printableArea" class="a4-sheet">
             <div class="a4-header">
-              <img id="previewSchoolLogo" src="" alt="โลโก้โรงเรียนพิมานพิทยาสรรค์" class="a4-logo" />
               <div class="a4-title">รายงานแหล่งเรียนรู้และภูมิปัญญาท้องถิ่น</div>
               <div class="a4-subtitle">กลุ่มบริหารวิชาการ</div>
             </div>
@@ -1462,7 +1447,6 @@
       document.getElementById('loginScreen').style.backgroundImage = `url('${CONFIG.LOGIN_BG_URL}')`;
       document.getElementById('loginLogo').src = CONFIG.LOGO_URL;
       document.getElementById('topLogo').src = CONFIG.LOGO_URL;
-      document.getElementById('previewSchoolLogo').src = CONFIG.LOGO_URL;
       initSignaturePad();
 
       const savedUser = sessionStorage.getItem(CONFIG.SESSION_KEY);
