@@ -274,10 +274,10 @@
       background-color: #ffffff;
       border: 1px solid var(--sky-border);
       border-left: 4px solid var(--sky-mid);
-      border-radius: 16px;
-      padding: 14px 15px;
-      margin-bottom: 12px;
-      box-shadow: 0 4px 12px rgba(3, 105, 161, 0.05);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      box-shadow: 0 3px 10px rgba(3, 105, 161, 0.04);
     }
 
     .mobile-meta-row {
@@ -285,8 +285,8 @@
       justify-content: space-between;
       align-items: flex-start;
       gap: 10px;
-      font-size: 0.9rem;
-      padding: 5px 0;
+      font-size: 0.84rem;
+      padding: 4px 0;
       border-bottom: 1px dashed #e2e8f0;
     }
 
@@ -346,7 +346,7 @@
       font-weight: 500;
     }
 
-    /* ---------------- OFFICIAL A4 REPORT (พอดี 1 หน้า A4 ไม่ดันหน้า 2) ---------------- */
+    /* ---------------- OFFICIAL A4 REPORT (คงระยะขอบซ้าย ขนาดฟอนต์ และขนาดรูปเดิม) ---------------- */
     #previewModal .modal-dialog { max-width: 860px; }
 
     .a4-sheet,
@@ -544,28 +544,76 @@
 
     @media (max-width: 767.98px) {
       body {
-        padding-bottom: 78px;
-        font-size: 14.5px;
+        padding-bottom: 72px;
+        font-size: 13.5px;
+      }
+
+      .topbar {
+        padding: 9px 12px;
+      }
+
+      .topbar-logo {
+        width: 34px;
+        height: 34px;
       }
 
       .main-container {
-        margin: 12px auto 22px;
+        margin: 10px auto 18px;
         padding: 0 10px;
       }
 
       .surface-card {
-        padding: 14px;
-        border-radius: 16px;
+        padding: 12px;
+        border-radius: 14px;
+      }
+
+      .surface-card .h5 {
+        font-size: 0.98rem !important;
+      }
+
+      .surface-card .h6 {
+        font-size: 0.9rem !important;
+      }
+
+      .form-label {
+        font-size: 0.84rem;
+        margin-bottom: 4px;
+      }
+
+      .form-control,
+      .form-select {
+        padding: 8px 11px;
+        font-size: 0.86rem;
+        border-radius: 9px;
+      }
+
+      .btn {
+        font-size: 0.84rem;
       }
 
       .login-card {
-        padding: 22px 16px 18px;
-        border-radius: 20px;
+        padding: 20px 14px 16px;
+        border-radius: 18px;
         max-width: 100%;
       }
 
+      .login-logo-img {
+        width: 72px;
+        height: 72px;
+      }
+
       .login-title {
-        font-size: 1.08rem;
+        font-size: 1rem;
+      }
+
+      .login-school {
+        font-size: 0.88rem;
+        margin-bottom: 14px;
+      }
+
+      .login-form-box {
+        padding: 14px;
+        border-radius: 14px;
       }
 
       .desktop-only-nav { display: none !important; }
@@ -573,12 +621,35 @@
       .mobile-cards-list { display: block; }
 
       .mobile-report-card {
-        padding: 13px;
-        border-radius: 14px;
+        padding: 11px 12px;
+        border-radius: 12px;
+      }
+
+      .mobile-report-card .fw-bold {
+        font-size: 0.9rem !important;
       }
 
       .mobile-meta-row {
-        font-size: 0.88rem;
+        font-size: 0.82rem;
+        padding: 3px 0;
+      }
+
+      .badge-type {
+        font-size: 0.75rem;
+        padding: 3px 8px;
+      }
+
+      .stat-box {
+        padding: 11px;
+        border-radius: 12px;
+      }
+
+      .stat-box .small {
+        font-size: 0.76rem;
+      }
+
+      .stat-value {
+        font-size: 1.12rem;
       }
 
       .mobile-bottom-nav {
@@ -591,20 +662,29 @@
         border-top: 1px solid var(--sky-border);
         box-shadow: 0 -4px 14px rgba(3, 105, 161, 0.1);
         z-index: 1030;
-        padding: 8px 10px;
-        gap: 8px;
+        padding: 7px 10px;
+        gap: 6px;
       }
 
       .mobile-bottom-nav button {
         flex: 1;
-        border-radius: 10px;
+        border-radius: 9px;
         font-weight: 600;
-        font-size: 0.88rem;
-        padding: 8px 6px;
+        font-size: 0.8rem;
+        padding: 7px 4px;
       }
 
       .photo-preview-frame {
-        height: 132px;
+        height: 118px;
+        padding: 5px;
+      }
+
+      .photo-preview-frame.is-empty::before {
+        font-size: 12.5px;
+      }
+
+      #sigCanvas {
+        height: 140px;
       }
 
       #previewModal .modal-dialog {
@@ -617,43 +697,43 @@
 
       .a4-sheet,
       .a4-sheet * {
-        font-size: 13px !important;
+        font-size: 12.5px !important;
       }
 
       .a4-sheet {
-        padding: 10mm 8mm 10mm 12mm;
+        padding: 8mm 7mm 8mm 10mm;
         height: auto;
         max-height: none;
-        line-height: 1.42;
+        line-height: 1.38;
         border-radius: 10px;
         overflow: visible;
       }
 
       .a4-logo {
-        width: 48px;
-        height: 48px;
+        width: 44px;
+        height: 44px;
       }
 
       .a4-photos-grid {
         grid-template-columns: 1fr 1fr;
-        gap: 8px;
+        gap: 6px;
       }
 
       .a4-photo-card {
-        padding: 5px;
+        padding: 4px;
       }
 
       .a4-photo-img {
-        height: 112px;
+        height: 104px;
       }
 
       .a4-sign-box {
-        width: 195px;
+        width: 175px;
       }
 
       .a4-sig-img {
-        height: 42px;
-        max-width: 160px;
+        height: 38px;
+        max-width: 145px;
       }
     }
   </style>
@@ -753,7 +833,7 @@
 
         <div class="row g-2 mb-3">
           <div class="col-md-5">
-            <input type="text" id="searchKeyword" class="form-control" placeholder="ค้นหาชื่อกิจกรรม ชื่อแหล่งเรียนรู้/ภูมิปัญญาท้องถิ่น หรือกลุ่มสาระ..." oninput="renderReportsView()" />
+            <input type="text" id="searchKeyword" class="form-control" placeholder="ค้นหาชื่อกิจกรรม/ชื่อภูมิปัญญา ชื่อแหล่งเรียนรู้ หรือกลุ่มสาระ..." oninput="renderReportsView()" />
           </div>
           <div class="col-md-3">
             <select id="filterYear" class="form-select" onchange="renderReportsView()">
@@ -775,7 +855,7 @@
             <thead>
               <tr>
                 <th style="width:65px;">ลำดับ</th>
-                <th>ชื่อกิจกรรม</th>
+                <th>ชื่อกิจกรรม/ชื่อภูมิปัญญา</th>
                 <th>ชื่อแหล่งเรียนรู้</th>
                 <th>วันที่ในการศึกษา</th>
                 <th>กลุ่มสาระ</th>
@@ -819,7 +899,18 @@
           <input type="hidden" id="existingReportFileUrl" value="" />
 
           <div class="row g-3">
-            <!-- ประเภทแหล่งเรียนรู้ -->
+            <!-- 1. ชื่อกิจกรรม/ชื่อภูมิปัญญา (ข้อแรกเสมอ) -->
+            <div class="col-md-6" id="wrapActivityName">
+              <label for="fActivityName" class="form-label fw-semibold">ชื่อกิจกรรม/ชื่อภูมิปัญญา <span class="text-danger">*</span></label>
+              <input type="text" id="fActivityName" class="form-control" placeholder="ระบุชื่อกิจกรรมหรือชื่อภูมิปัญญาท้องถิ่น" required />
+            </div>
+
+            <div class="col-md-6 d-none" id="wrapWisdomName">
+              <label for="fWisdomName" class="form-label fw-semibold">ชื่อกิจกรรม/ชื่อภูมิปัญญา <span class="text-danger">*</span></label>
+              <input type="text" id="fWisdomName" class="form-control" placeholder="ระบุชื่อภูมิปัญญาท้องถิ่น" />
+            </div>
+
+            <!-- 2. ประเภทแหล่งเรียนรู้ -->
             <div class="col-md-6">
               <label for="fSiteType" class="form-label fw-semibold">ประเภทแหล่งเรียนรู้ <span class="text-danger">*</span></label>
               <select id="fSiteType" class="form-select" onchange="handleSiteTypeChange()" required>
@@ -830,13 +921,7 @@
               </select>
             </div>
 
-            <!-- โหมดแหล่งเรียนรู้ภายใน / ภายนอก: ชื่อกิจกรรม -->
-            <div class="col-md-6" id="wrapActivityName">
-              <label for="fActivityName" class="form-label fw-semibold">ชื่อกิจกรรม <span class="text-danger">*</span></label>
-              <input type="text" id="fActivityName" class="form-control" required />
-            </div>
-
-            <!-- โหมดแหล่งเรียนรู้ภายใน / ภายนอก: ชื่อแหล่งเรียนรู้ -->
+            <!-- 3. ชื่อแหล่งเรียนรู้ตามประเภทที่เลือก (โหมดแหล่งเรียนรู้ภายใน / ภายนอก) -->
             <div class="col-md-6" id="wrapSiteNameSelect">
               <label for="fSiteName" class="form-label fw-semibold">ชื่อแหล่งเรียนรู้ <span class="text-danger">*</span></label>
               <select id="fSiteName" class="form-select" onchange="handleSiteNameChange()">
@@ -854,12 +939,6 @@
             <div class="col-md-6" id="wrapStudyDate">
               <label for="fStudyDate" class="form-label fw-semibold">วันที่ในการศึกษา (แหล่งเรียนรู้และภูมิปัญญาท้องถิ่น) <span class="text-danger">*</span></label>
               <input type="date" id="fStudyDate" class="form-control" required />
-            </div>
-
-            <!-- โหมดภูมิปัญญาท้องถิ่น: ชื่อภูมิปัญญาท้องถิ่น -->
-            <div class="col-md-6 d-none" id="wrapWisdomName">
-              <label for="fWisdomName" class="form-label fw-semibold">ชื่อภูมิปัญญาท้องถิ่น <span class="text-danger">*</span></label>
-              <input type="text" id="fWisdomName" class="form-control" placeholder="ระบุชื่อภูมิปัญญาท้องถิ่น" />
             </div>
 
             <!-- โหมดภูมิปัญญาท้องถิ่น: สาขา -->
@@ -1080,13 +1159,14 @@
             <table class="table table-bordered table-hover report-table mb-0">
               <thead>
                 <tr>
+                  <th style="width:70px;">ลำดับ</th>
                   <th>ข้อมูลภูมิปัญญาท้องถิ่น</th>
-                  <th>สาขา</th>
+                  <th style="width:180px;">สาขา</th>
                   <th style="width:160px;">จำนวนครั้งที่ใช้</th>
                 </tr>
               </thead>
               <tbody id="summaryWisdomBody">
-                <tr><td colspan="3" class="text-center text-muted py-3">กำลังประมวลผล...</td></tr>
+                <tr><td colspan="4" class="text-center text-muted py-3">กำลังประมวลผล...</td></tr>
               </tbody>
             </table>
           </div>
@@ -1191,7 +1271,7 @@
       GAS_WEB_APP_URL: 'https://script.google.com/macros/s/AKfycbx0GL6rokZf1yZgaLyvYtxLmHBlJ85bR6YuV00sqMrKLNg6Psnbd6nyGvGklgA8b8K-/exec',
       LOGO_URL: 'https://raw.githubusercontent.com/joodami/school-assets/main/logo.png',
       LOGIN_BG_URL: 'https://raw.githubusercontent.com/phiman-pssarabun/Learning_Site_Reports/main/PC/BG.jpg',
-      SESSION_KEY: 'piman_learning_site_session_v18'
+      SESSION_KEY: 'piman_learning_site_session_v19'
     };
 
     const SITE_OPTIONS = {
@@ -1592,7 +1672,7 @@
 
     function getDisplayActivityCol(r) {
       if (isWisdomType(r.site_type)) {
-        return r.activity_name || r.wisdom_branch || 'สอนภูมิปัญญาท้องถิ่น';
+        return r.wisdom_name || r.site_name || r.activity_name || '-';
       }
       return r.activity_name || '-';
     }
@@ -1669,7 +1749,7 @@
           <div class="d-flex align-items-start justify-content-between gap-2 mb-2">
             <div>
               <span class="badge mb-1" style="background:#e0f2fe; color:#0369a1;">ลำดับที่ ${idx + 1}</span>
-              <div class="fw-bold" style="font-size:1rem; color:#0c4a6e; line-height:1.35;">${escapeHtml(getDisplayActivityCol(r))}</div>
+              <div class="fw-bold" style="color:#0c4a6e; line-height:1.35;">${escapeHtml(getDisplayActivityCol(r))}</div>
             </div>
             <span class="${getTypeBadgeClass(r.site_type)}">${escapeHtml(r.site_type)}</span>
           </div>
@@ -1689,14 +1769,14 @@
             <span class="text-muted text-nowrap">ไฟล์รายงาน</span>
             <span class="text-end">${r.report_file_url ? `<a href="${escapeHtml(r.report_file_url)}" target="_blank" rel="noopener noreferrer" class="fw-semibold" style="color:#0369a1;">เปิดไฟล์ PDF</a>` : '<span class="text-muted">รอสร้างไฟล์</span>'}</span>
           </div>
-          <div class="d-flex gap-2 mt-3 pt-2 border-top">
-            <button type="button" class="btn btn-sky btn-sm flex-fill rounded-3 py-2" onclick="openSavedReportPreview('${escapeJs(r.report_id)}')">
+          <div class="d-flex gap-2 mt-2 pt-2 border-top">
+            <button type="button" class="btn btn-sky btn-sm flex-fill rounded-3 py-1" onclick="openSavedReportPreview('${escapeJs(r.report_id)}')">
               ดูรายงาน
             </button>
-            <button type="button" class="btn btn-warning btn-sm rounded-3 px-3 py-2 fw-semibold" onclick="openFormForEdit('${escapeJs(r.report_id)}')">
+            <button type="button" class="btn btn-warning btn-sm rounded-3 px-2 py-1 fw-semibold" onclick="openFormForEdit('${escapeJs(r.report_id)}')">
               แก้ไข
             </button>
-            <button type="button" class="btn btn-outline-danger btn-sm rounded-3 px-3 py-2 fw-semibold" onclick="openDeleteModal('${escapeJs(r.report_id)}', '${escapeJs(getDisplayActivityCol(r))}')">
+            <button type="button" class="btn btn-outline-danger btn-sm rounded-3 px-2 py-1 fw-semibold" onclick="openDeleteModal('${escapeJs(r.report_id)}', '${escapeJs(getDisplayActivityCol(r))}')">
               ลบ
             </button>
           </div>
@@ -1747,7 +1827,7 @@
       handleSiteTypeChange(target.site_type || '', target.site_name || '');
 
       if (isWisdomType(target.site_type)) {
-        document.getElementById('fWisdomName').value = target.wisdom_name || target.site_name || '';
+        document.getElementById('fWisdomName').value = target.wisdom_name || target.site_name || target.activity_name || '';
         document.getElementById('fWisdomBranch').value = target.wisdom_branch || '';
         document.getElementById('fTeachingHours').value = Number(target.teaching_hours || 0);
       } else {
@@ -1981,11 +2061,11 @@
       if (!siteType) {
         missing.push('ประเภทแหล่งเรียนรู้');
       } else if (wisdomMode) {
-        if (!wisdomName) missing.push('ชื่อภูมิปัญญาท้องถิ่น');
+        if (!wisdomName) missing.push('ชื่อกิจกรรม/ชื่อภูมิปัญญา');
         if (!wisdomBranch) missing.push('สาขา');
         if (Number.isNaN(teachingHours) || teachingHours < 0) missing.push('ชั่วโมงสอน');
       } else {
-        if (!activityName) missing.push('ชื่อกิจกรรม');
+        if (!activityName) missing.push('ชื่อกิจกรรม/ชื่อภูมิปัญญา');
         if (!siteName) missing.push('ชื่อแหล่งเรียนรู้');
         if (!studyDate) missing.push('วันที่ในการศึกษา');
         if (Number.isNaN(studentCount) || studentCount < 0) missing.push('จำนวนนักเรียน');
@@ -2011,7 +2091,7 @@
         action: editId ? 'updateReport' : 'createReport',
         actor_phone: currentUser ? currentUser.phone : '',
         report_id: editId || undefined,
-        activity_name: wisdomMode ? `ภูมิปัญญาท้องถิ่น: ${wisdomName} (${wisdomBranch})` : activityName,
+        activity_name: wisdomMode ? wisdomName : activityName,
         site_name: wisdomMode ? wisdomName : siteName,
         wisdom_name: wisdomMode ? wisdomName : '',
         wisdom_branch: wisdomMode ? wisdomBranch : '',
@@ -2071,7 +2151,7 @@
         site_type: r.site_type,
         activity_name: r.activity_name,
         site_name: r.site_name,
-        wisdom_name: r.wisdom_name || r.site_name,
+        wisdom_name: r.wisdom_name || r.site_name || r.activity_name,
         wisdom_branch: r.wisdom_branch || '-',
         teaching_hours: r.teaching_hours || 0,
         study_date: r.study_date,
@@ -2098,8 +2178,8 @@
 
       if (isWisdomType(d.site_type)) {
         listEl.innerHTML = `
+          <div class="a4-info-row"><strong>ชื่อกิจกรรม/ชื่อภูมิปัญญา :</strong> ${escapeHtml(d.wisdom_name || d.site_name || d.activity_name || '-')}</div>
           <div class="a4-info-row"><strong>ประเภทแหล่งเรียนรู้ :</strong> ${escapeHtml(d.site_type || '-')}</div>
-          <div class="a4-info-row"><strong>ชื่อภูมิปัญญาท้องถิ่น :</strong> ${escapeHtml(d.wisdom_name || d.site_name || '-')}</div>
           <div class="a4-info-row"><strong>สาขา :</strong> ${escapeHtml(d.wisdom_branch || '-')}</div>
           <div class="a4-info-row"><strong>ชั่วโมงสอน :</strong> ${hrs.toLocaleString()} ชั่วโมง</div>
           <div class="a4-info-row"><strong>ภาคเรียนที่ :</strong> ${escapeHtml(d.semester || '-')}</div>
@@ -2109,7 +2189,7 @@
         `;
       } else {
         listEl.innerHTML = `
-          <div class="a4-info-row"><strong>ชื่อกิจกรรม :</strong> ${escapeHtml(d.activity_name || '-')}</div>
+          <div class="a4-info-row"><strong>ชื่อกิจกรรม/ชื่อภูมิปัญญา :</strong> ${escapeHtml(d.activity_name || '-')}</div>
           <div class="a4-info-row"><strong>ประเภทแหล่งเรียนรู้ :</strong> ${escapeHtml(d.site_type || '-')}</div>
           <div class="a4-info-row"><strong>ชื่อแหล่งเรียนรู้ :</strong> ${escapeHtml(d.site_name || '-')}</div>
           <div class="a4-info-row"><strong>วันที่ในการศึกษา (แหล่งเรียนรู้และภูมิปัญญาท้องถิ่น) :</strong> ${escapeHtml(formatThaiDate(d.study_date))}</div>
@@ -2134,7 +2214,7 @@
       const fileBaseName = `รายงาน_${String(rawName).replace(/[^\u0E00-\u0E7Fa-zA-Z0-9_-]/g, '_')}`;
 
       return html2pdf().set({
-        margin: [4, 4, 4, 4],
+        margin: [0, 0, 0, 0],
         filename: `${fileBaseName}.pdf`,
         image: { type: 'jpeg', quality: 0.98 },
         html2canvas: {
@@ -2244,7 +2324,7 @@
 
       const grouped = new Map();
       rows.forEach(r => {
-        const wisdomName = String(r.wisdom_name || r.site_name || '-').trim() || '-';
+        const wisdomName = String(r.wisdom_name || r.site_name || r.activity_name || '-').trim() || '-';
         const branch = String(r.wisdom_branch || '-').trim() || '-';
         const hours = Number(r.teaching_hours || 0);
         const key = `${wisdomName}__${branch}`;
@@ -2265,7 +2345,7 @@
       const academicYear = document.getElementById('summaryYearSelect').value;
       document.getElementById('summaryInternalBody').innerHTML = '<tr><td colspan="4" class="text-center text-muted py-3">กำลังโหลด...</td></tr>';
       document.getElementById('summaryExternalBody').innerHTML = '<tr><td colspan="4" class="text-center text-muted py-3">กำลังโหลด...</td></tr>';
-      document.getElementById('summaryWisdomBody').innerHTML = '<tr><td colspan="3" class="text-center text-muted py-3">กำลังโหลด...</td></tr>';
+      document.getElementById('summaryWisdomBody').innerHTML = '<tr><td colspan="4" class="text-center text-muted py-3">กำลังโหลด...</td></tr>';
 
       try {
         const res = await callGas({
@@ -2292,10 +2372,9 @@
         renderWisdomSummaryTable('summaryWisdomBody', wisdomRows);
       } catch (err) {
         const msg4 = `<tr><td colspan="4" class="text-center text-danger py-3">${escapeHtml(err.message)}</td></tr>`;
-        const msg3 = `<tr><td colspan="3" class="text-center text-danger py-3">${escapeHtml(err.message)}</td></tr>`;
         document.getElementById('summaryInternalBody').innerHTML = msg4;
         document.getElementById('summaryExternalBody').innerHTML = msg4;
-        document.getElementById('summaryWisdomBody').innerHTML = msg3;
+        document.getElementById('summaryWisdomBody').innerHTML = msg4;
       }
     }
 
@@ -2338,13 +2417,13 @@
     function renderWisdomSummaryTable(tbodyId, rows) {
       const tbody = document.getElementById(tbodyId);
       if (!rows.length) {
-        tbody.innerHTML = '<tr><td colspan="3" class="text-center text-muted py-3">ไม่มีข้อมูลในช่วงปีการศึกษาที่เลือก</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="4" class="text-center text-muted py-3">ไม่มีข้อมูลในช่วงปีการศึกษาที่เลือก</td></tr>';
         return;
       }
 
       let sumHours = 0;
 
-      const bodyHtml = rows.map((row) => {
+      const bodyHtml = rows.map((row, i) => {
         const wisdomTitle = row.wisdom_name || row.site_name || '-';
         const branchName = row.branch || row.wisdom_branch || '-';
         const hours = Number(row.usage_count ?? row.teaching_hours ?? 0);
@@ -2352,6 +2431,7 @@
 
         return `
           <tr>
+            <td class="text-center">${i + 1}</td>
             <td class="text-start fw-semibold">${escapeHtml(wisdomTitle)}</td>
             <td class="text-center">${escapeHtml(branchName)}</td>
             <td class="text-center">${hours.toLocaleString()}</td>
@@ -2361,7 +2441,7 @@
 
       const totalHtml = `
         <tr class="table-info fw-bold">
-          <td colspan="2" class="text-center">รวมทั้งหมด</td>
+          <td colspan="3" class="text-center">รวมทั้งหมด</td>
           <td class="text-center">${sumHours.toLocaleString()}</td>
         </tr>
       `;
