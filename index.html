@@ -152,7 +152,7 @@
 
     .topbar-title-main {
       font-size: 1rem;
-      line-height: 1.3;
+      line-height: 1.35;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -161,7 +161,17 @@
     .topbar-title-sub {
       font-size: 0.78rem;
       opacity: 0.92;
-      line-height: 1.3;
+      line-height: 1.35;
+      margin-top: 5px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-user-mobile {
+      font-size: 0.68rem;
+      opacity: 0.95;
+      line-height: 1.35;
       margin-top: 3px;
       white-space: nowrap;
       overflow: hidden;
@@ -616,13 +626,19 @@
 
       .topbar-title-main {
         font-size: 0.78rem;
-        line-height: 1.22;
+        line-height: 1.32;
       }
 
       .topbar-title-sub {
         font-size: 0.65rem;
-        line-height: 1.22;
-        margin-top: 0;
+        line-height: 1.32;
+        margin-top: 3px;
+      }
+
+      .topbar-user-mobile {
+        font-size: 0.68rem;
+        line-height: 1.32;
+        margin-top: 2px;
       }
 
       .main-container {
@@ -904,6 +920,7 @@
           <div class="min-w-0 flex-grow-1">
             <div class="fw-bold topbar-title-main">ระบบรายงานแหล่งเรียนรู้และภูมิปัญญาท้องถิ่น</div>
             <div class="topbar-title-sub" id="roleScopeSubtitle">กลุ่มบริหารวิชาการ • โรงเรียนพิมานพิทยาสรรค์</div>
+            <div class="topbar-user-mobile d-md-none" id="mobileUserSubtitle"></div>
           </div>
         </div>
 
@@ -1406,7 +1423,7 @@
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<script>
+  <script>
     const CONFIG = {
       GAS_WEB_APP_URL: 'https://script.google.com/macros/s/AKfycbx0GL6rokZf1yZgaLyvYtxLmHBlJ85bR6YuV00sqMrKLNg6Psnbd6nyGvGklgA8b8K-/exec',
       LOGO_URL: 'https://raw.githubusercontent.com/joodami/school-assets/main/logo.png',
@@ -1758,6 +1775,7 @@
     function showLoginScreen() {
       currentUser = null;
       syncSummaryButtonsVisibility('list');
+      document.getElementById('mobileUserSubtitle').textContent = '';
       document.getElementById('loginPhone').value = '';
       document.getElementById('loginAlert').style.display = 'none';
       document.getElementById('loginScreen').style.display = 'flex';
@@ -1772,6 +1790,7 @@
       document.getElementById('loginScreen').style.display = 'none';
       document.getElementById('appScreen').style.display = 'block';
       document.getElementById('currentUserBadge').textContent = `${currentUser.name || currentUser.phone} (${currentUser.phone})`;
+      document.getElementById('mobileUserSubtitle').textContent = `${currentUser.name || currentUser.phone}`;
 
       const adminMode = isAdmin();
       if (adminMode) {
