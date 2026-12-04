@@ -2,318 +2,336 @@
 <html lang="th">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>ระบบรายงานแหล่งเรียนรู้และภูมิปัญญาท้องถิ่น | กลุ่มบริหารวิชาการ โรงเรียนพิมานพิทยาสรรค์</title>
-  <link rel="preload" as="image" href="https://raw.githubusercontent.com/phiman-pssarabun/Learning_Site_Reports/main/PC/BG.jpg" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ระบบรายงานแหล่งเรียนรู้และภูมิปัญญาท้องถิ่น - โรงเรียนพิมานพิทยาสรรค์</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
-  <script src="https://cdn.jsdelivr.net/npm/html2pdf.js@0.10.1/dist/html2pdf.bundle.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
   <style>
     :root {
+      --sky-primary: #0284c7;
+      --sky-primary-dark: #0369a1;
+      --sky-soft: #e0f2fe;
       --sky-bg: #f0f9ff;
-      --sky-tint: #e0f2fe;
-      --sky-mid: #0284c7;
-      --sky-deep: #0369a1;
-      --sky-navy: #0c4a6e;
       --sky-border: #bae6fd;
-      --ink-main: #0f293a;
-      --ink-muted: #526878;
+      --sky-card: #ffffff;
+      --sky-mid: #38bdf8;
     }
 
-    * {
-      box-sizing: border-box;
-      font-family: 'Sarabun', sans-serif !important;
-    }
-
-    .bi {
-      font-family: 'bootstrap-icons' !important;
-    }
+    * { box-sizing: border-box; }
 
     body {
       font-family: 'Sarabun', sans-serif;
       background-color: var(--sky-bg);
-      color: var(--ink-main);
+      color: #0f172a;
       margin: 0;
-      font-size: 15px;
+      padding: 0;
       min-height: 100vh;
     }
 
-    /* ---------------- SKY LOGIN SCREEN ---------------- */
     #loginScreen {
-      position: relative;
       min-height: 100vh;
-      background-color: #0c4a6e;
-      background-image: url('https://raw.githubusercontent.com/phiman-pssarabun/Learning_Site_Reports/main/PC/BG.jpg');
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 20px;
-      overflow: hidden;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      position: relative;
     }
 
     #loginScreen::before {
       content: '';
-      position: absolute;
+      position: fixed;
       inset: 0;
-      background: rgba(12, 74, 110, 0.36);
-      z-index: 1;
+      background: rgba(240, 249, 255, 0.35);
+      pointer-events: none;
     }
 
     .login-card {
       position: relative;
-      z-index: 2;
+      z-index: 1;
       width: 100%;
-      max-width: 560px;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      max-width: 460px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--sky-border);
       border-radius: 24px;
-      box-shadow: 0 20px 48px rgba(12, 74, 110, 0.25);
-      border: 1px solid rgba(255, 255, 255, 0.85);
-      padding: 32px 24px 26px;
+      padding: 28px 24px 22px;
+      box-shadow: 0 18px 40px rgba(2, 132, 199, 0.16);
       text-align: center;
     }
 
     .login-logo-img {
-      width: 90px;
-      height: 90px;
+      width: 88px;
+      height: 88px;
       object-fit: contain;
       display: block;
-      margin: 0 auto 12px;
+      margin: 0 auto 10px;
     }
 
     .login-dept-pill {
       display: inline-block;
-      background-color: var(--sky-tint);
-      color: var(--sky-deep);
+      background: var(--sky-soft);
+      color: var(--sky-primary-dark);
       font-weight: 700;
-      font-size: 0.9rem;
-      padding: 4px 14px;
+      font-size: 0.85rem;
+      padding: 3px 12px;
       border-radius: 999px;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     .login-title {
       font-size: 1.18rem;
       font-weight: 700;
-      color: var(--sky-navy);
+      color: #0c4a6e;
+      margin: 0 0 4px;
       line-height: 1.35;
-      margin-bottom: 4px;
-      white-space: nowrap;
     }
 
     .login-school {
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-weight: 600;
-      color: var(--sky-deep);
-      margin-bottom: 20px;
+      color: #0369a1;
+      margin-bottom: 18px;
     }
 
     .login-form-box {
-      text-align: left;
       background: #f8fcff;
-      border: 1px solid var(--sky-border);
+      border: 1px solid #d6eefc;
       border-radius: 18px;
-      padding: 20px;
+      padding: 18px;
+      text-align: left;
     }
 
     .login-footer-note {
-      margin-top: 16px;
-      font-size: 0.92rem;
-      font-weight: 600;
-      color: var(--sky-deep);
       text-align: center;
+      font-size: 0.84rem;
+      color: #475569;
+      margin-top: 12px;
     }
 
-    /* ---------------- SKY BUTTONS & CONTROLS ---------------- */
-    .btn-sky {
-      background-color: var(--sky-mid);
-      border: 1px solid var(--sky-mid);
-      color: #ffffff;
-      font-weight: 600;
-      transition: background-color 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .btn-sky:hover:not(:disabled),
-    .btn-sky:focus:not(:disabled) {
-      background-color: var(--sky-deep);
-      border-color: var(--sky-deep);
-      color: #ffffff;
-      box-shadow: 0 6px 16px rgba(3, 105, 161, 0.22);
-    }
-
-    .btn-outline-sky {
-      border: 1.5px solid var(--sky-mid);
-      color: var(--sky-deep);
-      background-color: #ffffff;
-      font-weight: 600;
-      transition: background-color 0.15s ease, color 0.15s ease;
-    }
-
-    .btn-outline-sky:hover {
-      background-color: var(--sky-tint);
-      color: var(--sky-navy);
-    }
-
-    /* ---------------- MAIN APP SHELL ---------------- */
-    #appScreen {
-      display: none;
-      min-height: 100vh;
-    }
+    #appScreen { display: none; min-height: 100vh; }
 
     .topbar {
-      background-color: var(--sky-deep);
+      background: linear-gradient(90deg, #0369a1 0%, #0284c7 100%);
       color: #ffffff;
-      padding: 12px 20px;
-      box-shadow: 0 3px 12px rgba(12, 74, 110, 0.14);
+      padding: 10px 16px;
+      box-shadow: 0 4px 16px rgba(3, 105, 161, 0.2);
       position: sticky;
       top: 0;
       z-index: 1020;
     }
 
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .topbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
     .topbar-logo {
-      width: 42px;
-      height: 42px;
+      width: 40px;
+      height: 40px;
       object-fit: contain;
-      display: block;
-      background-color: #ffffff;
-      border-radius: 50%;
-      padding: 3px;
       flex-shrink: 0;
+      background: #ffffff;
+      border-radius: 50%;
+      padding: 2px;
     }
 
     .topbar-title-main {
       font-size: 1rem;
       line-height: 1.25;
       white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .topbar-title-sub {
-      font-size: 0.82rem;
+      font-size: 0.78rem;
+      opacity: 0.92;
       line-height: 1.25;
       white-space: nowrap;
-      opacity: 0.92;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .nav-pill-btn {
       border-radius: 10px;
       font-weight: 600;
       padding: 7px 14px;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
+      white-space: nowrap;
     }
 
     .main-container {
-      max-width: 1320px;
-      margin: 22px auto 48px;
-      padding: 0 16px;
+      max-width: 1280px;
+      margin: 18px auto 36px;
+      padding: 0 14px;
     }
 
     .surface-card {
-      background-color: #ffffff;
-      border-radius: 18px;
+      background: var(--sky-card);
       border: 1px solid var(--sky-border);
-      box-shadow: 0 6px 20px rgba(3, 105, 161, 0.05);
-      padding: 24px;
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 10px 28px rgba(2, 132, 199, 0.08);
+    }
+
+    .list-header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .list-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .search-toggle-btn {
+      width: 38px;
+      height: 38px;
+      padding: 0;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .search-panel-box {
+      background: #f8fcff;
+      border: 1px solid #d6eefc;
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+
+    .btn-sky {
+      background-color: var(--sky-primary);
+      border-color: var(--sky-primary);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .btn-sky:hover, .btn-sky:focus {
+      background-color: var(--sky-primary-dark);
+      border-color: var(--sky-primary-dark);
+      color: #ffffff;
+    }
+
+    .btn-outline-sky {
+      border-color: var(--sky-primary);
+      color: var(--sky-primary-dark);
+      font-weight: 600;
+      background-color: #ffffff;
+    }
+
+    .btn-outline-sky:hover, .btn-outline-sky:focus {
+      background-color: var(--sky-soft);
+      color: var(--sky-primary-dark);
+      border-color: var(--sky-primary);
+    }
+
+    .form-control, .form-select {
+      border-color: #bae6fd;
+      border-radius: 11px;
+      padding: 9px 12px;
+      font-size: 0.94rem;
+    }
+
+    .form-control:focus, .form-select:focus {
+      border-color: var(--sky-primary);
+      box-shadow: 0 0 0 0.2rem rgba(2, 132, 199, 0.16);
     }
 
     .stat-box {
-      background-color: var(--sky-bg);
+      background: linear-gradient(180deg, #ffffff 0%, #f0f9ff 100%);
       border: 1px solid var(--sky-border);
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 16px;
+      height: 100%;
     }
 
     .stat-value {
-      font-size: 1.45rem;
+      font-size: 1.55rem;
       font-weight: 700;
-      color: var(--sky-deep);
+      color: var(--sky-primary-dark);
       line-height: 1.2;
-    }
-
-    .form-control,
-    .form-select {
-      border-radius: 10px;
-      border: 1.5px solid #cbd5e1;
-      padding: 10px 14px;
-      font-size: 0.96rem;
-      color: var(--ink-main);
-      background-color: #ffffff;
-    }
-
-    .form-control:focus,
-    .form-select:focus {
-      border-color: var(--sky-mid);
-      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.14);
+      margin-top: 4px;
     }
 
     .table-wrap {
-      overflow-x: auto;
-      border-radius: 12px;
       border: 1px solid var(--sky-border);
+      border-radius: 14px;
+      overflow-x: auto;
+      background: #ffffff;
     }
 
-    table.report-table th {
-      background-color: var(--sky-deep);
-      color: #ffffff;
+    .report-table th {
+      background-color: #e0f2fe;
+      color: #0c4a6e;
       font-weight: 600;
-      font-size: 0.94rem;
+      font-size: 0.88rem;
       white-space: nowrap;
       vertical-align: middle;
       text-align: center;
-      padding: 12px 11px;
+      border-color: #bae6fd;
     }
 
-    table.report-table td {
-      font-size: 0.94rem;
+    .report-table td {
+      font-size: 0.88rem;
       vertical-align: middle;
-      padding: 11px;
+      border-color: #e2e8f0;
     }
 
     .badge-type {
-      font-size: 0.84rem;
+      font-size: 0.78rem;
       font-weight: 600;
-      padding: 5px 11px;
+      padding: 4px 10px;
       border-radius: 999px;
       white-space: nowrap;
-      display: inline-block;
     }
 
-    .badge-internal { background-color: #e0f2fe; color: #0369a1; }
-    .badge-external { background-color: #dbeafe; color: #1d4ed8; }
-    .badge-wisdom { background-color: #dcfce7; color: #15803d; }
+    .badge-internal { background-color: #dcfce7; color: #166534; }
+    .badge-external { background-color: #fef3c7; color: #92400e; }
+    .badge-wisdom { background-color: #ede9fe; color: #5b21b6; }
 
     .mobile-cards-list { display: none; }
 
-    .mobile-report-card {
-      background-color: #ffffff;
-      border: 1px solid var(--sky-border);
-      border-left: 4px solid var(--sky-mid);
-      border-radius: 14px;
-      padding: 12px 14px;
-      margin-bottom: 10px;
-      box-shadow: 0 3px 10px rgba(3, 105, 161, 0.04);
-    }
-
+    .mobile-report-card,
     .mobile-summary-card {
-      background-color: #f8fcff;
+      background: #ffffff;
       border: 1px solid var(--sky-border);
-      border-radius: 12px;
-      padding: 11px 13px;
-      margin-bottom: 8px;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 10px;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.06);
     }
 
     .mobile-summary-total {
-      background-color: #e0f2fe;
+      background: #e0f2fe;
       border: 1px solid #7dd3fc;
-      border-radius: 12px;
-      padding: 11px 13px;
-      margin-top: 8px;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
       font-weight: 700;
       color: #0c4a6e;
     }
@@ -323,7 +341,7 @@
       justify-content: space-between;
       align-items: flex-start;
       gap: 10px;
-      font-size: 0.84rem;
+      font-size: 0.88rem;
       padding: 4px 0;
       border-bottom: 1px dashed #e2e8f0;
     }
@@ -347,7 +365,6 @@
       background-color: #ffffff;
     }
 
-    /* กรอบตัวอย่างภาพตอนกรอกข้อมูล อยู่คู่กันเสมอ */
     .photo-preview-frame {
       width: 100%;
       height: 176px;
@@ -520,7 +537,6 @@
       filter: contrast(1.45);
     }
 
-    /* โหมดสร้างไฟล์ PDF ให้ยึดสัดส่วน A4 เหมือนเดสก์ท็อปเสมอ */
     .a4-sheet.pdf-export-mode,
     .a4-sheet.pdf-export-mode * {
       font-size: 14.5px !important;
@@ -578,20 +594,26 @@
       }
 
       .topbar {
-        padding: 9px 10px;
+        padding: 8px 10px;
+      }
+
+      .topbar-brand {
+        gap: 8px;
       }
 
       .topbar-logo {
-        width: 32px;
-        height: 32px;
+        width: 30px;
+        height: 30px;
       }
 
       .topbar-title-main {
-        font-size: 0.82rem;
+        font-size: 0.78rem;
+        line-height: 1.22;
       }
 
       .topbar-title-sub {
-        font-size: 0.7rem;
+        font-size: 0.65rem;
+        line-height: 1.22;
       }
 
       .main-container {
@@ -604,12 +626,34 @@
         border-radius: 14px;
       }
 
+      .list-header-bar {
+        flex-wrap: nowrap;
+        gap: 6px;
+        margin-bottom: 12px;
+      }
+
+      .list-title-wrap {
+        gap: 6px;
+      }
+
       .surface-card .h5 {
-        font-size: 0.98rem !important;
+        font-size: 0.88rem !important;
+        white-space: nowrap;
       }
 
       .surface-card .h6 {
         font-size: 0.9rem !important;
+      }
+
+      .search-toggle-btn {
+        width: 32px;
+        height: 32px;
+        font-size: 0.85rem;
+      }
+
+      .search-panel-box {
+        padding: 10px;
+        margin-bottom: 12px;
       }
 
       .form-label {
@@ -673,8 +717,15 @@
       }
 
       .badge-type {
-        font-size: 0.75rem;
+        font-size: 0.74rem;
         padding: 3px 8px;
+      }
+
+      #rolePillBadge {
+        font-size: 0.68rem !important;
+        padding: 3px 7px !important;
+        white-space: nowrap;
+        flex-shrink: 0;
       }
 
       .stat-box {
@@ -845,16 +896,16 @@
   <!-- 2. หน้าหลักระบบหลัง LOGIN -->
   <section id="appScreen">
     <header class="topbar">
-      <div class="container-fluid px-1 px-md-4 d-flex align-items-center justify-content-between gap-2">
-        <div class="d-flex align-items-center gap-2 gap-md-3 overflow-hidden">
+      <div class="container-fluid px-1 px-md-4 topbar-inner">
+        <div class="topbar-brand">
           <img id="topLogo" src="" alt="โลโก้โรงเรียนพิมานพิทยาสรรค์" class="topbar-logo" />
-          <div class="overflow-hidden">
+          <div class="min-w-0 flex-grow-1">
             <div class="fw-bold topbar-title-main">ระบบรายงานแหล่งเรียนรู้และภูมิปัญญาท้องถิ่น</div>
             <div class="topbar-title-sub" id="roleScopeSubtitle">กลุ่มบริหารวิชาการ • โรงเรียนพิมานพิทยาสรรค์</div>
           </div>
         </div>
 
-        <div class="desktop-only-nav d-flex flex-wrap align-items-center gap-2">
+        <div class="desktop-only-nav d-flex flex-wrap align-items-center gap-2 flex-shrink-0">
           <button type="button" class="btn btn-light nav-pill-btn" style="color:#0369a1;" id="navListBtn" onclick="switchView('list')">
             รายการรายงาน
           </button>
@@ -878,37 +929,53 @@
 
       <!-- 2A. หน้าของผู้ใช้ทั่วไป (เฉพาะของตัวเอง) หรือ ผู้ดูแลระบบ (ภาพรวมทั้งหมด) -->
       <div id="viewList" class="surface-card">
-        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
-          <div class="d-flex align-items-center gap-2">
+        <div class="list-header-bar">
+          <div class="list-title-wrap">
             <h2 class="h5 fw-bold mb-0" id="listHeading" style="color:#0c4a6e;">รายการรายงานของฉัน</h2>
             <span class="badge rounded-pill" id="rolePillBadge">ผู้ใช้งาน</span>
           </div>
-          <div class="d-flex flex-wrap gap-2 mobile-only-action">
-            <button type="button" class="btn btn-outline-sky rounded-3 px-3" onclick="loadReports()">
-              รีเฟรชข้อมูล
+
+          <div class="d-flex align-items-center gap-2 flex-shrink-0">
+            <button
+              type="button"
+              id="btnToggleSearch"
+              class="btn btn-outline-sky search-toggle-btn"
+              onclick="toggleSearchPanel()"
+              title="ค้นหาและกรองรายงาน"
+              aria-label="ค้นหาและกรองรายงาน"
+            >
+              <i class="bi bi-search"></i>
             </button>
-            <button type="button" class="btn btn-sky rounded-3 px-4" onclick="openFormForCreate()">
-              + เพิ่มรายงานใหม่
-            </button>
+
+            <div class="d-flex flex-wrap gap-2 mobile-only-action">
+              <button type="button" class="btn btn-outline-sky rounded-3 px-3" onclick="loadReports()">
+                รีเฟรชข้อมูล
+              </button>
+              <button type="button" class="btn btn-sky rounded-3 px-4" onclick="openFormForCreate()">
+                + เพิ่มรายงานใหม่
+              </button>
+            </div>
           </div>
         </div>
 
-        <div class="row g-2 mb-3">
-          <div class="col-md-5">
-            <input type="text" id="searchKeyword" class="form-control" placeholder="ค้นหาชื่อกิจกรรม/ชื่อภูมิปัญญา ชื่อแหล่งเรียนรู้ หรือกลุ่มสาระ..." oninput="renderReportsView()" />
-          </div>
-          <div class="col-md-3">
-            <select id="filterYear" class="form-select" onchange="renderReportsView()">
-              <option value="">ทุกปีการศึกษา</option>
-            </select>
-          </div>
-          <div class="col-md-4">
-            <select id="filterSiteType" class="form-select" onchange="renderReportsView()">
-              <option value="">ทุกประเภทแหล่งเรียนรู้</option>
-              <option value="แหล่งเรียนรู้ภายใน">แหล่งเรียนรู้ภายใน</option>
-              <option value="แหล่งเรียนรู้ภายนอก">แหล่งเรียนรู้ภายนอก</option>
-              <option value="ภูมิปัญญาท้องถิ่น">ภูมิปัญญาท้องถิ่น</option>
-            </select>
+        <div id="searchPanel" class="search-panel-box d-none">
+          <div class="row g-2">
+            <div class="col-md-5">
+              <input type="text" id="searchKeyword" class="form-control" placeholder="ค้นหาชื่อกิจกรรม/ชื่อภูมิปัญญา ชื่อแหล่งเรียนรู้ หรือกลุ่มสาระ..." oninput="renderReportsView()" />
+            </div>
+            <div class="col-md-3">
+              <select id="filterYear" class="form-select" onchange="renderReportsView()">
+                <option value="">ทุกปีการศึกษา</option>
+              </select>
+            </div>
+            <div class="col-md-4">
+              <select id="filterSiteType" class="form-select" onchange="renderReportsView()">
+                <option value="">ทุกประเภทแหล่งเรียนรู้</option>
+                <option value="แหล่งเรียนรู้ภายใน">แหล่งเรียนรู้ภายใน</option>
+                <option value="แหล่งเรียนรู้ภายนอก">แหล่งเรียนรู้ภายนอก</option>
+                <option value="ภูมิปัญญาท้องถิ่น">ภูมิปัญญาท้องถิ่น</option>
+              </select>
+            </div>
           </div>
         </div>
 
@@ -1343,7 +1410,7 @@
       GAS_WEB_APP_URL: 'https://script.google.com/macros/s/AKfycbx0GL6rokZf1yZgaLyvYtxLmHBlJ85bR6YuV00sqMrKLNg6Psnbd6nyGvGklgA8b8K-/exec',
       LOGO_URL: 'https://raw.githubusercontent.com/joodami/school-assets/main/logo.png',
       LOGIN_BG_URL: 'https://raw.githubusercontent.com/phiman-pssarabun/Learning_Site_Reports/main/PC/BG.jpg',
-      SESSION_KEY: 'piman_learning_site_session_v21'
+      SESSION_KEY: 'piman_learning_site_session_v24'
     };
 
     const SITE_OPTIONS = {
@@ -1420,6 +1487,23 @@
 
     function isOtherSiteOption(val) {
       return val === 'อื่น ๆ(ระบุ)' || val === 'อื่นๆ (ระบุ)';
+    }
+
+    function toggleSearchPanel() {
+      const panel = document.getElementById('searchPanel');
+      const btn = document.getElementById('btnToggleSearch');
+      const willOpen = panel.classList.contains('d-none');
+      panel.classList.toggle('d-none', !willOpen);
+      if (btn) {
+        btn.classList.toggle('btn-sky', willOpen);
+        btn.classList.toggle('btn-outline-sky', !willOpen);
+      }
+      if (willOpen) {
+        setTimeout(() => {
+          const kw = document.getElementById('searchKeyword');
+          if (kw) kw.focus();
+        }, 50);
+      }
     }
 
     function setPhotoPreview(slot, src) {
@@ -1642,6 +1726,7 @@
       document.getElementById('loginLogo').src = CONFIG.LOGO_URL;
       document.getElementById('topLogo').src = CONFIG.LOGO_URL;
       initSignaturePad();
+      populateSummaryYearOptions();
 
       const savedUser = sessionStorage.getItem(CONFIG.SESSION_KEY);
       if (savedUser) {
@@ -1688,6 +1773,7 @@
         document.getElementById('roleScopeSubtitle').textContent = 'กลุ่มบริหารวิชาการ • โรงเรียนพิมานพิทยาสรรค์';
       }
 
+      populateSummaryYearOptions();
       switchView('list');
       loadReports();
     }
@@ -1832,6 +1918,7 @@
         allReports.sort((a, b) => new Date(b.updated_at || b.created_at || 0) - new Date(a.updated_at || a.created_at || 0));
 
         populateFilterYearOptions();
+        populateSummaryYearOptions();
         renderReportsView();
       } catch (err) {
         tbody.innerHTML = '<tr><td colspan="8" class="text-center py-4 text-danger">เกิดข้อผิดพลาดในการเชื่อมต่อฐานข้อมูล</td></tr>';
@@ -1841,7 +1928,7 @@
 
     function populateFilterYearOptions() {
       const select = document.getElementById('filterYear');
-      const currentVal = select.value;
+      const currentVal = String(select.value || '').trim();
       const years = [...new Set(allReports.map(r => String(r.academic_year || '').trim()).filter(Boolean))].sort().reverse();
       select.innerHTML = '<option value="">ทุกปีการศึกษา</option>' +
         years.map(y => `<option value="${escapeHtml(y)}">ปีการศึกษา ${escapeHtml(y)}</option>`).join('');
@@ -2531,8 +2618,16 @@
     function populateSummaryYearOptions() {
       const select = document.getElementById('summaryYearSelect');
       if (!select) return;
-      const currentVal = select.value;
-      const years = [...new Set(allReports.map(r => String(r.academic_year || '').trim()).filter(Boolean))].sort().reverse();
+      const currentVal = String(select.value || 'ALL').trim();
+      const yearsSet = new Set(
+        allReports
+          .map(r => String(r.academic_year || '').trim())
+          .filter(Boolean)
+      );
+      if (yearsSet.size === 0) {
+        yearsSet.add('2569');
+      }
+      const years = Array.from(yearsSet).sort().reverse();
       select.innerHTML = '<option value="ALL">ทุกปีการศึกษา</option>' +
         years.map(y => `<option value="${escapeHtml(y)}">ปีการศึกษา ${escapeHtml(y)}</option>`).join('');
       if (years.includes(currentVal) || currentVal === 'ALL') {
@@ -2566,7 +2661,8 @@
 
     async function loadSummaryData() {
       if (!isAdmin()) return;
-      const academicYear = document.getElementById('summaryYearSelect').value;
+      populateSummaryYearOptions();
+      const academicYear = String(document.getElementById('summaryYearSelect').value || 'ALL').trim();
       document.getElementById('summaryInternalBody').innerHTML = '<tr><td colspan="4" class="text-center text-muted py-3">กำลังโหลด...</td></tr>';
       document.getElementById('summaryExternalBody').innerHTML = '<tr><td colspan="4" class="text-center text-muted py-3">กำลังโหลด...</td></tr>';
       document.getElementById('summaryWisdomBody').innerHTML = '<tr><td colspan="4" class="text-center text-muted py-3">กำลังโหลด...</td></tr>';
