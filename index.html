@@ -152,7 +152,7 @@
 
     .topbar-title-main {
       font-size: 1rem;
-      line-height: 1.25;
+      line-height: 1.3;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -161,7 +161,8 @@
     .topbar-title-sub {
       font-size: 0.78rem;
       opacity: 0.92;
-      line-height: 1.25;
+      line-height: 1.3;
+      margin-top: 3px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -176,9 +177,10 @@
     }
 
     .main-container {
-      max-width: 1280px;
+      max-width: 1560px;
+      width: 100%;
       margin: 18px auto 36px;
-      padding: 0 14px;
+      padding: 0 18px;
     }
 
     .surface-card {
@@ -279,10 +281,15 @@
     }
 
     .table-wrap {
+      width: 100%;
       border: 1px solid var(--sky-border);
       border-radius: 14px;
       overflow-x: auto;
       background: #ffffff;
+    }
+
+    .report-table {
+      width: 100%;
     }
 
     .report-table th {
@@ -615,6 +622,7 @@
       .topbar-title-sub {
         font-size: 0.65rem;
         line-height: 1.22;
+        margin-top: 0;
       }
 
       .main-container {
@@ -1398,7 +1406,7 @@
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script>
+<script>
     const CONFIG = {
       GAS_WEB_APP_URL: 'https://script.google.com/macros/s/AKfycbx0GL6rokZf1yZgaLyvYtxLmHBlJ85bR6YuV00sqMrKLNg6Psnbd6nyGvGklgA8b8K-/exec',
       LOGO_URL: 'https://raw.githubusercontent.com/joodami/school-assets/main/logo.png',
