@@ -534,7 +534,7 @@
       object-fit: contain;
       display: block;
       margin: 0 auto -6px !important;
-      filter: contrast(1.45);
+      filter: contrast(1.65);
     }
 
     .a4-sheet.pdf-export-mode,
@@ -566,6 +566,7 @@
       height: 54px !important;
       max-width: 230px !important;
       margin: 0 auto -6px !important;
+      filter: contrast(1.65);
     }
 
     .inline-status {
@@ -719,13 +720,6 @@
       .badge-type {
         font-size: 0.74rem;
         padding: 3px 8px;
-      }
-
-      #rolePillBadge {
-        font-size: 0.68rem !important;
-        padding: 3px 7px !important;
-        white-space: nowrap;
-        flex-shrink: 0;
       }
 
       .stat-box {
@@ -932,7 +926,6 @@
         <div class="list-header-bar">
           <div class="list-title-wrap">
             <h2 class="h5 fw-bold mb-0" id="listHeading" style="color:#0c4a6e;">รายการรายงานของฉัน</h2>
-            <span class="badge rounded-pill" id="rolePillBadge">ผู้ใช้งาน</span>
           </div>
 
           <div class="d-flex align-items-center gap-2 flex-shrink-0">
@@ -1594,12 +1587,21 @@
       if (!isOther) otherInput.value = '';
     }
 
-    function syncSummaryButtonsVisibility() {
+    function syncSummaryButtonsVisibility(currentViewName = null) {
+      const activeView = currentViewName ||
+        (!document.getElementById('viewForm').classList.contains('d-none') ? 'form' :
+         !document.getElementById('viewSummary').classList.contains('d-none') ? 'summary' : 'list');
+
       const adminMode = isAdmin();
       const navSummary = document.getElementById('navSummaryBtn');
       const mobSummary = document.getElementById('mobNavSummaryBtn');
-      if (navSummary) navSummary.classList.toggle('d-none', !adminMode);
-      if (mobSummary) mobSummary.classList.toggle('d-none', !adminMode);
+
+      if (navSummary) {
+        navSummary.classList.toggle('d-none', !adminMode);
+      }
+      if (mobSummary) {
+        mobSummary.classList.toggle('d-none', !adminMode || activeView === 'form');
+      }
     }
 
     function openPrintableSummaryWindow() {
@@ -1738,7 +1740,7 @@
 
     function showLoginScreen() {
       currentUser = null;
-      syncSummaryButtonsVisibility();
+      syncSummaryButtonsVisibility('list');
       document.getElementById('loginPhone').value = '';
       document.getElementById('loginAlert').style.display = 'none';
       document.getElementById('loginScreen').style.display = 'flex';
@@ -1754,25 +1756,16 @@
       document.getElementById('appScreen').style.display = 'block';
       document.getElementById('currentUserBadge').textContent = `${currentUser.name || currentUser.phone} (${currentUser.phone})`;
 
-      syncSummaryButtonsVisibility();
-
       const adminMode = isAdmin();
-      const pill = document.getElementById('rolePillBadge');
       if (adminMode) {
-        pill.textContent = 'ผู้ดูแลระบบ (เห็นทั้งหมด)';
-        pill.className = 'badge rounded-pill text-white px-3 py-2';
-        pill.style.backgroundColor = '#0369a1';
         document.getElementById('listHeading').textContent = 'รายการรายงานทั้งหมดในระบบ';
         document.getElementById('roleScopeSubtitle').textContent = 'ผู้ดูแลระบบ • กลุ่มบริหารวิชาการ โรงเรียนพิมานพิทยาสรรค์';
       } else {
-        pill.textContent = 'หน้าผู้ใช้ส่วนตัว';
-        pill.className = 'badge rounded-pill px-3 py-2';
-        pill.style.backgroundColor = '#e0f2fe';
-        pill.style.color = '#0369a1';
         document.getElementById('listHeading').textContent = 'รายการรายงานของฉัน';
         document.getElementById('roleScopeSubtitle').textContent = 'กลุ่มบริหารวิชาการ • โรงเรียนพิมานพิทยาสรรค์';
       }
 
+      syncSummaryButtonsVisibility('list');
       populateSummaryYearOptions();
       switchView('list');
       loadReports();
@@ -1850,8 +1843,6 @@
         viewName = 'list';
       }
 
-      syncSummaryButtonsVisibility();
-
       document.getElementById('viewList').classList.toggle('d-none', viewName !== 'list');
       document.getElementById('viewForm').classList.toggle('d-none', viewName !== 'form');
       document.getElementById('viewSummary').classList.toggle('d-none', viewName !== 'summary');
@@ -1875,6 +1866,8 @@
         mobSummary.className =
           viewName === 'summary' ? 'btn btn-sky' : 'btn btn-outline-sky';
       }
+
+      syncSummaryButtonsVisibility(viewName);
 
       if (viewName === 'form') {
         setTimeout(() => resizeSignatureCanvas(), 60);
@@ -2211,7 +2204,7 @@
         canvas.style.height = cssHeight + 'px';
 
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        ctx.lineWidth = 4.2;
+        ctx.lineWidth = 4.6;
         ctx.lineCap = 'round';
         ctx.lineJoin = 'round';
         ctx.strokeStyle = '#000000';
@@ -2244,7 +2237,7 @@
         midSigPoint = pt;
 
         ctx.beginPath();
-        ctx.arc(pt.x, pt.y, 2.1, 0, Math.PI * 2);
+        ctx.arc(pt.x, pt.y, 2.3, 0, Math.PI * 2);
         ctx.fillStyle = '#000000';
         ctx.fill();
       }
@@ -2521,9 +2514,9 @@
       return html2pdf().set({
         margin: [0, 0, 0, 0],
         filename: `${fileBaseName}.pdf`,
-        image: { type: 'jpeg', quality: 0.85 },
+        image: { type: 'jpeg', quality: 0.92 },
         html2canvas: {
-          scale: 1.15,
+          scale: 1.5,
           useCORS: true,
           allowTaint: true,
           width: element.offsetWidth,
