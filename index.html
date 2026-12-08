@@ -1006,7 +1006,7 @@
                 <th style="width:65px;">ลำดับ</th>
                 <th>ชื่อกิจกรรม/ชื่อภูมิปัญญา</th>
                 <th>ชื่อแหล่งเรียนรู้</th>
-                <th>วันที่ในการศึกษา</th>
+                <th>ผู้รายงาน</th>
                 <th>กลุ่มสาระ</th>
                 <th>ประเภทแหล่งเรียนรู้</th>
                 <th>ไฟล์รายงาน</th>
@@ -1986,6 +1986,10 @@
       return r.site_name || '-';
     }
 
+    function getDisplayReporterCol(r) {
+      return r.reporter_name || (currentUser && currentUser.name) || '-';
+    }
+
     function getFilteredReports() {
       const kw = (document.getElementById('searchKeyword').value || '').trim().toLowerCase();
       const yr = document.getElementById('filterYear').value;
@@ -2067,7 +2071,7 @@
           <td class="text-center fw-bold">${idx + 1}</td>
           <td class="text-start fw-semibold">${escapeHtml(getDisplayActivityCol(r))}</td>
           <td class="text-start">${escapeHtml(getDisplaySiteCol(r))}</td>
-          <td class="text-center">${escapeHtml(formatThaiDate(r.study_date))}</td>
+          <td class="text-center">${escapeHtml(getDisplayReporterCol(r))}</td>
           <td class="text-center">${escapeHtml(r.subject_group)}</td>
           <td class="text-center"><span class="${getTypeBadgeClass(r.site_type)}">${escapeHtml(r.site_type)}</span></td>
           <td class="text-center">${renderReportFileCell(r)}</td>
