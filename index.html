@@ -1019,9 +1019,9 @@
                 <th style="width:65px;">ลำดับ</th>
                 <th>ชื่อกิจกรรม/ชื่อภูมิปัญญา</th>
                 <th>ชื่อแหล่งเรียนรู้</th>
-                <th class="col-reporter">ผู้รายงาน</th>
-                <th>กลุ่มสาระ</th>
                 <th>ประเภทแหล่งเรียนรู้</th>
+                <th>กลุ่มสาระ</th>
+                <th class="col-reporter">ผู้รายงาน</th>
                 <th>ไฟล์รายงาน</th>
                 <th style="width:145px;">จัดการ</th>
               </tr>
@@ -2067,6 +2067,7 @@
       const yr = document.getElementById('filterYear').value;
       const stType = document.getElementById('filterSiteType').value;
       const hasActiveFilter = Boolean(kw || yr || stType);
+      const hideEditDelete = isExecutive();
 
       const filtered = getFilteredReports();
       const tbody = document.getElementById('reportsTableBody');
@@ -2096,58 +2097,72 @@
         return;
       }
 
-      tbody.innerHTML = filtered.map((r, idx) => `
-        <tr>
-          <td class="text-center fw-bold">${idx + 1}</td>
-          <td class="text-start fw-semibold">${escapeHtml(getDisplayActivityCol(r))}</td>
-          <td class="text-start">${escapeHtml(getDisplaySiteCol(r))}</td>
-          <td class="text-center col-reporter">${escapeHtml(getDisplayReporterCol(r))}</td>
-          <td class="text-center text-nowrap">${escapeHtml(r.subject_group)}</td>
-          <td class="text-center"><span class="${getTypeBadgeClass(r.site_type)}">${escapeHtml(r.site_type)}</span></td>
-          <td class="text-center">${renderReportFileCell(r)}</td>
-          <td class="text-center text-nowrap">
+      tbody.innerHTML = filtered.map((r, idx) => {
+        const actionButtonsHtml = hideEditDelete
+          ? '<span class="text-muted small">-</span>'
+          : `
             <button type="button" class="btn btn-sm btn-warning rounded-2 fw-semibold me-1" onclick="openFormForEdit('${escapeJs(r.report_id)}')">
               แก้ไข
             </button>
             <button type="button" class="btn btn-sm btn-outline-danger rounded-2 fw-semibold" onclick="openDeleteModal('${escapeJs(r.report_id)}', '${escapeJs(getDisplayActivityCol(r))}')">
               ลบ
             </button>
-          </td>
-        </tr>
-      `).join('');
+          `;
 
-      mobBox.innerHTML = filtered.map((r, idx) => `
-        <div class="mobile-report-card">
-          <div class="d-flex align-items-start justify-content-between gap-2 mb-2">
-            <div>
-              <span class="badge mb-1" style="background:#e0f2fe; color:#0369a1;">ลำดับที่ ${idx + 1}</span>
-              <div class="fw-bold" style="color:#0c4a6e; line-height:1.35;">${escapeHtml(getDisplayActivityCol(r))}</div>
-            </div>
-            <span class="${getTypeBadgeClass(r.site_type)}">${escapeHtml(r.site_type)}</span>
-          </div>
-          <div class="mobile-meta-row">
-            <span class="text-muted text-nowrap">${isWisdomType(r.site_type) ? 'ภูมิปัญญาท้องถิ่น' : 'แหล่งเรียนรู้'}</span>
-            <span class="fw-semibold text-end">${escapeHtml(getDisplaySiteCol(r))}</span>
-          </div>
-          <div class="mobile-meta-row">
-            <span class="text-muted text-nowrap">ผู้รายงาน</span>
-            <span class="text-end">${escapeHtml(getDisplayReporterCol(r))}</span>
-          </div>
-          <div class="mobile-meta-row">
-            <span class="text-muted text-nowrap">กลุ่มสาระ</span>
-            <span class="text-end">${escapeHtml(r.subject_group)}</span>
-          </div>
-          <div class="d-flex gap-2 mt-2 pt-2 border-top">
-            ${renderMobileFileAction(r)}
+        return `
+          <tr>
+            <td class="text-center fw-bold">${idx + 1}</td>
+            <td class="text-start fw-semibold">${escapeHtml(getDisplayActivityCol(r))}</td>
+            <td class="text-start">${escapeHtml(getDisplaySiteCol(r))}</td>
+            <td class="text-center"><span class="${getTypeBadgeClass(r.site_type)}">${escapeHtml(r.site_type)}</span></td>
+            <td class="text-center text-nowrap">${escapeHtml(r.subject_group)}</td>
+            <td class="text-center col-reporter">${escapeHtml(getDisplayReporterCol(r))}</td>
+            <td class="text-center">${renderReportFileCell(r)}</td>
+            <td class="text-center text-nowrap">${actionButtonsHtml}</td>
+          </tr>
+        `;
+      }).join('');
+
+      mobBox.innerHTML = filtered.map((r, idx) => {
+        const mobileActionButtonsHtml = hideEditDelete
+          ? ''
+          : `
             <button type="button" class="btn btn-warning btn-sm rounded-3 px-2 py-1 fw-semibold" onclick="openFormForEdit('${escapeJs(r.report_id)}')">
               แก้ไข
             </button>
             <button type="button" class="btn btn-outline-danger btn-sm rounded-3 px-2 py-1 fw-semibold" onclick="openDeleteModal('${escapeJs(r.report_id)}', '${escapeJs(getDisplayActivityCol(r))}')">
               ลบ
             </button>
+          `;
+
+        return `
+          <div class="mobile-report-card">
+            <div class="d-flex align-items-start justify-content-between gap-2 mb-2">
+              <div>
+                <span class="badge mb-1" style="background:#e0f2fe; color:#0369a1;">ลำดับที่ ${idx + 1}</span>
+                <div class="fw-bold" style="color:#0c4a6e; line-height:1.35;">${escapeHtml(getDisplayActivityCol(r))}</div>
+              </div>
+              <span class="${getTypeBadgeClass(r.site_type)}">${escapeHtml(r.site_type)}</span>
+            </div>
+            <div class="mobile-meta-row">
+              <span class="text-muted text-nowrap">${isWisdomType(r.site_type) ? 'ภูมิปัญญาท้องถิ่น' : 'แหล่งเรียนรู้'}</span>
+              <span class="fw-semibold text-end">${escapeHtml(getDisplaySiteCol(r))}</span>
+            </div>
+            <div class="mobile-meta-row">
+              <span class="text-muted text-nowrap">ผู้รายงาน</span>
+              <span class="text-end">${escapeHtml(getDisplayReporterCol(r))}</span>
+            </div>
+            <div class="mobile-meta-row">
+              <span class="text-muted text-nowrap">กลุ่มสาระ</span>
+              <span class="text-end">${escapeHtml(r.subject_group)}</span>
+            </div>
+            <div class="d-flex gap-2 mt-2 pt-2 border-top">
+              ${renderMobileFileAction(r)}
+              ${mobileActionButtonsHtml}
+            </div>
           </div>
-        </div>
-      `).join('');
+        `;
+      }).join('');
     }
 
     function openFormForCreate() {
