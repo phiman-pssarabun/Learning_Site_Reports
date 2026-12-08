@@ -961,7 +961,7 @@
     <main class="main-container">
       <div id="globalBanner" class="alert inline-status" role="alert"></div>
 
-      <!-- 2A. หน้าของผู้ใช้ทั่วไป (เฉพาะของตัวเอง) หรือ ผู้ดูแลระบบ (ภาพรวมทั้งหมด) -->
+      <!-- 2A. หน้าของผู้ใช้ทั่วไป (เฉพาะของตัวเอง) หรือ ผู้บริหาร / ผู้ดูแลระบบ (ภาพรวมทั้งหมด) -->
       <div id="viewList" class="surface-card">
         <div class="list-header-bar">
           <div class="list-title-wrap">
@@ -984,7 +984,7 @@
               <button type="button" class="btn btn-outline-sky rounded-3 px-3" onclick="loadReports()">
                 รีเฟรชข้อมูล
               </button>
-              <button type="button" class="btn btn-sky rounded-3 px-4" onclick="openFormForCreate()">
+              <button type="button" id="btnCreateReportTop" class="btn btn-sky rounded-3 px-4" onclick="openFormForCreate()">
                 + เพิ่มรายงานใหม่
               </button>
             </div>
@@ -1231,12 +1231,12 @@
         </form>
       </div>
 
-      <!-- 2C. หน้าสรุปรายงานข้อมูลและสถิติภาพรวม (เฉพาะผู้ดูแลระบบ) -->
+      <!-- 2C. หน้าสรุปรายงานข้อมูลและสถิติภาพรวม (ผู้บริหารและผู้ดูแลระบบ) -->
       <div id="viewSummary" class="surface-card d-none">
         <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
           <div>
             <h2 class="h5 fw-bold mb-1" style="color:#0c4a6e;">สรุปรายงานข้อมูลและสถิติภาพรวมทั้งระบบ</h2>
-            <p class="text-muted small mb-0">สำหรับผู้ดูแลระบบ แยกตามปีการศึกษาและประเภทแหล่งเรียนรู้</p>
+            <p class="text-muted small mb-0" id="summaryScopeSubtitle">สำหรับผู้บริหารและผู้ดูแลระบบ แยกตามปีการศึกษาและประเภทแหล่งเรียนรู้</p>
           </div>
 
           <div class="d-flex flex-wrap align-items-center gap-2">
@@ -1353,7 +1353,7 @@
         <i class="bi bi-arrow-clockwise"></i>
         <span>รีเฟรช</span>
       </button>
-      <button type="button" class="btn btn-sky fw-bold" onclick="openFormForCreate()">
+      <button type="button" id="btnCreateReportMobile" class="btn btn-sky fw-bold" onclick="openFormForCreate()">
         <i class="bi bi-plus-circle-fill"></i>
         <span>เพิ่มรายงาน</span>
       </button>
@@ -1511,10 +1511,25 @@
     const previewModal = new bootstrap.Modal(document.getElementById('previewModal'), { backdrop: 'static' });
     const deleteModal = new bootstrap.Modal(document.getElementById('deleteModal'));
 
+    function getRoleNormalized() {
+      if (!currentUser) return '';
+      return String(currentUser.role || currentUser.user_role || currentUser.type || '').trim().toLowerCase();
+    }
+
     function isAdmin() {
-      if (!currentUser) return false;
-      const roleStr = String(currentUser.role || currentUser.user_role || currentUser.type || '').trim().toLowerCase();
-      return ['admin', 'administrator', 'แอดมิน', 'ผู้ดูแลระบบ'].includes(roleStr);
+      return ['admin', 'administrator', 'แอดมิน', 'ผู้ดูแลระบบ'].includes(getRoleNormalized());
+    }
+
+    function isExecutive() {
+      return ['executive', 'exec', 'director', 'ผู้บริหาร', 'ผู้อำนวยการ', 'รองผู้อำนวยการ'].includes(getRoleNormalized());
+    }
+
+    function canViewAllReports() {
+      return isAdmin() || isExecutive();
+    }
+
+    function canViewSummary() {
+      return isAdmin() || isExecutive();
     }
 
     function isWisdomType(type) {
@@ -1641,20 +1656,20 @@
         (!document.getElementById('viewForm').classList.contains('d-none') ? 'form' :
          !document.getElementById('viewSummary').classList.contains('d-none') ? 'summary' : 'list');
 
-      const adminMode = isAdmin();
+      const showSummary = canViewSummary();
       const navSummary = document.getElementById('navSummaryBtn');
       const mobSummary = document.getElementById('mobNavSummaryBtn');
 
       if (navSummary) {
-        navSummary.classList.toggle('d-none', !adminMode);
+        navSummary.classList.toggle('d-none', !showSummary);
       }
       if (mobSummary) {
-        mobSummary.classList.toggle('d-none', !adminMode || activeView === 'form');
+        mobSummary.classList.toggle('d-none', !showSummary || activeView === 'form');
       }
     }
 
     function openPrintableSummaryWindow() {
-      if (!isAdmin()) return;
+      if (!canViewSummary()) return;
       const yearLabel = document.getElementById('summaryYearSelect').value === 'ALL'
         ? 'ทุกปีการศึกษา'
         : `ปีการศึกษา ${document.getElementById('summaryYearSelect').value}`;
@@ -1807,10 +1822,12 @@
       document.getElementById('currentUserBadge').textContent = `${currentUser.name || currentUser.phone} (${currentUser.phone})`;
       document.getElementById('mobileUserSubtitle').textContent = `${currentUser.name || currentUser.phone}`;
 
-      const adminMode = isAdmin();
-      if (adminMode) {
+      if (isAdmin()) {
         document.getElementById('listHeading').textContent = 'รายการรายงานทั้งหมดในระบบ';
         document.getElementById('roleScopeSubtitle').textContent = 'ผู้ดูแลระบบ • กลุ่มบริหารวิชาการ โรงเรียนพิมานพิทยาสรรค์';
+      } else if (isExecutive()) {
+        document.getElementById('listHeading').textContent = 'รายการรายงานทั้งหมดในระบบ';
+        document.getElementById('roleScopeSubtitle').textContent = 'ผู้บริหาร • กลุ่มบริหารวิชาการ โรงเรียนพิมานพิทยาสรรค์';
       } else {
         document.getElementById('listHeading').textContent = 'รายการรายงานของฉัน';
         document.getElementById('roleScopeSubtitle').textContent = 'กลุ่มบริหารวิชาการ • โรงเรียนพิมานพิทยาสรรค์';
@@ -1890,7 +1907,7 @@
     }
 
     function switchView(viewName) {
-      if (viewName === 'summary' && !isAdmin()) {
+      if (viewName === 'summary' && !canViewSummary()) {
         viewName = 'list';
       }
 
@@ -1924,7 +1941,7 @@
         setTimeout(() => resizeSignatureCanvas(), 60);
       }
 
-      if (viewName === 'summary' && isAdmin()) {
+      if (viewName === 'summary' && canViewSummary()) {
         populateSummaryYearOptions();
         loadSummaryData();
       }
@@ -1955,7 +1972,7 @@
         const myPhone = normalizePhoneClient(currentUser.phone);
         const rawList = Array.isArray(res.data) ? res.data : [];
 
-        allReports = isAdmin()
+        allReports = canViewAllReports()
           ? rawList
           : rawList.filter(r => normalizePhoneClient(r.owner_phone) === myPhone);
 
@@ -2062,7 +2079,7 @@
         if (hasActiveFilter) {
           emptyMsg = 'ไม่พบข้อมูลรายงานที่ตรงกับเงื่อนไขการค้นหา';
           emptyHint = 'ลองเปลี่ยนคำค้นหา ปีการศึกษา หรือประเภทแหล่งเรียนรู้';
-        } else if (isAdmin()) {
+        } else if (canViewAllReports()) {
           emptyMsg = 'ยังไม่มีการเพิ่มรายงานในระบบ';
           emptyHint = 'ยังไม่มีรายการรายงานที่ถูกบันทึกในระบบขณะนี้';
         }
@@ -2535,7 +2552,7 @@
         teacher_count: r.teacher_count,
         img1_display: toDirectImageUrl(r.img1_url),
         img2_display: toDirectImageUrl(r.img2_url),
-        reporter_name: (currentUser && !isAdmin() && currentUser.name) ? currentUser.name : (r.reporter_name || (currentUser && currentUser.name) || '-'),
+        reporter_name: (currentUser && !canViewAllReports() && currentUser.name) ? currentUser.name : (r.reporter_name || (currentUser && currentUser.name) || '-'),
         sig_display: toDirectImageUrl(r.signature_url)
       });
 
@@ -2731,7 +2748,7 @@
     }
 
     async function loadSummaryData() {
-      if (!isAdmin()) return;
+      if (!canViewSummary()) return;
       populateSummaryYearOptions();
       const academicYear = String(document.getElementById('summaryYearSelect').value || 'ALL').trim();
       document.getElementById('summaryInternalBody').innerHTML = '<tr><td colspan="4" class="text-center text-muted py-3">กำลังโหลด...</td></tr>';
