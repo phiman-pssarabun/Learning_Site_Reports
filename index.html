@@ -320,20 +320,16 @@
       border-color: #e2e8f0;
     }
 
-    .col-name-wide {
-      min-width: 240px;
-      white-space: nowrap;
-    }
-
-    .col-site-wide {
-      min-width: 220px;
+    .report-table th.col-reporter,
+    .report-table td.col-reporter {
+      min-width: 175px;
       white-space: nowrap;
     }
 
     .btn-pdf-compact {
-      font-size: 0.78rem;
-      padding: 3px 9px;
-      line-height: 1.3;
+      font-size: 0.74rem;
+      padding: 2px 7px;
+      line-height: 1.25;
       white-space: nowrap;
     }
 
@@ -1021,9 +1017,9 @@
             <thead>
               <tr>
                 <th style="width:65px;">ลำดับ</th>
-                <th class="col-name-wide">ชื่อกิจกรรม/ชื่อภูมิปัญญา</th>
-                <th class="col-site-wide">ชื่อแหล่งเรียนรู้</th>
-                <th>ผู้รายงาน</th>
+                <th>ชื่อกิจกรรม/ชื่อภูมิปัญญา</th>
+                <th>ชื่อแหล่งเรียนรู้</th>
+                <th class="col-reporter">ผู้รายงาน</th>
                 <th>กลุ่มสาระ</th>
                 <th>ประเภทแหล่งเรียนรู้</th>
                 <th>ไฟล์รายงาน</th>
@@ -2086,9 +2082,9 @@
       tbody.innerHTML = filtered.map((r, idx) => `
         <tr>
           <td class="text-center fw-bold">${idx + 1}</td>
-          <td class="text-start fw-semibold col-name-wide">${escapeHtml(getDisplayActivityCol(r))}</td>
-          <td class="text-start col-site-wide">${escapeHtml(getDisplaySiteCol(r))}</td>
-          <td class="text-center text-nowrap">${escapeHtml(getDisplayReporterCol(r))}</td>
+          <td class="text-start fw-semibold">${escapeHtml(getDisplayActivityCol(r))}</td>
+          <td class="text-start">${escapeHtml(getDisplaySiteCol(r))}</td>
+          <td class="text-center col-reporter">${escapeHtml(getDisplayReporterCol(r))}</td>
           <td class="text-center text-nowrap">${escapeHtml(r.subject_group)}</td>
           <td class="text-center"><span class="${getTypeBadgeClass(r.site_type)}">${escapeHtml(r.site_type)}</span></td>
           <td class="text-center">${renderReportFileCell(r)}</td>
