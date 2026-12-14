@@ -461,8 +461,8 @@
       max-width: 210mm;
       min-height: 297mm;
       margin: 0 auto;
-      padding: 22mm 18mm 20mm 25mm;
-      line-height: 1.45;
+      padding: 18mm 16mm 16mm 25mm;
+      line-height: 1.48;
       font-size: 14.5px !important;
       display: flex;
       flex-direction: column;
@@ -471,8 +471,8 @@
 
     .a4-header {
       text-align: center;
-      padding-bottom: 4px;
-      margin-bottom: 10px;
+      padding-bottom: 2px;
+      margin-bottom: 8px;
       break-inside: avoid;
       page-break-inside: avoid;
     }
@@ -502,9 +502,9 @@
     .a4-section-heading {
       font-size: 14.5px !important;
       font-weight: 700 !important;
-      margin-top: 12px;
+      margin-top: 0;
       margin-bottom: 6px;
-      line-height: 1.35;
+      line-height: 1.4;
       break-after: avoid;
       page-break-after: avoid;
     }
@@ -518,32 +518,49 @@
 
     .a4-info-row {
       font-size: 14.5px !important;
-      line-height: 1.45;
+      line-height: 1.5;
       break-inside: avoid;
       page-break-inside: avoid;
     }
 
-    .a4-result-block {
-      white-space: pre-line;
+    .a4-result-paragraph {
+      margin-top: 4px;
+      margin-bottom: 6px;
+      text-indent: 2em;
+      text-align: justify;
+      line-height: 1.58;
       word-break: break-word;
-      margin-top: 2px;
-      padding-left: 8px;
-      line-height: 1.5;
+      white-space: normal;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .a4-photos-block {
+      margin-top: 10px;
+      margin-bottom: 8px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .a4-photos-block.force-new-page {
+      page-break-before: always !important;
+      break-before: page !important;
+      padding-top: 4mm;
     }
 
     .a4-photos-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-top: 6px;
-      margin-bottom: 14px;
+      gap: 10px 12px;
+      margin-top: 4px;
+      margin-bottom: 6px;
     }
 
     .a4-photo-card {
       border: 1px solid #cbd5e1 !important;
       border-radius: 8px;
       padding: 5px;
-      height: 185px;
+      height: 175px;
       background-color: #ffffff;
       overflow: hidden;
       break-inside: avoid;
@@ -561,8 +578,8 @@
     .a4-footer-sign {
       display: flex;
       justify-content: flex-end;
-      margin-top: 14px;
-      padding-top: 4px;
+      margin-top: 12px;
+      padding-top: 2px;
       break-inside: avoid;
       page-break-inside: avoid;
     }
@@ -599,11 +616,11 @@
     .a4-sheet.pdf-export-mode {
       width: 210mm !important;
       max-width: 210mm !important;
-      min-height: 297mm !important;
+      min-height: auto !important;
       height: auto !important;
       max-height: none !important;
-      padding: 22mm 18mm 20mm 25mm !important;
-      line-height: 1.45 !important;
+      padding: 16mm 16mm 14mm 25mm !important;
+      line-height: 1.5 !important;
       overflow: visible !important;
     }
 
@@ -613,7 +630,7 @@
     }
 
     .a4-sheet.pdf-export-mode .a4-photo-card {
-      height: 185px !important;
+      height: 175px !important;
       padding: 5px !important;
     }
 
@@ -1428,7 +1445,7 @@
         <div class="modal-body bg-light py-3">
           <div id="previewSaveStatus" class="alert alert-info d-none small mb-3"></div>
           <div id="printableArea" class="a4-sheet">
-            <div class="a4-header">
+            <div class="a4-header" id="pvHeaderBlock">
               <img id="previewReportLogo" src="" alt="โลโก้โรงเรียนพิมานพิทยาสรรค์" class="a4-logo" crossorigin="anonymous" />
               <div class="a4-title">รายงานแหล่งเรียนรู้และภูมิปัญญาท้องถิ่น</div>
               <div class="a4-subtitle">กลุ่มบริหารวิชาการ</div>
@@ -1436,23 +1453,25 @@
 
             <div id="pvInfoList" class="a4-info-list"></div>
 
-            <div class="a4-section-heading">ภาพประกอบ</div>
-            <div class="a4-photos-grid">
-              <div class="a4-photo-card">
-                <img id="pvImg1" src="" alt="ภาพประกอบ 1" class="a4-photo-img" crossorigin="anonymous" />
-              </div>
-              <div class="a4-photo-card">
-                <img id="pvImg2" src="" alt="ภาพประกอบ 2" class="a4-photo-img" crossorigin="anonymous" />
-              </div>
-              <div class="a4-photo-card">
-                <img id="pvImg3" src="" alt="ภาพประกอบ 3" class="a4-photo-img" crossorigin="anonymous" />
-              </div>
-              <div class="a4-photo-card">
-                <img id="pvImg4" src="" alt="ภาพประกอบ 4" class="a4-photo-img" crossorigin="anonymous" />
+            <div id="pvPhotosBlock" class="a4-photos-block">
+              <div class="a4-section-heading">ภาพประกอบ</div>
+              <div class="a4-photos-grid">
+                <div class="a4-photo-card">
+                  <img id="pvImg1" src="" alt="ภาพประกอบ 1" class="a4-photo-img" crossorigin="anonymous" />
+                </div>
+                <div class="a4-photo-card">
+                  <img id="pvImg2" src="" alt="ภาพประกอบ 2" class="a4-photo-img" crossorigin="anonymous" />
+                </div>
+                <div class="a4-photo-card">
+                  <img id="pvImg3" src="" alt="ภาพประกอบ 3" class="a4-photo-img" crossorigin="anonymous" />
+                </div>
+                <div class="a4-photo-card">
+                  <img id="pvImg4" src="" alt="ภาพประกอบ 4" class="a4-photo-img" crossorigin="anonymous" />
+                </div>
               </div>
             </div>
 
-            <div class="a4-footer-sign">
+            <div id="pvSignatureBlock" class="a4-footer-sign">
               <div class="a4-sign-box">
                 <img id="pvSignature" src="" alt="ลายมือชื่อผู้รายงาน" class="a4-sig-img" crossorigin="anonymous" />
                 <div class="a4-sign-line">(<span id="pvReporterName"></span>)</div>
@@ -2531,6 +2550,14 @@
       return selected;
     }
 
+    function normalizeOperationResultText(rawText) {
+      return String(rawText || '')
+        .replace(/\r\n/g, '\n')
+        .replace(/\n+/g, ' ')
+        .replace(/\s{2,}/g, ' ')
+        .trim();
+    }
+
     function openReportPreviewFromForm() {
       const formAlert = document.getElementById('formAlert');
       formAlert.style.display = 'none';
@@ -2553,7 +2580,7 @@
       const subjectGroup = getResolvedSubjectGroup();
       const studentCount = wisdomMode ? 0 : Number(document.getElementById('fStudentCount').value);
       const teacherCount = wisdomMode ? 0 : Number(document.getElementById('fTeacherCount').value);
-      const operationResult = document.getElementById('fOperationResult').value.trim();
+      const operationResult = normalizeOperationResultText(document.getElementById('fOperationResult').value);
       const reporterName = (currentUser && currentUser.name) ? currentUser.name.trim() : document.getElementById('fReporterName').value.trim();
       document.getElementById('fReporterName').value = reporterName;
 
@@ -2666,6 +2693,7 @@
       });
 
       previewModal.show();
+      setTimeout(() => adjustPhotosPageBreak(), 120);
     }
 
     function openSavedReportPreview(reportId) {
@@ -2689,7 +2717,7 @@
         subject_group: r.subject_group,
         student_count: r.student_count,
         teacher_count: r.teacher_count,
-        operation_result: r.operation_result || '-',
+        operation_result: normalizeOperationResultText(r.operation_result) || '-',
         img1_display: toDirectImageUrl(r.img1_url),
         img2_display: toDirectImageUrl(r.img2_url),
         img3_display: toDirectImageUrl(r.img3_url),
@@ -2699,13 +2727,14 @@
       });
 
       previewModal.show();
+      setTimeout(() => adjustPhotosPageBreak(), 120);
     }
 
     function renderOfficialPreview(d) {
       const stu = Number(d.student_count || 0);
       const tch = Number(d.teacher_count || 0);
       const hrs = Number(d.teaching_hours || 0);
-      const opResultText = d.operation_result || '-';
+      const opResultText = normalizeOperationResultText(d.operation_result) || '-';
       const listEl = document.getElementById('pvInfoList');
 
       document.getElementById('previewReportLogo').src = CONFIG.LOGO_URL;
@@ -2720,7 +2749,7 @@
           <div class="a4-info-row"><strong>ปีการศึกษา :</strong> ${escapeHtml(d.academic_year || '-')}</div>
           <div class="a4-info-row"><strong>กลุ่มบริหาร :</strong> ${escapeHtml(d.admin_group || '-')}</div>
           <div class="a4-info-row"><strong>กลุ่มสาระ :</strong> ${escapeHtml(d.subject_group || '-')}</div>
-          <div class="a4-info-row"><strong>ผลการดำเนินงาน :</strong><div class="a4-result-block">${escapeHtml(opResultText)}</div></div>
+          <div class="a4-info-row"><strong>ผลการดำเนินงาน :</strong><div class="a4-result-paragraph">${escapeHtml(opResultText)}</div></div>
         `;
       } else {
         listEl.innerHTML = `
@@ -2734,7 +2763,7 @@
           <div class="a4-info-row"><strong>จำนวนนักเรียน :</strong> ${stu.toLocaleString()} คน</div>
           <div class="a4-info-row"><strong>จำนวนครู :</strong> ${tch.toLocaleString()} คน</div>
           <div class="a4-info-row"><strong>จำนวนผู้เข้าร่วมรวม :</strong> ${(stu + tch).toLocaleString()} คน</div>
-          <div class="a4-info-row"><strong>ผลการดำเนินงาน :</strong><div class="a4-result-block">${escapeHtml(opResultText)}</div></div>
+          <div class="a4-info-row"><strong>ผลการดำเนินงาน :</strong><div class="a4-result-paragraph">${escapeHtml(opResultText)}</div></div>
         `;
       }
 
@@ -2744,6 +2773,34 @@
       document.getElementById('pvImg4').src = d.img4_display || '';
       document.getElementById('pvSignature').src = d.sig_display || '';
       document.getElementById('pvReporterName').textContent = d.reporter_name || '-';
+
+      const photosBlock = document.getElementById('pvPhotosBlock');
+      if (photosBlock) photosBlock.classList.remove('force-new-page');
+    }
+
+    function adjustPhotosPageBreak() {
+      const sheet = document.getElementById('printableArea');
+      const headerBlock = document.getElementById('pvHeaderBlock');
+      const infoList = document.getElementById('pvInfoList');
+      const photosBlock = document.getElementById('pvPhotosBlock');
+      if (!sheet || !headerBlock || !infoList || !photosBlock) return;
+
+      photosBlock.classList.remove('force-new-page');
+
+      const pxPerMm = sheet.offsetWidth / 210;
+      const a4HeightPx = 297 * pxPerMm;
+      const topPadPx = 20 * pxPerMm;
+      const bottomPadPx = 13 * pxPerMm;
+      const usablePage1Height = a4HeightPx - topPadPx - bottomPadPx;
+
+      const contentBeforePhotosHeight = headerBlock.offsetHeight + infoList.offsetHeight + 12;
+      const photosBlockHeight = photosBlock.offsetHeight || 395;
+
+      if (contentBeforePhotosHeight + photosBlockHeight > usablePage1Height) {
+        photosBlock.classList.add('force-new-page');
+      } else {
+        photosBlock.classList.remove('force-new-page');
+      }
     }
 
     function buildPdfWorker() {
@@ -2752,9 +2809,10 @@
       const fileBaseName = `รายงาน_${String(rawName).replace(/[^\u0E00-\u0E7Fa-zA-Z0-9_-]/g, '_')}`;
 
       element.classList.add('pdf-export-mode');
+      adjustPhotosPageBreak();
 
       return html2pdf().set({
-        margin: [12, 0, 12, 0],
+        margin: [0, 0, 0, 0],
         filename: `${fileBaseName}.pdf`,
         image: { type: 'jpeg', quality: 0.95 },
         html2canvas: {
