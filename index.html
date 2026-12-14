@@ -453,6 +453,8 @@
       font-size: 14.5px !important;
       color: #000000 !important;
       box-shadow: none !important;
+      letter-spacing: normal !important;
+      word-spacing: normal !important;
     }
 
     .a4-sheet {
@@ -461,8 +463,8 @@
       max-width: 210mm;
       min-height: 297mm;
       margin: 0 auto;
-      padding: 18mm 16mm 16mm 25mm;
-      line-height: 1.48;
+      padding: 20mm 16mm 13mm 25mm;
+      line-height: 1.52;
       font-size: 14.5px !important;
       display: flex;
       flex-direction: column;
@@ -518,17 +520,23 @@
 
     .a4-info-row {
       font-size: 14.5px !important;
-      line-height: 1.5;
+      font-weight: 500 !important;
+      line-height: 1.55;
       break-inside: avoid;
       page-break-inside: avoid;
+    }
+
+    .a4-info-row strong {
+      font-weight: 700 !important;
     }
 
     .a4-result-paragraph {
       margin-top: 4px;
       margin-bottom: 6px;
-      text-indent: 2em;
-      text-align: justify;
-      line-height: 1.58;
+      padding-left: 28px;
+      text-align: left;
+      font-weight: 500 !important;
+      line-height: 1.65;
       word-break: break-word;
       white-space: normal;
       break-inside: avoid;
@@ -545,7 +553,7 @@
     .a4-photos-block.force-new-page {
       page-break-before: always !important;
       break-before: page !important;
-      padding-top: 4mm;
+      padding-top: 14mm;
     }
 
     .a4-photos-grid {
@@ -588,13 +596,13 @@
       width: 265px;
       text-align: center;
       font-size: 14.5px !important;
-      font-weight: 400 !important;
+      font-weight: 500 !important;
       line-height: 1.32;
     }
 
     .a4-sign-line {
       font-size: 14.5px !important;
-      font-weight: 400 !important;
+      font-weight: 500 !important;
       margin: 0;
       line-height: 1.32;
     }
@@ -611,6 +619,8 @@
     .a4-sheet.pdf-export-mode,
     .a4-sheet.pdf-export-mode * {
       font-size: 14.5px !important;
+      letter-spacing: normal !important;
+      word-spacing: normal !important;
     }
 
     .a4-sheet.pdf-export-mode {
@@ -619,9 +629,17 @@
       min-height: auto !important;
       height: auto !important;
       max-height: none !important;
-      padding: 16mm 16mm 14mm 25mm !important;
-      line-height: 1.5 !important;
+      padding: 20mm 16mm 13mm 25mm !important;
+      line-height: 1.55 !important;
       overflow: visible !important;
+    }
+
+    .a4-sheet.pdf-export-mode .a4-result-paragraph {
+      line-height: 1.65 !important;
+    }
+
+    .a4-sheet.pdf-export-mode .a4-photos-block.force-new-page {
+      padding-top: 14mm !important;
     }
 
     .a4-sheet.pdf-export-mode .a4-logo {
