@@ -2767,7 +2767,7 @@
           <div class="a4-info-row"><strong>ปีการศึกษา :</strong> ${escapeHtml(d.academic_year || '-')}</div>
           <div class="a4-info-row"><strong>กลุ่มบริหาร :</strong> ${escapeHtml(d.admin_group || '-')}</div>
           <div class="a4-info-row"><strong>กลุ่มสาระ :</strong> ${escapeHtml(d.subject_group || '-')}</div>
-          <div class="a4-info-row"><strong>ผลการดำเนินงาน :</strong><div class="a4-result-paragraph">${escapeHtml(opResultText)}</div></div>
+          <div class="a4-info-row"><strong>ผลการดำเนินงาน :</strong> ${escapeHtml(opResultText)}</div>
         `;
       } else {
         listEl.innerHTML = `
@@ -2781,7 +2781,7 @@
           <div class="a4-info-row"><strong>จำนวนนักเรียน :</strong> ${stu.toLocaleString()} คน</div>
           <div class="a4-info-row"><strong>จำนวนครู :</strong> ${tch.toLocaleString()} คน</div>
           <div class="a4-info-row"><strong>จำนวนผู้เข้าร่วมรวม :</strong> ${(stu + tch).toLocaleString()} คน</div>
-          <div class="a4-info-row"><strong>ผลการดำเนินงาน :</strong><div class="a4-result-paragraph">${escapeHtml(opResultText)}</div></div>
+          <div class="a4-info-row"><strong>ผลการดำเนินงาน :</strong> ${escapeHtml(opResultText)}</div>
         `;
       }
 
