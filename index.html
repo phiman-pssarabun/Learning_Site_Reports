@@ -6,8 +6,7 @@
   <title>ระบบรายงานแหล่งเรียนรู้และภูมิปัญญาท้องถิ่น - โรงเรียนพิมานพิทยาสรรค์</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --sky-primary: #0284c7;
@@ -449,7 +448,7 @@
 
     .a4-sheet,
     .a4-sheet * {
-      font-family: 'Noto Sans Thai', 'Sarabun', sans-serif !important;
+      font-family: 'Sarabun', sans-serif !important;
       font-size: 14.5px !important;
       color: #000000 !important;
       box-shadow: none !important;
@@ -616,51 +615,78 @@
       filter: contrast(1.75);
     }
 
-    .a4-sheet.pdf-export-mode,
-    .a4-sheet.pdf-export-mode * {
-      font-size: 14.5px !important;
-      letter-spacing: normal !important;
-      word-spacing: normal !important;
+    @page {
+      size: A4 portrait;
+      margin: 14mm 16mm 14mm 20mm;
     }
 
-    .a4-sheet.pdf-export-mode {
-      width: 210mm !important;
-      max-width: 210mm !important;
-      min-height: auto !important;
-      height: auto !important;
-      max-height: none !important;
-      padding: 20mm 16mm 13mm 25mm !important;
-      line-height: 1.85 !important;
-      overflow: visible !important;
-    }
+    @media print {
+      body,
+      body * {
+        visibility: hidden !important;
+      }
 
-    .a4-sheet.pdf-export-mode .a4-info-row {
-      line-height: 1.85 !important;
-    }
+      #previewModal,
+      #previewModal .modal-dialog,
+      #previewModal .modal-content,
+      #previewModal .modal-body,
+      #printableArea,
+      #printableArea * {
+        visibility: visible !important;
+      }
 
-    .a4-sheet.pdf-export-mode .a4-result-paragraph {
-      line-height: 1.85 !important;
-    }
+      #previewModal {
+        position: static !important;
+        overflow: visible !important;
+      }
 
-    .a4-sheet.pdf-export-mode .a4-photos-block.force-new-page {
-      padding-top: 14mm !important;
-    }
+      #previewModal .modal-dialog {
+        position: static !important;
+        margin: 0 !important;
+        max-width: 100% !important;
+        width: 100% !important;
+      }
 
-    .a4-sheet.pdf-export-mode .a4-logo {
-      width: 64px !important;
-      height: 64px !important;
-    }
+      #previewModal .modal-content {
+        border: none !important;
+        background: #ffffff !important;
+      }
 
-    .a4-sheet.pdf-export-mode .a4-photo-card {
-      height: 175px !important;
-      padding: 5px !important;
-    }
+      #previewModal .modal-body {
+        padding: 0 !important;
+        background: #ffffff !important;
+        overflow: visible !important;
+      }
 
-    .a4-sheet.pdf-export-mode .a4-sig-img {
-      height: 54px !important;
-      max-width: 230px !important;
-      margin: 0 auto -6px !important;
-      filter: contrast(1.75);
+      #previewModal .modal-header,
+      #previewModal .modal-footer,
+      #previewSaveStatus {
+        display: none !important;
+      }
+
+      #printableArea,
+      #printableArea * {
+        font-family: 'Sarabun', sans-serif !important;
+        font-size: 14.5px !important;
+        color: #000000 !important;
+      }
+
+      #printableArea {
+        position: static !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-height: auto !important;
+        height: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        line-height: 1.85 !important;
+      }
+
+      .a4-photos-block.force-new-page {
+        page-break-before: always !important;
+        break-before: page !important;
+        padding-top: 6mm !important;
+      }
     }
 
     .inline-status {
@@ -896,12 +922,12 @@
         overflow-x: auto;
       }
 
-      .a4-sheet:not(.pdf-export-mode),
-      .a4-sheet:not(.pdf-export-mode) * {
+      .a4-sheet,
+      .a4-sheet * {
         font-size: 12.5px !important;
       }
 
-      .a4-sheet:not(.pdf-export-mode) {
+      .a4-sheet {
         width: 100%;
         min-height: auto;
         padding: 16mm 10mm 14mm 12mm;
@@ -912,38 +938,38 @@
         overflow: visible;
       }
 
-      .a4-sheet:not(.pdf-export-mode) .a4-header {
+      .a4-header {
         margin-bottom: 8px;
       }
 
-      .a4-sheet:not(.pdf-export-mode) .a4-logo {
+      .a4-logo {
         width: 52px !important;
         height: 52px !important;
       }
 
-      .a4-sheet:not(.pdf-export-mode) .a4-photos-grid {
+      .a4-photos-grid {
         grid-template-columns: 1fr 1fr;
         gap: 8px;
         margin-top: 6px;
         margin-bottom: 10px;
       }
 
-      .a4-sheet:not(.pdf-export-mode) .a4-photo-card {
+      .a4-photo-card {
         padding: 4px;
         height: 132px;
       }
 
-      .a4-sheet:not(.pdf-export-mode) .a4-photo-img {
+      .a4-photo-img {
         width: 100%;
         height: 100%;
         object-fit: cover;
       }
 
-      .a4-sheet:not(.pdf-export-mode) .a4-sign-box {
+      .a4-sign-box {
         width: 185px;
       }
 
-      .a4-sheet:not(.pdf-export-mode) .a4-sig-img {
+      .a4-sig-img {
         height: 46px !important;
         max-width: 170px !important;
         margin: 0 auto -5px !important;
@@ -1508,6 +1534,9 @@
             กลับไปแก้ไขข้อมูล
           </button>
           <div class="d-flex flex-wrap gap-2">
+            <button type="button" id="btnPrintPdfA4" class="btn btn-outline-sky rounded-3 px-3" onclick="window.print()">
+              พิมพ์ / บันทึก PDF (A4)
+            </button>
             <button type="button" id="btnSaveReportDirect" class="btn btn-sky rounded-3 px-4" onclick="saveReportAndCreatePdf()">
               <span id="saveDirectBtnText">บันทึกรายงาน</span>
               <span id="saveDirectSpinner" class="spinner-border spinner-border-sm ms-2 d-none"></span>
@@ -2186,7 +2215,9 @@
         `;
       }
       return `
-        <span class="btn btn-outline-secondary btn-sm flex-fill rounded-3 py-1 disabled">รอสร้างไฟล์ PDF</span>
+        <button type="button" class="btn btn-outline-sky btn-sm flex-fill rounded-3 py-1" onclick="openSavedReportPreview('${escapeJs(r.report_id)}')">
+          ดูรายงาน
+        </button>
       `;
     }
 
@@ -2825,55 +2856,25 @@
       }
     }
 
-    function buildPdfWorker() {
-      const element = document.getElementById('printableArea');
-      const rawName = (draftPayload && (draftPayload.wisdom_name || draftPayload.activity_name)) || 'รายงานแหล่งเรียนรู้และภูมิปัญญาท้องถิ่น_A4';
-      const fileBaseName = `รายงาน_${String(rawName).replace(/[^\u0E00-\u0E7Fa-zA-Z0-9_-]/g, '_')}`;
-
-      element.classList.add('pdf-export-mode');
-      adjustPhotosPageBreak();
-
-      return html2pdf().set({
-        margin: [0, 0, 0, 0],
-        filename: `${fileBaseName}.pdf`,
-        image: { type: 'jpeg', quality: 0.95 },
-        html2canvas: {
-          scale: 2,
-          useCORS: true,
-          allowTaint: true,
-          width: element.offsetWidth,
-          scrollY: 0,
-          logging: false
-        },
-        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
-        pagebreak: { mode: ['css', 'legacy'] }
-      }).from(element);
-    }
-
     async function saveReportAndCreatePdf() {
       if (!draftPayload) return;
 
-      const element = document.getElementById('printableArea');
       const statusEl = document.getElementById('previewSaveStatus');
       const btn = document.getElementById('btnSaveReportDirect');
       const spinner = document.getElementById('saveDirectSpinner');
       const btnText = document.getElementById('saveDirectBtnText');
 
       statusEl.className = 'alert alert-info small mb-3';
-      statusEl.textContent = 'กำลังสร้างไฟล์ PDF ขนาด A4 และบันทึกรายงานลงระบบ...';
+      statusEl.textContent = 'กำลังบันทึกรายงานลงระบบ...';
       statusEl.classList.remove('d-none');
       btn.disabled = true;
       spinner.classList.remove('d-none');
       btnText.textContent = 'กำลังบันทึก...';
 
       try {
-        const pdfDataUri = await buildPdfWorker().outputPdf('datauristring');
-        element.classList.remove('pdf-export-mode');
-
         const res = await callGas({
           ...draftPayload,
-          actor_phone: currentUser ? currentUser.phone : draftPayload.actor_phone,
-          report_pdf_base64: pdfDataUri
+          actor_phone: currentUser ? currentUser.phone : draftPayload.actor_phone
         });
 
         if (!res.success) {
@@ -2882,11 +2883,10 @@
 
         draftPayload = null;
         previewModal.hide();
-        showBanner(res.message || 'บันทึกรายงานและสร้างไฟล์ PDF เรียบร้อยแล้ว', 'success');
+        showBanner(res.message || 'บันทึกรายงานเรียบร้อยแล้ว สามารถกดพิมพ์หรือบันทึกเป็น PDF จากหน้าดูรายงานได้ทันที', 'success');
         switchView('list');
         await loadReports();
       } catch (err) {
-        element.classList.remove('pdf-export-mode');
         statusEl.className = 'alert alert-danger small mb-3';
         statusEl.textContent = err.message || 'เกิดข้อผิดพลาดระหว่างบันทึกรายงาน';
       } finally {
