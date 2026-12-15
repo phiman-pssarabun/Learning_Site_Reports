@@ -554,7 +554,7 @@
     .a4-photos-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px 12px;
+      gap: 8px 11px;
       margin-top: 4px;
       margin-bottom: 6px;
     }
@@ -562,8 +562,8 @@
     .a4-photo-card {
       border: 1px solid #cbd5e1 !important;
       border-radius: 8px;
-      padding: 5px;
-      height: 188px;
+      padding: 4px;
+      height: 170px;
       background-color: #ffffff;
       overflow: hidden;
       break-inside: avoid;
@@ -755,7 +755,7 @@
       .a4-header { margin-bottom: 8px; }
       .a4-logo { width: 52px !important; height: 52px !important; }
       .a4-photos-grid { grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; margin-bottom: 10px; }
-      .a4-photo-card { padding: 4px; height: 138px; }
+      .a4-photo-card { padding: 4px; height: 124px; }
       .a4-photo-img { width: 100%; height: 100%; object-fit: cover; }
       .a4-sign-box { width: 185px; }
       .a4-sig-img { height: 46px !important; max-width: 170px !important; margin: 0 auto -5px !important; }
@@ -2590,7 +2590,7 @@
       const usablePage1Height = a4HeightPx - topPadPx - bottomPadPx;
 
       const contentBeforePhotosHeight = headerBlock.offsetHeight + infoList.offsetHeight + 12;
-      const photosBlockHeight = photosBlock.offsetHeight || 395;
+      const photosBlockHeight = photosBlock.offsetHeight || 360;
 
       if (contentBeforePhotosHeight + photosBlockHeight > usablePage1Height) {
         photosBlock.classList.add('force-new-page');
@@ -2637,11 +2637,11 @@
       const photosHtml = `
         <div class="a4-photos-block" style="margin-top:8px; margin-bottom:6px; color:#000000; font-weight:400;">
           <div class="a4-section-heading" style="color:#000000; font-weight:700;">ภาพประกอบ</div>
-          <div class="a4-photos-grid" style="gap:10px 12px; margin-top:4px; margin-bottom:6px;">
-            <div class="a4-photo-card" style="height:205px;"><img src="${escapeHtml(p1Src)}" class="a4-photo-img" crossorigin="anonymous" /></div>
-            <div class="a4-photo-card" style="height:205px;"><img src="${escapeHtml(p2Src)}" class="a4-photo-img" crossorigin="anonymous" /></div>
-            <div class="a4-photo-card" style="height:205px;"><img src="${escapeHtml(p3Src)}" class="a4-photo-img" crossorigin="anonymous" /></div>
-            <div class="a4-photo-card" style="height:205px;"><img src="${escapeHtml(p4Src)}" class="a4-photo-img" crossorigin="anonymous" /></div>
+          <div class="a4-photos-grid" style="gap:8px 11px; margin-top:4px; margin-bottom:6px;">
+            <div class="a4-photo-card" style="height:184px;"><img src="${escapeHtml(p1Src)}" class="a4-photo-img" crossorigin="anonymous" /></div>
+            <div class="a4-photo-card" style="height:184px;"><img src="${escapeHtml(p2Src)}" class="a4-photo-img" crossorigin="anonymous" /></div>
+            <div class="a4-photo-card" style="height:184px;"><img src="${escapeHtml(p3Src)}" class="a4-photo-img" crossorigin="anonymous" /></div>
+            <div class="a4-photo-card" style="height:184px;"><img src="${escapeHtml(p4Src)}" class="a4-photo-img" crossorigin="anonymous" /></div>
           </div>
         </div>
       `;
