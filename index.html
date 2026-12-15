@@ -615,80 +615,6 @@
       filter: contrast(1.75);
     }
 
-    @page {
-      size: A4 portrait;
-      margin: 14mm 16mm 14mm 20mm;
-    }
-
-    @media print {
-      body,
-      body * {
-        visibility: hidden !important;
-      }
-
-      #previewModal,
-      #previewModal .modal-dialog,
-      #previewModal .modal-content,
-      #previewModal .modal-body,
-      #printableArea,
-      #printableArea * {
-        visibility: visible !important;
-      }
-
-      #previewModal {
-        position: static !important;
-        overflow: visible !important;
-      }
-
-      #previewModal .modal-dialog {
-        position: static !important;
-        margin: 0 !important;
-        max-width: 100% !important;
-        width: 100% !important;
-      }
-
-      #previewModal .modal-content {
-        border: none !important;
-        background: #ffffff !important;
-      }
-
-      #previewModal .modal-body {
-        padding: 0 !important;
-        background: #ffffff !important;
-        overflow: visible !important;
-      }
-
-      #previewModal .modal-header,
-      #previewModal .modal-footer,
-      #previewSaveStatus {
-        display: none !important;
-      }
-
-      #printableArea,
-      #printableArea * {
-        font-family: 'Sarabun', sans-serif !important;
-        font-size: 14.5px !important;
-        color: #000000 !important;
-      }
-
-      #printableArea {
-        position: static !important;
-        width: 100% !important;
-        max-width: 100% !important;
-        min-height: auto !important;
-        height: auto !important;
-        margin: 0 !important;
-        padding: 0 !important;
-        line-height: 1.85 !important;
-      }
-
-      .a4-photos-block.force-new-page {
-        page-break-before: always !important;
-        break-before: page !important;
-        padding-top: 6mm !important;
-      }
-    }
-
     .inline-status {
       display: none;
       border-radius: 12px;
@@ -1533,15 +1459,10 @@
           <button type="button" class="btn btn-outline-secondary rounded-3 fw-semibold" data-bs-dismiss="modal">
             กลับไปแก้ไขข้อมูล
           </button>
-          <div class="d-flex flex-wrap gap-2">
-            <button type="button" id="btnPrintPdfA4" class="btn btn-outline-sky rounded-3 px-3" onclick="window.print()">
-              พิมพ์ / บันทึก PDF (A4)
-            </button>
-            <button type="button" id="btnSaveReportDirect" class="btn btn-sky rounded-3 px-4" onclick="saveReportAndCreatePdf()">
-              <span id="saveDirectBtnText">บันทึกรายงาน</span>
-              <span id="saveDirectSpinner" class="spinner-border spinner-border-sm ms-2 d-none"></span>
-            </button>
-          </div>
+          <button type="button" id="btnSaveReportDirect" class="btn btn-sky rounded-3 px-4" onclick="saveReportAndCreatePdf()">
+            <span id="saveDirectBtnText">บันทึกรายงาน</span>
+            <span id="saveDirectSpinner" class="spinner-border spinner-border-sm ms-2 d-none"></span>
+          </button>
         </div>
       </div>
     </div>
@@ -2865,7 +2786,7 @@
       const btnText = document.getElementById('saveDirectBtnText');
 
       statusEl.className = 'alert alert-info small mb-3';
-      statusEl.textContent = 'กำลังบันทึกรายงานลงระบบ...';
+      statusEl.textContent = 'กำลังบันทึกรายงานและสร้างไฟล์ PDF ลง Google Drive...';
       statusEl.classList.remove('d-none');
       btn.disabled = true;
       spinner.classList.remove('d-none');
@@ -2883,7 +2804,7 @@
 
         draftPayload = null;
         previewModal.hide();
-        showBanner(res.message || 'บันทึกรายงานเรียบร้อยแล้ว สามารถกดพิมพ์หรือบันทึกเป็น PDF จากหน้าดูรายงานได้ทันที', 'success');
+        showBanner(res.message || 'บันทึกรายงานและสร้างไฟล์ PDF เรียบร้อยแล้ว', 'success');
         switchView('list');
         await loadReports();
       } catch (err) {
