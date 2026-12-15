@@ -529,19 +529,6 @@
       font-weight: 700 !important;
     }
 
-    .a4-result-paragraph {
-      margin-top: 4px;
-      margin-bottom: 6px;
-      padding-left: 28px;
-      text-align: left;
-      font-weight: 500 !important;
-      line-height: 1.85 !important;
-      word-break: break-word;
-      white-space: normal;
-      break-inside: avoid;
-      page-break-inside: avoid;
-    }
-
     .a4-photos-block {
       margin-top: 10px;
       margin-bottom: 8px;
@@ -615,6 +602,32 @@
       filter: contrast(1.75);
     }
 
+    /* บล็อกสำหรับเรนเดอร์ PDF คมชัด (ใช้ jsPDF + html2canvas) */
+    #pdfRenderHost {
+      position: fixed;
+      left: -10000px;
+      top: 0;
+      width: 210mm;
+      background: #ffffff;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .pdf-page-box {
+      width: 210mm;
+      height: 297mm;
+      background: #ffffff;
+      padding: 18mm 16mm 14mm 24mm;
+      font-family: 'Sarabun', sans-serif;
+      font-size: 14.5px;
+      line-height: 1.8;
+      color: #000000;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      overflow: hidden;
+    }
+
     .inline-status {
       display: none;
       border-radius: 12px;
@@ -640,154 +653,42 @@
         font-size: 13.5px;
       }
 
-      .topbar {
-        padding: 9px 10px;
-      }
-
-      .topbar-brand {
-        gap: 8px;
-      }
-
-      .topbar-logo {
-        width: 30px;
-        height: 30px;
-      }
-
-      .topbar-title-main {
-        font-size: 0.78rem;
-        line-height: 1.45;
-        padding-bottom: 1px;
-      }
-
-      .topbar-title-sub {
-        font-size: 0.65rem;
-        line-height: 1.42;
-        margin-top: 6px;
-      }
-
-      .topbar-user-mobile {
-        font-size: 0.68rem;
-        line-height: 1.42;
-        margin-top: 4px;
-      }
-
-      .main-container {
-        margin: 10px auto 18px;
-        padding: 0 10px;
-      }
-
-      .surface-card {
-        padding: 12px;
-        border-radius: 14px;
-      }
-
-      .list-header-bar {
-        flex-wrap: nowrap;
-        gap: 6px;
-        margin-bottom: 12px;
-      }
-
-      .list-title-wrap {
-        gap: 6px;
-      }
-
-      .surface-card .h5 {
-        font-size: 0.88rem !important;
-        white-space: nowrap;
-      }
-
-      .surface-card .h6 {
-        font-size: 0.9rem !important;
-      }
-
-      .search-toggle-btn {
-        width: 32px;
-        height: 32px;
-        font-size: 0.85rem;
-      }
-
-      .search-panel-box {
-        padding: 10px;
-        margin-bottom: 12px;
-      }
-
-      .form-label {
-        font-size: 0.84rem;
-        margin-bottom: 4px;
-      }
-
-      .form-control,
-      .form-select {
-        padding: 8px 11px;
-        font-size: 0.86rem;
-        border-radius: 9px;
-      }
-
-      .btn {
-        font-size: 0.84rem;
-      }
-
-      .login-card {
-        padding: 20px 12px 16px;
-        border-radius: 18px;
-        max-width: 100%;
-      }
-
-      .login-logo-img {
-        width: 72px;
-        height: 72px;
-      }
-
-      .login-title {
-        font-size: 0.92rem;
-      }
-
-      .login-school {
-        font-size: 0.86rem;
-        margin-bottom: 14px;
-      }
-
-      .login-form-box {
-        padding: 14px;
-        border-radius: 14px;
-      }
+      .topbar { padding: 9px 10px; }
+      .topbar-brand { gap: 8px; }
+      .topbar-logo { width: 30px; height: 30px; }
+      .topbar-title-main { font-size: 0.78rem; line-height: 1.45; padding-bottom: 1px; }
+      .topbar-title-sub { font-size: 0.65rem; line-height: 1.42; margin-top: 6px; }
+      .topbar-user-mobile { font-size: 0.68rem; line-height: 1.42; margin-top: 4px; }
+      .main-container { margin: 10px auto 18px; padding: 0 10px; }
+      .surface-card { padding: 12px; border-radius: 14px; }
+      .list-header-bar { flex-wrap: nowrap; gap: 6px; margin-bottom: 12px; }
+      .list-title-wrap { gap: 6px; }
+      .surface-card .h5 { font-size: 0.88rem !important; white-space: nowrap; }
+      .surface-card .h6 { font-size: 0.9rem !important; }
+      .search-toggle-btn { width: 32px; height: 32px; font-size: 0.85rem; }
+      .search-panel-box { padding: 10px; margin-bottom: 12px; }
+      .form-label { font-size: 0.84rem; margin-bottom: 4px; }
+      .form-control, .form-select { padding: 8px 11px; font-size: 0.86rem; border-radius: 9px; }
+      .btn { font-size: 0.84rem; }
+      .login-card { padding: 20px 12px 16px; border-radius: 18px; max-width: 100%; }
+      .login-logo-img { width: 72px; height: 72px; }
+      .login-title { font-size: 0.92rem; }
+      .login-school { font-size: 0.86rem; margin-bottom: 14px; }
+      .login-form-box { padding: 14px; border-radius: 14px; }
 
       .desktop-only-nav { display: none !important; }
       .mobile-only-action { display: none !important; }
       .desktop-table-wrap { display: none !important; }
       .mobile-cards-list { display: block; }
 
-      .mobile-report-card {
-        padding: 11px 12px;
-        border-radius: 12px;
-      }
+      .mobile-report-card { padding: 11px 12px; border-radius: 12px; }
+      .mobile-report-card .fw-bold { font-size: 0.9rem !important; }
+      .mobile-meta-row { font-size: 0.82rem; padding: 3px 0; }
+      .badge-type { font-size: 0.74rem; padding: 3px 8px; }
 
-      .mobile-report-card .fw-bold {
-        font-size: 0.9rem !important;
-      }
-
-      .mobile-meta-row {
-        font-size: 0.82rem;
-        padding: 3px 0;
-      }
-
-      .badge-type {
-        font-size: 0.74rem;
-        padding: 3px 8px;
-      }
-
-      .stat-box {
-        padding: 11px;
-        border-radius: 12px;
-      }
-
-      .stat-box .small {
-        font-size: 0.76rem;
-      }
-
-      .stat-value {
-        font-size: 1.12rem;
-      }
+      .stat-box { padding: 11px; border-radius: 12px; }
+      .stat-box .small { font-size: 0.76rem; }
+      .stat-value { font-size: 1.12rem; }
 
       .mobile-bottom-nav {
         display: flex;
@@ -818,41 +719,16 @@
         line-height: 1.15;
       }
 
-      .mobile-bottom-nav button i {
-        font-size: 1.05rem;
-      }
+      .mobile-bottom-nav button i { font-size: 1.05rem; }
+      .photo-preview-frame { height: 114px; padding: 4px; }
+      .photo-preview-frame.is-empty::before { font-size: 12.5px; }
+      #sigCanvas { height: 140px; }
 
-      .photo-preview-frame {
-        height: 114px;
-        padding: 4px;
-      }
+      #previewModal .modal-dialog { margin: 8px; }
+      #previewModal .modal-title { font-size: 0.92rem; }
+      #previewModal .modal-body { padding: 10px !important; overflow-x: auto; }
 
-      .photo-preview-frame.is-empty::before {
-        font-size: 12.5px;
-      }
-
-      #sigCanvas {
-        height: 140px;
-      }
-
-      #previewModal .modal-dialog {
-        margin: 8px;
-      }
-
-      #previewModal .modal-title {
-        font-size: 0.92rem;
-      }
-
-      #previewModal .modal-body {
-        padding: 10px !important;
-        overflow-x: auto;
-      }
-
-      .a4-sheet,
-      .a4-sheet * {
-        font-size: 12.5px !important;
-      }
-
+      .a4-sheet, .a4-sheet * { font-size: 12.5px !important; }
       .a4-sheet {
         width: 100%;
         min-height: auto;
@@ -864,58 +740,25 @@
         overflow: visible;
       }
 
-      .a4-header {
-        margin-bottom: 8px;
-      }
-
-      .a4-logo {
-        width: 52px !important;
-        height: 52px !important;
-      }
-
-      .a4-photos-grid {
-        grid-template-columns: 1fr 1fr;
-        gap: 8px;
-        margin-top: 6px;
-        margin-bottom: 10px;
-      }
-
-      .a4-photo-card {
-        padding: 4px;
-        height: 132px;
-      }
-
-      .a4-photo-img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-      }
-
-      .a4-sign-box {
-        width: 185px;
-      }
-
-      .a4-sig-img {
-        height: 46px !important;
-        max-width: 170px !important;
-        margin: 0 auto -5px !important;
-      }
+      .a4-header { margin-bottom: 8px; }
+      .a4-logo { width: 52px !important; height: 52px !important; }
+      .a4-photos-grid { grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; margin-bottom: 10px; }
+      .a4-photo-card { padding: 4px; height: 132px; }
+      .a4-photo-img { width: 100%; height: 100%; object-fit: cover; }
+      .a4-sign-box { width: 185px; }
+      .a4-sig-img { height: 46px !important; max-width: 170px !important; margin: 0 auto -5px !important; }
     }
   </style>
 </head>
 <body>
-
-  <!-- 1. หน้า LOGIN โทนฟ้าสบายตา -->
+  <!-- 1. หน้า LOGIN -->
   <section id="loginScreen">
     <div class="login-card">
       <img id="loginLogo" src="" alt="โลโก้โรงเรียนพิมานพิทยาสรรค์" class="login-logo-img" />
-
       <div class="login-dept-pill">กลุ่มบริหารวิชาการ</div>
       <h1 class="login-title">ระบบรายงานแหล่งเรียนรู้และภูมิปัญญาท้องถิ่น</h1>
       <div class="login-school">โรงเรียนพิมานพิทยาสรรค์</div>
-
       <div id="loginAlert" class="alert alert-danger inline-status text-start" role="alert"></div>
-
       <div class="login-form-box">
         <form id="loginForm" novalidate>
           <div class="mb-3">
@@ -977,7 +820,7 @@
     <main class="main-container">
       <div id="globalBanner" class="alert inline-status" role="alert"></div>
 
-      <!-- 2A. หน้าของผู้ใช้ทั่วไป (เฉพาะของตัวเอง) หรือ ผู้บริหาร / ผู้ดูแลระบบ (ภาพรวมทั้งหมด) -->
+      <!-- 2A. หน้ารายการ -->
       <div id="viewList" class="surface-card">
         <div class="list-header-bar">
           <div class="list-title-wrap">
@@ -1079,7 +922,6 @@
           <input type="hidden" id="existingReportFileUrl" value="" />
 
           <div class="row g-3">
-            <!-- 1. ชื่อกิจกรรม/ชื่อภูมิปัญญา (ข้อแรกเสมอ) -->
             <div class="col-md-6" id="wrapActivityName">
               <label for="fActivityName" class="form-label fw-semibold">ชื่อกิจกรรม/ชื่อภูมิปัญญา <span class="text-danger">*</span></label>
               <input type="text" id="fActivityName" class="form-control" placeholder="ระบุชื่อกิจกรรมหรือชื่อภูมิปัญญาท้องถิ่น" required />
@@ -1090,7 +932,6 @@
               <input type="text" id="fWisdomName" class="form-control" placeholder="ระบุชื่อภูมิปัญญาท้องถิ่น" />
             </div>
 
-            <!-- 2. ประเภทแหล่งเรียนรู้ -->
             <div class="col-md-6">
               <label for="fSiteType" class="form-label fw-semibold">ประเภทแหล่งเรียนรู้ <span class="text-danger">*</span></label>
               <select id="fSiteType" class="form-select" onchange="handleSiteTypeChange()" required>
@@ -1101,7 +942,6 @@
               </select>
             </div>
 
-            <!-- 3. ชื่อแหล่งเรียนรู้ตามประเภทที่เลือก (โหมดแหล่งเรียนรู้ภายใน / ภายนอก) -->
             <div class="col-md-6" id="wrapSiteNameSelect">
               <label for="fSiteName" class="form-label fw-semibold">ชื่อแหล่งเรียนรู้ <span class="text-danger">*</span></label>
               <select id="fSiteName" class="form-select" onchange="handleSiteNameChange()">
@@ -1115,25 +955,21 @@
               />
             </div>
 
-            <!-- โหมดแหล่งเรียนรู้ภายใน / ภายนอก: วันที่ในการศึกษา -->
             <div class="col-md-6" id="wrapStudyDate">
               <label for="fStudyDate" class="form-label fw-semibold">วันที่ในการศึกษา (แหล่งเรียนรู้และภูมิปัญญาท้องถิ่น) <span class="text-danger">*</span></label>
               <input type="date" id="fStudyDate" class="form-control" required />
             </div>
 
-            <!-- โหมดภูมิปัญญาท้องถิ่น: สาขา -->
             <div class="col-md-6 d-none" id="wrapWisdomBranch">
               <label for="fWisdomBranch" class="form-label fw-semibold">สาขา <span class="text-danger">*</span></label>
               <input type="text" id="fWisdomBranch" class="form-control" placeholder="ระบุสาขาภูมิปัญญาท้องถิ่น" />
             </div>
 
-            <!-- โหมดภูมิปัญญาท้องถิ่น: ชั่วโมงสอน -->
             <div class="col-md-6 d-none" id="wrapTeachingHours">
               <label for="fTeachingHours" class="form-label fw-semibold">ชั่วโมงสอน <span class="text-danger">*</span></label>
               <input type="number" id="fTeachingHours" class="form-control" min="0" step="0.5" value="0" placeholder="ระบุจำนวนชั่วโมงสอน" />
             </div>
 
-            <!-- ภาคเรียนที่ -->
             <div class="col-md-6">
               <label for="fSemester" class="form-label fw-semibold">ภาคเรียนที่ <span class="text-danger">*</span></label>
               <select id="fSemester" class="form-select" required>
@@ -1143,13 +979,11 @@
               </select>
             </div>
 
-            <!-- ปีการศึกษา -->
             <div class="col-md-6">
               <label for="fAcademicYear" class="form-label fw-semibold">ปีการศึกษา <span class="text-danger">*</span></label>
               <input type="text" id="fAcademicYear" class="form-control" maxlength="4" required />
             </div>
 
-            <!-- กลุ่มบริหาร -->
             <div class="col-md-6">
               <label for="fAdminGroup" class="form-label fw-semibold">กลุ่มบริหาร <span class="text-danger">*</span></label>
               <select id="fAdminGroup" class="form-select" required>
@@ -1162,7 +996,6 @@
               </select>
             </div>
 
-            <!-- กลุ่มสาระ -->
             <div class="col-md-6">
               <label for="fSubjectGroup" class="form-label fw-semibold">กลุ่มสาระ <span class="text-danger">*</span></label>
               <select id="fSubjectGroup" class="form-select" onchange="handleSubjectGroupChange()" required>
@@ -1186,19 +1019,16 @@
               />
             </div>
 
-            <!-- จำนวนนักเรียน (ซ่อนเมื่อเลือกภูมิปัญญาท้องถิ่น) -->
             <div class="col-md-6" id="wrapStudentCount">
               <label for="fStudentCount" class="form-label fw-semibold">จำนวนนักเรียน <span class="text-danger">*</span></label>
               <input type="number" id="fStudentCount" class="form-control" min="0" value="0" required />
             </div>
 
-            <!-- จำนวนครู (แสดงเฉพาะเมื่อไม่ใช่ภูมิปัญญาท้องถิ่น) -->
             <div class="col-md-6" id="wrapTeacherCount">
               <label for="fTeacherCount" class="form-label fw-semibold">จำนวนครู <span class="text-danger">*</span></label>
               <input type="number" id="fTeacherCount" class="form-control" min="0" value="0" required />
             </div>
 
-            <!-- ผลการดำเนินงาน (ต่อจากจำนวนครู ขยายตามเนื้อหา) -->
             <div class="col-12" id="wrapOperationResult">
               <label for="fOperationResult" class="form-label fw-semibold">ผลการดำเนินงาน <span class="text-danger">*</span></label>
               <textarea
@@ -1211,7 +1041,6 @@
               ></textarea>
             </div>
 
-            <!-- แนบภาพประกอบ 4 รูป -->
             <div class="col-6 col-md-3">
               <label for="fImg1" class="form-label fw-semibold">แนบภาพประกอบ รูปที่ 1 <span class="text-danger">*</span></label>
               <input type="file" id="fImg1" class="form-control mb-2" accept="image/*" onchange="handleImageUpload(1, this)" />
@@ -1244,13 +1073,11 @@
               </div>
             </div>
 
-            <!-- ชื่อผู้รายงาน -->
             <div class="col-md-6">
               <label for="fReporterName" class="form-label fw-semibold">ชื่อผู้รายงาน <span class="text-danger">*</span></label>
               <input type="text" id="fReporterName" class="form-control" required />
             </div>
 
-            <!-- ลายมือชื่อผู้รายงาน -->
             <div class="col-md-6">
               <div class="d-flex align-items-center justify-content-between mb-1">
                 <label class="form-label fw-semibold mb-0">ลายมือชื่อผู้รายงาน <span class="text-danger">*</span></label>
@@ -1278,7 +1105,7 @@
         </form>
       </div>
 
-      <!-- 2C. หน้าสรุปรายงานข้อมูลและสถิติภาพรวม (ผู้บริหารและผู้ดูแลระบบ) -->
+      <!-- 2C. หน้าสรุปรายงานข้อมูลและสถิติภาพรวม -->
       <div id="viewSummary" class="surface-card d-none">
         <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
           <div>
@@ -1490,7 +1317,11 @@
     </div>
   </div>
 
+  <div id="pdfRenderHost" aria-hidden="true"></div>
+
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
   <script>
     const CONFIG = {
       GAS_WEB_APP_URL: 'https://script.google.com/macros/s/AKfycbx0GL6rokZf1yZgaLyvYtxLmHBlJ85bR6YuV00sqMrKLNg6Psnbd6nyGvGklgA8b8K-/exec',
@@ -1551,6 +1382,7 @@
     let allReports = [];
     let pendingDeleteId = null;
     let draftPayload = null;
+    let draftPreviewData = null;
     let img1Base64 = '';
     let img2Base64 = '';
     let img3Base64 = '';
@@ -1625,18 +1457,8 @@
     }
 
     function setPhotoPreview(slot, src) {
-      const imgMap = {
-        1: 'previewImg1',
-        2: 'previewImg2',
-        3: 'previewImg3',
-        4: 'previewImg4'
-      };
-      const frameMap = {
-        1: 'frameImg1',
-        2: 'frameImg2',
-        3: 'frameImg3',
-        4: 'frameImg4'
-      };
+      const imgMap = { 1: 'previewImg1', 2: 'previewImg2', 3: 'previewImg3', 4: 'previewImg4' };
+      const frameMap = { 1: 'frameImg1', 2: 'frameImg2', 3: 'frameImg3', 4: 'frameImg4' };
       const imgEl = document.getElementById(imgMap[slot]);
       const frameEl = document.getElementById(frameMap[slot]);
       if (!imgEl || !frameEl) return;
@@ -1735,12 +1557,8 @@
       const navSummary = document.getElementById('navSummaryBtn');
       const mobSummary = document.getElementById('mobNavSummaryBtn');
 
-      if (navSummary) {
-        navSummary.classList.toggle('d-none', !showSummary);
-      }
-      if (mobSummary) {
-        mobSummary.classList.toggle('d-none', !showSummary || activeView === 'form');
-      }
+      if (navSummary) navSummary.classList.toggle('d-none', !showSummary);
+      if (mobSummary) mobSummary.classList.toggle('d-none', !showSummary || activeView === 'form');
     }
 
     function openPrintableSummaryWindow() {
@@ -1888,10 +1706,7 @@
     }
 
     function showAuthenticatedApp(user) {
-      currentUser = {
-        ...user,
-        phone: normalizePhoneClient(user.phone)
-      };
+      currentUser = { ...user, phone: normalizePhoneClient(user.phone) };
       document.getElementById('loginScreen').style.display = 'none';
       document.getElementById('appScreen').style.display = 'block';
       document.getElementById('currentUserBadge').textContent = `${currentUser.name || currentUser.phone} (${currentUser.phone})`;
@@ -1918,6 +1733,7 @@
       sessionStorage.removeItem(CONFIG.SESSION_KEY);
       allReports = [];
       draftPayload = null;
+      draftPreviewData = null;
       showLoginScreen();
     }
 
@@ -2390,15 +2206,10 @@
       if (!file) return;
 
       const compressedDataUrl = await compressImageFile(file);
-      if (slot === 1) {
-        img1Base64 = compressedDataUrl;
-      } else if (slot === 2) {
-        img2Base64 = compressedDataUrl;
-      } else if (slot === 3) {
-        img3Base64 = compressedDataUrl;
-      } else if (slot === 4) {
-        img4Base64 = compressedDataUrl;
-      }
+      if (slot === 1) img1Base64 = compressedDataUrl;
+      else if (slot === 2) img2Base64 = compressedDataUrl;
+      else if (slot === 3) img3Base64 = compressedDataUrl;
+      else if (slot === 4) img4Base64 = compressedDataUrl;
       setPhotoPreview(slot, compressedDataUrl);
     }
 
@@ -2435,10 +2246,7 @@
       function getPoint(e) {
         const rect = canvas.getBoundingClientRect();
         const src = (e.touches && e.touches[0]) || (e.changedTouches && e.changedTouches[0]) || e;
-        return {
-          x: src.clientX - rect.left,
-          y: src.clientY - rect.top
-        };
+        return { x: src.clientX - rect.left, y: src.clientY - rect.top };
       }
 
       function onStart(e) {
@@ -2641,9 +2449,7 @@
         report_file_url: existingFile
       };
 
-      document.getElementById('btnSaveReportDirect').classList.remove('d-none');
-
-      renderOfficialPreview({
+      draftPreviewData = {
         site_type: siteType,
         activity_name: activityName,
         site_name: siteName,
@@ -2664,8 +2470,10 @@
         img4_display: finalImg4Src,
         reporter_name: reporterName,
         sig_display: finalSigSrc
-      });
+      };
 
+      document.getElementById('btnSaveReportDirect').classList.remove('d-none');
+      renderOfficialPreview(draftPreviewData);
       previewModal.show();
       setTimeout(() => adjustPhotosPageBreak(), 120);
     }
@@ -2674,6 +2482,7 @@
       const r = allReports.find(item => String(item.report_id) === String(reportId));
       if (!r) return;
       draftPayload = null;
+      draftPreviewData = null;
       document.getElementById('previewSaveStatus').classList.add('d-none');
       document.getElementById('btnSaveReportDirect').classList.add('d-none');
 
@@ -2704,17 +2513,14 @@
       setTimeout(() => adjustPhotosPageBreak(), 120);
     }
 
-    function renderOfficialPreview(d) {
+    function buildInfoRowsHtml(d) {
       const stu = Number(d.student_count || 0);
       const tch = Number(d.teacher_count || 0);
       const hrs = Number(d.teaching_hours || 0);
       const opResultText = normalizeOperationResultText(d.operation_result) || '-';
-      const listEl = document.getElementById('pvInfoList');
-
-      document.getElementById('previewReportLogo').src = CONFIG.LOGO_URL;
 
       if (isWisdomType(d.site_type)) {
-        listEl.innerHTML = `
+        return `
           <div class="a4-info-row"><strong>ชื่อกิจกรรม/ชื่อภูมิปัญญา :</strong> ${escapeHtml(d.wisdom_name || d.site_name || d.activity_name || '-')}</div>
           <div class="a4-info-row"><strong>ประเภทแหล่งเรียนรู้ :</strong> ${escapeHtml(d.site_type || '-')}</div>
           <div class="a4-info-row"><strong>สาขา :</strong> ${escapeHtml(d.wisdom_branch || '-')}</div>
@@ -2725,22 +2531,26 @@
           <div class="a4-info-row"><strong>กลุ่มสาระ :</strong> ${escapeHtml(d.subject_group || '-')}</div>
           <div class="a4-info-row"><strong>ผลการดำเนินงาน :</strong> ${escapeHtml(opResultText)}</div>
         `;
-      } else {
-        listEl.innerHTML = `
-          <div class="a4-info-row"><strong>ชื่อกิจกรรม/ชื่อภูมิปัญญา :</strong> ${escapeHtml(d.activity_name || '-')}</div>
-          <div class="a4-info-row"><strong>ประเภทแหล่งเรียนรู้ :</strong> ${escapeHtml(d.site_type || '-')}</div>
-          <div class="a4-info-row"><strong>ชื่อแหล่งเรียนรู้ :</strong> ${escapeHtml(d.site_name || '-')}</div>
-          <div class="a4-info-row"><strong>วันที่ในการศึกษา (แหล่งเรียนรู้และภูมิปัญญาท้องถิ่น) :</strong> ${escapeHtml(formatThaiDate(d.study_date))}</div>
-          <div class="a4-info-row"><strong>ภาคเรียนที่ / ปีการศึกษา :</strong> ${escapeHtml(d.semester || '-')} ปีการศึกษา ${escapeHtml(d.academic_year || '-')}</div>
-          <div class="a4-info-row"><strong>กลุ่มบริหาร :</strong> ${escapeHtml(d.admin_group || '-')}</div>
-          <div class="a4-info-row"><strong>กลุ่มสาระ :</strong> ${escapeHtml(d.subject_group || '-')}</div>
-          <div class="a4-info-row"><strong>จำนวนนักเรียน :</strong> ${stu.toLocaleString()} คน</div>
-          <div class="a4-info-row"><strong>จำนวนครู :</strong> ${tch.toLocaleString()} คน</div>
-          <div class="a4-info-row"><strong>จำนวนผู้เข้าร่วมรวม :</strong> ${(stu + tch).toLocaleString()} คน</div>
-          <div class="a4-info-row"><strong>ผลการดำเนินงาน :</strong> ${escapeHtml(opResultText)}</div>
-        `;
       }
 
+      return `
+        <div class="a4-info-row"><strong>ชื่อกิจกรรม/ชื่อภูมิปัญญา :</strong> ${escapeHtml(d.activity_name || '-')}</div>
+        <div class="a4-info-row"><strong>ประเภทแหล่งเรียนรู้ :</strong> ${escapeHtml(d.site_type || '-')}</div>
+        <div class="a4-info-row"><strong>ชื่อแหล่งเรียนรู้ :</strong> ${escapeHtml(d.site_name || '-')}</div>
+        <div class="a4-info-row"><strong>วันที่ในการศึกษา (แหล่งเรียนรู้และภูมิปัญญาท้องถิ่น) :</strong> ${escapeHtml(formatThaiDate(d.study_date))}</div>
+        <div class="a4-info-row"><strong>ภาคเรียนที่ / ปีการศึกษา :</strong> ${escapeHtml(d.semester || '-')} ปีการศึกษา ${escapeHtml(d.academic_year || '-')}</div>
+        <div class="a4-info-row"><strong>กลุ่มบริหาร :</strong> ${escapeHtml(d.admin_group || '-')}</div>
+        <div class="a4-info-row"><strong>กลุ่มสาระ :</strong> ${escapeHtml(d.subject_group || '-')}</div>
+        <div class="a4-info-row"><strong>จำนวนนักเรียน :</strong> ${stu.toLocaleString()} คน</div>
+        <div class="a4-info-row"><strong>จำนวนครู :</strong> ${tch.toLocaleString()} คน</div>
+        <div class="a4-info-row"><strong>จำนวนผู้เข้าร่วมรวม :</strong> ${(stu + tch).toLocaleString()} คน</div>
+        <div class="a4-info-row"><strong>ผลการดำเนินงาน :</strong> ${escapeHtml(opResultText)}</div>
+      `;
+    }
+
+    function renderOfficialPreview(d) {
+      document.getElementById('previewReportLogo').src = CONFIG.LOGO_URL;
+      document.getElementById('pvInfoList').innerHTML = buildInfoRowsHtml(d);
       document.getElementById('pvImg1').src = d.img1_display || '';
       document.getElementById('pvImg2').src = d.img2_display || '';
       document.getElementById('pvImg3').src = d.img3_display || '';
@@ -2777,6 +2587,120 @@
       }
     }
 
+    async function loadImageForCanvas(src) {
+      if (!src) return '';
+      if (String(src).startsWith('data:image')) return src;
+      try {
+        const resp = await fetch(src, { mode: 'cors' });
+        if (!resp.ok) throw new Error('fetch failed');
+        const blob = await resp.blob();
+        return await new Promise((resolve) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result || src);
+          reader.onerror = () => resolve(src);
+          reader.readAsDataURL(blob);
+        });
+      } catch (_) {
+        return src;
+      }
+    }
+
+    async function generateReportPdfBase64(dataObj) {
+      if (!window.jspdf || !window.jspdf.jsPDF || typeof window.html2canvas !== 'function') {
+        throw new Error('ไม่พบไลบรารีสำหรับสร้างไฟล์ PDF');
+      }
+
+      const [logoSrc, p1Src, p2Src, p3Src, p4Src, sigSrc] = await Promise.all([
+        loadImageForCanvas(CONFIG.LOGO_URL),
+        loadImageForCanvas(dataObj.img1_display),
+        loadImageForCanvas(dataObj.img2_display),
+        loadImageForCanvas(dataObj.img3_display),
+        loadImageForCanvas(dataObj.img4_display),
+        loadImageForCanvas(dataObj.sig_display)
+      ]);
+
+      const host = document.getElementById('pdfRenderHost');
+      host.innerHTML = '';
+
+      const photosHtml = `
+        <div class="a4-photos-block" style="margin-top:8px; margin-bottom:6px;">
+          <div class="a4-section-heading">ภาพประกอบ</div>
+          <div class="a4-photos-grid" style="gap:8px 10px;">
+            <div class="a4-photo-card" style="height:158px;"><img src="${escapeHtml(p1Src)}" class="a4-photo-img" crossorigin="anonymous" /></div>
+            <div class="a4-photo-card" style="height:158px;"><img src="${escapeHtml(p2Src)}" class="a4-photo-img" crossorigin="anonymous" /></div>
+            <div class="a4-photo-card" style="height:158px;"><img src="${escapeHtml(p3Src)}" class="a4-photo-img" crossorigin="anonymous" /></div>
+            <div class="a4-photo-card" style="height:158px;"><img src="${escapeHtml(p4Src)}" class="a4-photo-img" crossorigin="anonymous" /></div>
+          </div>
+        </div>
+      `;
+
+      const signHtml = `
+        <div class="a4-footer-sign" style="margin-top:10px;">
+          <div class="a4-sign-box">
+            ${sigSrc ? `<img src="${escapeHtml(sigSrc)}" class="a4-sig-img" crossorigin="anonymous" />` : ''}
+            <div class="a4-sign-line">(${escapeHtml(dataObj.reporter_name || '-')})</div>
+            <div class="a4-sign-line">ผู้รายงาน</div>
+          </div>
+        </div>
+      `;
+
+      const headerHtml = `
+        <div class="a4-header" style="margin-bottom:6px;">
+          <img src="${escapeHtml(logoSrc)}" alt="โลโก้" class="a4-logo" crossorigin="anonymous" />
+          <div class="a4-title">รายงานแหล่งเรียนรู้และภูมิปัญญาท้องถิ่น</div>
+          <div class="a4-subtitle">กลุ่มบริหารวิชาการ</div>
+        </div>
+      `;
+
+      const infoHtml = `<div class="a4-info-list" style="gap:4px;">${buildInfoRowsHtml(dataObj)}</div>`;
+
+      const page1 = document.createElement('div');
+      page1.className = 'pdf-page-box';
+      page1.innerHTML = headerHtml + infoHtml + photosHtml + signHtml;
+      host.appendChild(page1);
+
+      await new Promise((r) => setTimeout(r, 120));
+
+      const pagesToRender = [page1];
+      if (page1.scrollHeight > page1.clientHeight + 6) {
+        page1.innerHTML = headerHtml + infoHtml;
+        const page2 = document.createElement('div');
+        page2.className = 'pdf-page-box';
+        page2.innerHTML = photosHtml + signHtml;
+        host.appendChild(page2);
+        pagesToRender.push(page2);
+        await new Promise((r) => setTimeout(r, 80));
+      }
+
+      const { jsPDF } = window.jspdf;
+      const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+
+      for (let i = 0; i < pagesToRender.length; i++) {
+        const canvas = await window.html2canvas(pagesToRender[i], {
+          scale: 2,
+          useCORS: true,
+          backgroundColor: '#ffffff'
+        });
+        const imgData = canvas.toDataURL('image/jpeg', 0.92);
+        if (i > 0) pdf.addPage('a4', 'portrait');
+        pdf.addImage(imgData, 'JPEG', 0, 0, 210, 297);
+      }
+
+      host.innerHTML = '';
+      const rawDataUri = pdf.output('datauristring');
+      const base64Only = String(rawDataUri).split(',')[1] || '';
+      const cleanTitle = String(
+        isWisdomType(dataObj.site_type)
+          ? (dataObj.wisdom_name || 'ภูมิปัญญาท้องถิ่น')
+          : (dataObj.activity_name || dataObj.site_name || 'รายงานแหล่งเรียนรู้')
+      ).replace(/[\\/:*?"<>|]+/g, '_').slice(0, 60);
+
+      return {
+        report_pdf_base64: base64Only,
+        report_pdf_name: `${cleanTitle}_${dataObj.academic_year || '2569'}.pdf`
+      };
+    }
+
     async function saveReportAndCreatePdf() {
       if (!draftPayload) return;
 
@@ -2786,15 +2710,20 @@
       const btnText = document.getElementById('saveDirectBtnText');
 
       statusEl.className = 'alert alert-info small mb-3';
-      statusEl.textContent = 'กำลังบันทึกรายงานและสร้างไฟล์ PDF ลง Google Drive...';
+      statusEl.textContent = 'กำลังสร้างไฟล์ PDF และบันทึกรายงานลง Google Drive...';
       statusEl.classList.remove('d-none');
       btn.disabled = true;
       spinner.classList.remove('d-none');
       btnText.textContent = 'กำลังบันทึก...';
 
       try {
+        const pdfPayload = draftPreviewData
+          ? await generateReportPdfBase64(draftPreviewData)
+          : {};
+
         const res = await callGas({
           ...draftPayload,
+          ...pdfPayload,
           actor_phone: currentUser ? currentUser.phone : draftPayload.actor_phone
         });
 
@@ -2803,6 +2732,7 @@
         }
 
         draftPayload = null;
+        draftPreviewData = null;
         previewModal.hide();
         showBanner(res.message || 'บันทึกรายงานและสร้างไฟล์ PDF เรียบร้อยแล้ว', 'success');
         switchView('list');
