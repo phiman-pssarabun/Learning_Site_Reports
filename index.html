@@ -2630,19 +2630,6 @@
         loadImageForCanvas(dataObj.img4_display),
         loadImageForCanvas(dataObj.sig_display)
       ]);
-async function generateReportPdfBase64(dataObj) {
-      if (!window.jspdf || !window.jspdf.jsPDF || typeof window.html2canvas !== 'function') {
-        throw new Error('ไม่พบไลบรารีสำหรับสร้างไฟล์ PDF');
-      }
-
-      const [logoSrc, p1Src, p2Src, p3Src, p4Src, sigSrc] = await Promise.all([
-        loadImageForCanvas(CONFIG.LOGO_URL),
-        loadImageForCanvas(dataObj.img1_display),
-        loadImageForCanvas(dataObj.img2_display),
-        loadImageForCanvas(dataObj.img3_display),
-        loadImageForCanvas(dataObj.img4_display),
-        loadImageForCanvas(dataObj.sig_display)
-      ]);
 
       const host = document.getElementById('pdfRenderHost');
       host.innerHTML = '';
